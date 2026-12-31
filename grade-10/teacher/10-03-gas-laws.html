@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лабораторія ізопроцесів ідеального газу | STEM-хаб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    input[type="range"] { accent-color: #0284c7; }
+    .mode-active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Шапка -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-lg transition">
+          ← На головну (STEM-хаб)
+        </a>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">
+            Лабораторія ізопроцесів ідеального газу
+          </h1>
+          <p class="text-xs text-slate-500">Фізика • 10 клас • Модуль для вчителя (teacher/03-gas-laws.html)</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">PhysicsLens</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">gromko.github.io/vlab</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Додаток В.1</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 w-full space-y-6 flex-1">
+
+    <!-- Перемикач режимів ізопроцесів -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-700 uppercase tracking-wide">1. Оберіть режим ізопроцесу</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Один параметр фіксується автоматично, два інші змінюються за рівнянням Менделєєва — Клапейрона: <span class="font-mono font-semibold text-slate-700">PV = νRT</span></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-isothermal" onclick="setMode('isothermal')" class="mode-btn mode-active px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold transition">
+            Ізотермічний (T = const)
+          </button>
+          <button id="btn-isobaric" onclick="setMode('isobaric')" class="mode-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-sm font-semibold transition">
+            Ізобарний (P = const)
+          </button>
+          <button id="btn-isochoric" onclick="setMode('isochoric')" class="mode-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-sm font-semibold transition">
+            Ізохорний (V = const)
+          </button>
+        </div>
+      </div>
+      <div id="law-banner" class="mt-3 p-3 rounded-xl bg-sky-50 border border-sky-100 text-sm text-sky-900 flex flex-wrap items-center justify-between gap-2">
+        <span><strong>Закон Бойля — Маріотта:</strong> при T = const добуток тиску на об'єм залишається сталим (<strong>P · V = const</strong>).</span>
+        <span class="font-mono text-xs bg-white px-2 py-1 rounded border border-sky-200">Графік: P(V) — гіпербола</span>
+      </div>
+    </section>
+
+    <!-- Двоколонковий робочий стіл -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Ліва колонка: Керування параметрами -->
+      <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-slate-700 uppercase tracking-wide">2. Параметри експерименту</h2>
+            <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-lg">
+              <input type="checkbox" id="blind-mode" onchange="toggleBlindMode()" class="rounded border-amber-400">
+              <span>Сліпий дослід (сховати ν)</span>
+            </label>
+          </div>
+
+          <!-- Кількість речовини ν -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="slider-n" class="font-medium text-slate-700">Кількість речовини (ν):</label>
+              <span id="val-n" class="font-mono font-bold text-sky-700">1.00 моль</span>
+            </div>
+            <input id="slider-n" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full" oninput="onParamChange('n')" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+              <span>0.5 моль</span><span>2.0 моль</span>
+            </div>
+          </div>
+
+          <!-- Об'єм V -->
+          <div id="ctrl-v" class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="slider-v" class="font-medium text-slate-700">Об'єм посудини (V):</label>
+              <span id="val-v" class="font-mono font-bold text-emerald-700">5.0 л</span>
+            </div>
+            <input id="slider-v" type="range" min="1.0" max="10.0" step="0.2" value="5.0" class="w-full" oninput="onParamChange('v')" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+              <span>1.0 л (0.001 м³)</span><span>10.0 л (0.010 м³)</span>
+            </div>
+          </div>
+
+          <!-- Температура T -->
+          <div id="ctrl-t" class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="slider-t" class="font-medium text-slate-700">Температура (T):</label>
+              <span id="val-t" class="font-mono font-bold text-rose-600">300 К (27 °C)</span>
+            </div>
+            <input id="slider-t" type="range" min="200" max="600" step="10" value="300" class="w-full" oninput="onParamChange('t')" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+              <span>200 К (-73 °C)</span><span>600 К (327 °C)</span>
+            </div>
+          </div>
+
+          <!-- Перевірка в режимі сліпого досліду -->
+          <div id="blind-check-box" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+            <p class="text-xs text-amber-900 font-medium">За виміряними P, V і T обчисліть приховану кількість речовини ν (моль):</p>
+            <div class="flex gap-2">
+              <input id="blind-guess" type="number" step="0.01" placeholder="Наприклад: 1.25" class="flex-1 px-3 py-1.5 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              <button onclick="checkBlindGuess()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-lg transition">Перевірити</button>
+            </div>
+            <p id="blind-feedback" class="text-xs font-medium"></p>
+          </div>
+        </div>
+
+        <!-- Кнопки дій -->
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button onclick="recordPoint()" class="px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+            + Записати точку
+          </button>
+          <button onclick="resetExperiment()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition">
+            Скинути дослід
+          </button>
+        </div>
+      </div>
+
+      <!-- Права колонка: Анімований циліндр із поршнем і манометром -->
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-semibold text-slate-700 uppercase tracking-wide">3. Модель циліндра з поршнем</h2>
+          <div class="flex gap-3 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">
+              P = <strong id="readout-p">498.8</strong> кПа
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">
+              V = <strong id="readout-v">5.0</strong> л
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-200">
+              T = <strong id="readout-t">300</strong> К
+            </span>
+          </div>
+        </div>
+
+        <!-- SVG-сцена циліндра -->
+        <div class="relative bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg id="gas-svg" viewBox="0 0 600 280" class="w-full h-auto max-h-[280px]">
+            <!-- Сітка фону -->
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="600" height="280" fill="url(#grid)" />
+
+            <!-- Циліндр -->
+            <rect x="80" y="60" width="320" height="170" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="4" />
+            <!-- Газова область -->
+            <g id="particles-layer"></g>
+
+            <!-- Поршень -->
+            <g id="piston-group" transform="translate(240, 0)">
+              <rect x="0" y="62" width="18" height="166" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2" rx="2"/>
+              <rect x="18" y="135" width="170" height="20" fill="#64748b" stroke="#94a3b8" stroke-width="1.5" rx="2"/>
+              <circle cx="9" cy="145" r="4" fill="#334155"/>
+            </g>
+
+            <!-- Манометр -->
+            <g transform="translate(150, 20)">
+              <line x1="0" y1="22" x2="0" y2="40" stroke="#94a3b8" stroke-width="6"/>
+              <circle cx="0" cy="14" r="24" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
+              <text x="0" y="29" text-anchor="middle" font-size="8" font-weight="bold" fill="#334155">кПа</text>
+              <line id="gauge-needle" x1="0" y1="14" x2="0" y2="-4" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="0" cy="14" r="3" fill="#0f172a"/>
+            </g>
+
+            <!-- Термометр -->
+            <g transform="translate(460, 70)">
+              <rect x="-8" y="0" width="16" height="120" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+              <rect id="thermo-fill" x="-4" y="60" width="8" height="60" rx="4" fill="#ef4444"/>
+              <circle cx="0" cy="130" r="14" fill="#ef4444" stroke="#64748b" stroke-width="2"/>
+              <text x="20" y="10" font-size="11" fill="#cbd5e1">600 K</text>
+              <text x="20" y="65" font-size="11" fill="#cbd5e1">400 K</text>
+              <text x="20" y="120" font-size="11" fill="#cbd5e1">200 K</text>
+            </g>
+
+            <!-- Шкала об'єму під циліндром -->
+            <text x="80" y="250" font-size="11" fill="#94a3b8">0 л</text>
+            <text x="235" y="250" font-size="11" fill="#94a3b8" text-anchor="middle">5 л</text>
+            <text x="395" y="250" font-size="11" fill="#94a3b8" text-anchor="end">10 л</text>
+            <text x="240" y="268" font-size="10" fill="#64748b" text-anchor="middle">R = 8.314 Дж/(моль·К) • P = νRT / V</text>
+          </svg>
+        </div>
+
+        <p class="text-xs text-slate-500 mt-2">
+          Підказка: швидкість руху молекул наочно залежить від температури <strong>T</strong> (за формулою середньої квадратичної швидкості), а тиск <strong>P</strong> зростає при зменшенні об'єму або нагріванні.
+        </p>
+      </div>
+    </section>
+
+    <!-- Живий графік ізопроцесу -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-700 uppercase tracking-wide">4. Живий графік ізопроцесу</h2>
+          <p id="graph-subtitle" class="text-xs text-slate-500">Залежність тиску P (кПа) від об'єму V (л) при T = const</p>
+        </div>
+        <span class="text-xs text-slate-500">Синя лінія — теоретична крива • Червоні точки — ваші записи</span>
+      </div>
+      <div class="w-full overflow-x-auto">
+        <svg id="graph-svg" viewBox="0 0 700 260" class="w-full h-auto max-h-[260px] bg-slate-50 rounded-xl border border-slate-200"></svg>
+      </div>
+    </section>
+
+    <!-- Журнал вимірювань -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-700 uppercase tracking-wide">5. Електронний журнал вимірювань</h2>
+          <p class="text-xs text-slate-500">Автоматично зберігається у браузері (localStorage) • Експорт для Слайду 4 «Живого Дослідницького Логу»</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="exportCSV()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition">
+            Експортувати CSV (UTF-8)
+          </button>
+          <button onclick="clearTable()" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold rounded-lg transition">
+            Очистити журнал
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-2.5">#</th>
+              <th class="px-4 py-2.5">Режим</th>
+              <th class="px-4 py-2.5">ν (моль)</th>
+              <th class="px-4 py-2.5">V (л)</th>
+              <th class="px-4 py-2.5">T (К)</th>
+              <th class="px-4 py-2.5">P (кПа)</th>
+              <th class="px-4 py-2.5">Перевірка (PV / T)</th>
+            </tr>
+          </thead>
+          <tbody id="log-body" class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td colspan="7" class="px-4 py-6 text-center text-slate-400 text-sm">Журнал порожній. Змініть параметри й натисніть «+ Записати точку».</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Блок Reflective Debugging (Anti-AI Design) -->
+    <section class="bg-gradient-to-br from-rose-50 to-amber-50 rounded-2xl shadow-sm border border-rose-200 p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-rose-600 text-white px-2.5 py-0.5 rounded-full mb-1">Anti-AI Design • Reflective Debugging</span>
+          <h2 class="text-base font-bold text-slate-900">6. Вихідний квиток (/exitticket) — «ШІ-Опонент» для Слайду 7 Логу</h2>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-rose-200 p-4 text-sm text-slate-800">
+        <p class="text-xs font-semibold text-rose-700 uppercase mb-1">Згенероване ШІ твердження (містить 2 наукові помилки):</p>
+        <blockquote class="italic text-slate-800 border-l-4 border-rose-400 pl-3 py-1">
+          «При ізотермічному стисненні ідеального газу його тиск зростає прямо пропорційно об'єму, оскільки молекули починають рухатися швидше.»
+        </blockquote>
+      </div>
+
+      <div class="space-y-2">
+        <label for="debug-answer" class="block text-sm font-medium text-slate-700">
+          Спираючись на ваші виміри у симуляторі, опишіть знайдені 2 помилки та сформулюйте правильний висновок:
+        </label>
+        <textarea id="debug-answer" rows="3" placeholder="Помилка 1: ... Помилка 2: ..." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleSolution()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition">
+            Показати еталонну перевірку
+          </button>
+          <button onclick="copyDebugAnswer()" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition">
+            Копіювати відповідь для Слайду 7
+          </button>
+          <span id="copy-status" class="text-xs font-medium text-emerald-700 self-center"></span>
+        </div>
+      </div>
+
+      <div id="debug-solution" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm text-emerald-950 space-y-1.5">
+        <p class="font-bold text-emerald-800">Еталонна перевірка (Senior Reviewer):</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Помилка 1:</strong> тиск зростає не прямо, а <strong>обернено пропорційно</strong> об'єму (P ~ 1/V, закон Бойля — Маріотта).</li>
+          <li><strong>Помилка 2:</strong> оскільки процес ізотермічний (<strong>T = const</strong>), середня кінетична енергія та швидкість теплового руху молекул <strong>не змінюються</strong>. Тиск зростає через збільшення <strong>кількості ударів молекул об стінки посудини на одиницю площі</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-5 border-t border-slate-200 bg-white">
+    STEM-Hub • Методична система «Еко-Детективи» (10–11 класи) • Додаток В.1
+  </footer>
+
+  <script>
+    const R = 8.314; // Дж/(моль·К)
+    const STORAGE_KEY = 'stem_hub_gas_laws_log_v1';
+
+    let state = {
+      mode: 'isothermal', // 'isothermal' | 'isobaric' | 'isochoric'
+      n: 1.0,             // моль
+      V: 5.0,             // л (1 л = 0.001 м³)
+      T: 300,             // К
+      P_fixed: 498.84,    // кПа (для ізобарного)
+      blind: false,
+      secretN: 1.0,
+      logs: []
+    };
+
+    // Завантаження збережених записів
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state.logs = JSON.parse(saved);
+    } catch (e) {}
+
+    // Розрахунок тиску в кПа: P(Па) = νRT / V(м³), V(м³) = V(л)*0.001 => P(кПа) = νRT / V(л)
+    function calcP(n, V, T) {
+      if (V <= 0) return 0;
+      return (n * R * T) / V;
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.remove('mode-active');
+        btn.classList.add('bg-white', 'text-slate-700');
+      });
+      const activeBtn = document.getElementById('btn-' + mode);
+      activeBtn.classList.add('mode-active');
+      activeBtn.classList.remove('bg-white', 'text-slate-700');
+
+      const ctrlV = document.getElementById('ctrl-v');
+      const ctrlT = document.getElementById('ctrl-t');
+      const sliderV = document.getElementById('slider-v');
+      const sliderT = document.getElementById('slider-t');
+      const banner = document.getElementById('law-banner');
+      const graphSub = document.getElementById('graph-subtitle');
+
+      if (mode === 'isothermal') {
+        sliderV.disabled = false;
+        sliderT.disabled = true;
+        ctrlV.classList.remove('opacity-50');
+        ctrlT.classList.add('opacity-50');
+        banner.innerHTML = '<span><strong>Закон Бойля — Маріотта:</strong> при T = const добуток тиску на об'єм залишається сталим (<strong>P · V = const</strong>).</span><span class="font-mono text-xs bg-white px-2 py-1 rounded border border-sky-200">Графік: P(V) — гіпербола</span>';
+        graphSub.textContent = 'Залежність тиску P (кПа) від об'єму V (л) при T = const';
+      } else if (mode === 'isobaric') {
+        state.P_fixed = calcP(activeN(), state.V, state.T);
+        sliderV.disabled = true;
+        sliderT.disabled = false;
+        ctrlV.classList.add('opacity-50');
+        ctrlT.classList.remove('opacity-50');
+        banner.innerHTML = '<span><strong>Закон Гей-Люссака:</strong> при P = const відношення об'єму до температури стале (<strong>V / T = const</strong>).</span><span class="font-mono text-xs bg-white px-2 py-1 rounded border border-sky-200">Графік: V(T) — пряма</span>';
+        graphSub.textContent = 'Залежність об'єму V (л) від температури T (К) при P = const';
+      } else {
+        sliderV.disabled = true;
+        sliderT.disabled = false;
+        ctrlV.classList.add('opacity-50');
+        ctrlT.classList.remove('opacity-50');
+        banner.innerHTML = '<span><strong>Закон Шарля:</strong> при V = const відношення тиску до температури стале (<strong>P / T = const</strong>).</span><span class="font-mono text-xs bg-white px-2 py-1 rounded border border-sky-200">Графік: P(T) — пряма</span>';
+        graphSub.textContent = 'Залежність тиску P (кПа) від температури T (К) при V = const';
+      }
+
+      updateUI();
+    }
+
+    function activeN() {
+      return state.blind ? state.secretN : state.n;
+    }
+
+    function onParamChange(changed) {
+      if (changed === 'n' && !state.blind) {
+        state.n = parseFloat(document.getElementById('slider-n').value);
+      }
+      if (changed === 'v') {
+        state.V = parseFloat(document.getElementById('slider-v').value);
+      }
+      if (changed === 't') {
+        state.T = parseFloat(document.getElementById('slider-t').value);
+        if (state.mode === 'isobaric' && state.P_fixed > 0) {
+          let newV = (activeN() * R * state.T) / state.P_fixed;
+          newV = Math.max(1.0, Math.min(10.0, newV));
+          state.V = Math.round(newV * 10) / 10;
+          document.getElementById('slider-v').value = state.V;
+        }
+      }
+      updateUI();
+    }
+
+    function toggleBlindMode() {
+      state.blind = document.getElementById('blind-mode').checked;
+      const box = document.getElementById('blind-check-box');
+      const sliderN = document.getElementById('slider-n');
+      const feedback = document.getElementById('blind-feedback');
+      feedback.textContent = '';
+
+      if (state.blind) {
+        state.secretN = Math.round((0.6 + Math.random() * 1.3) * 100) / 100;
+        sliderN.disabled = true;
+        box.classList.remove('hidden');
+      } else {
+        sliderN.disabled = false;
+        box.classList.add('hidden');
+      }
+      updateUI();
+    }
+
+    function checkBlindGuess() {
+      const guess = parseFloat(document.getElementById('blind-guess').value);
+      const fb = document.getElementById('blind-feedback');
+      if (isNaN(guess)) {
+        fb.textContent = 'Введіть числове значення.';
+        fb.className = 'text-xs font-medium text-rose-600';
+        return;
+      }
+      const diff = Math.abs(guess - state.secretN);
+      if (diff <= 0.05) {
+        fb.textContent = `Правильно! Точне значення ν = ${state.secretN.toFixed(2)} моль.`;
+        fb.className = 'text-xs font-medium text-emerald-700';
+      } else {
+        fb.textContent = `Поки неточно (похибка ${diff.toFixed(2)} моль). Перевірте формулу ν = (P·V) / (R·T).`;
+        fb.className = 'text-xs font-medium text-rose-600';
+      }
+    }
+
+    function updateUI() {
+      const n = activeN();
+      const P = calcP(n, state.V, state.T);
+
+      document.getElementById('val-n').textContent = state.blind ? '??? (приховано)' : `${n.toFixed(2)} моль`;
+      document.getElementById('val-v').textContent = `${state.V.toFixed(1)} л`;
+      document.getElementById('val-t').textContent = `${Math.round(state.T)} К (${Math.round(state.T - 273)} °C)`;
+
+      document.getElementById('readout-p').textContent = P.toFixed(1);
+      document.getElementById('readout-v').textContent = state.V.toFixed(1);
+      document.getElementById('readout-t').textContent = Math.round(state.T);
+
+      // Поршень: V від 1 до 10 л -> x від 112 до 380
+      const pistonX = 80 + (state.V / 10.0) * 300;
+      document.getElementById('piston-group').setAttribute('transform', `translate(${pistonX}, 0)`);
+
+      // Стрілка манометра (P від 0 до 2500 кПа -> кут -120° до +120°)
+      const clampedP = Math.min(2500, Math.max(0, P));
+      const angleDeg = -120 + (clampedP / 2500) * 240;
+      const angleRad = (angleDeg - 90) * Math.PI / 180;
+      const nx = Math.cos(angleRad) * 18;
+      const ny = 14 + Math.sin(angleRad) * 18;
+      const needle = document.getElementById('gauge-needle');
+      needle.setAttribute('x2', nx.toFixed(1));
+      needle.setAttribute('y2', ny.toFixed(1));
+
+      // Термометр (T від 200 до 600 К)
+      const ratioT = (state.T - 200) / 400;
+      const h = 15 + ratioT * 100;
+      const y = 120 - h;
+      const tf = document.getElementById('thermo-fill');
+      tf.setAttribute('y', y.toFixed(1));
+      tf.setAttribute('height', h.toFixed(1));
+
+      renderGraph();
+      renderTable();
+    }
+
+    // Анімація частинок газу
+    const particlesLayer = document.getElementById('particles-layer');
+    const PARTICLE_COUNT = 28;
+    const particles = [];
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('r', '4');
+      c.setAttribute('fill', '#38bdf8');
+      particlesLayer.appendChild(c);
+      particles.push({
+        el: c,
+        x: 90 + Math.random() * 140,
+        y: 70 + Math.random() * 150,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: (Math.random() - 0.5) * 2.2
+      });
+    }
+
+    function animateParticles() {
+      const maxRight = 80 + (state.V / 10.0) * 300 - 4;
+      const speedFactor = Math.sqrt(state.T / 300);
+
+      for (const p of particles) {
+        p.x += p.vx * speedFactor * 1.4;
+        p.y += p.vy * speedFactor * 1.4;
+
+        if (p.x < 86) { p.x = 86; p.vx = Math.abs(p.vx); }
+        if (p.x > maxRight) { p.x = maxRight; p.vx = -Math.abs(p.vx); }
+        if (p.y < 66) { p.y = 66; p.vy = Math.abs(p.vy); }
+        if (p.y > 224) { p.y = 224; p.vy = -Math.abs(p.vy); }
+
+        // Колір від холодного (синій) до гарячого (помаранчево-червоний)
+        if (state.T < 280) p.el.setAttribute('fill', '#38bdf8');
+        else if (state.T < 420) p.el.setAttribute('fill', '#facc15');
+        else p.el.setAttribute('fill', '#f87171');
+
+        p.el.setAttribute('cx', p.x.toFixed(1));
+        p.el.setAttribute('cy', p.y.toFixed(1));
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    // Графік SVG
+    function renderGraph() {
+      const svg = document.getElementById('graph-svg');
+      const padL = 65, padR = 30, padT = 25, padB = 45;
+      const W = 700 - padL - padR;
+      const H = 260 - padT - padB;
+      const n = activeN();
+
+      let xLabel = 'V (л)', yLabel = 'P (кПа)';
+      let xMin = 1, xMax = 10, yMin = 0, yMax = 2500;
+      let pathD = '';
+
+      if (state.mode === 'isothermal') {
+        xLabel = 'V (л)'; yLabel = 'P (кПа)';
+        xMin = 1; xMax = 10; yMin = 0; yMax = Math.max(1500, calcP(n, 1.0, state.T) * 1.05);
+        for (let i = 0; i <= 60; i++) {
+          const v = xMin + (i / 60) * (xMax - xMin);
+          const p = calcP(n, v, state.T);
+          const sx = padL + ((v - xMin) / (xMax - xMin)) * W;
+          const sy = padT + H - (Math.min(p, yMax) / yMax) * H;
+          pathD += (i === 0 ? 'M' : 'L') + sx.toFixed(1) + ',' + sy.toFixed(1) + ' ';
+        }
+      } else if (state.mode === 'isobaric') {
+        xLabel = 'T (К)'; yLabel = 'V (л)';
+        xMin = 200; xMax = 600; yMin = 0; yMax = 11;
+        for (let i = 0; i <= 40; i++) {
+          const t = xMin + (i / 40) * (xMax - xMin);
+          const v = (n * R * t) / state.P_fixed;
+          const sx = padL + ((t - xMin) / (xMax - xMin)) * W;
+          const sy = padT + H - (Math.min(v, yMax) / yMax) * H;
+          pathD += (i === 0 ? 'M' : 'L') + sx.toFixed(1) + ',' + sy.toFixed(1) + ' ';
+        }
+      } else {
+        xLabel = 'T (К)'; yLabel = 'P (кПа)';
+        xMin = 200; xMax = 600; yMin = 0; yMax = Math.max(1200, calcP(n, state.V, 600) * 1.1);
+        for (let i = 0; i <= 40; i++) {
+          const t = xMin + (i / 40) * (xMax - xMin);
+          const p = calcP(n, state.V, t);
+          const sx = padL + ((t - xMin) / (xMax - xMin)) * W;
+          const sy = padT + H - (Math.min(p, yMax) / yMax) * H;
+          pathD += (i === 0 ? 'M' : 'L') + sx.toFixed(1) + ',' + sy.toFixed(1) + ' ';
+        }
+      }
+
+      let html = `
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + H}" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="#64748b" stroke-width="1.5"/>
+        <text x="${padL + W/2}" y="248" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">${xLabel}</text>
+        <text x="18" y="${padT + H/2}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 18 ${padT + H/2})">${yLabel}</text>
+        <path d="${pathD}" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+      `;
+
+      // Сітка та підписи осей
+      for (let i = 0; i <= 4; i++) {
+        const xv = xMin + (i / 4) * (xMax - xMin);
+        const sx = padL + (i / 4) * W;
+        html += `<line x1="${sx}" y1="${padT + H}" x2="${sx}" y2="${padT + H + 5}" stroke="#64748b"/>`;
+        html += `<text x="${sx}" y="${padT + H + 18}" text-anchor="middle" font-size="10" fill="#64748b">${xv.toFixed(state.mode === 'isothermal' ? 1 : 0)}</text>`;
+
+        const yv = (i / 4) * yMax;
+        const sy = padT + H - (i / 4) * H;
+        html += `<line x1="${padL}" y1="${sy}" x2="${padL + W}" y2="${sy}" stroke="#e2e8f0" stroke-dasharray="4 4"/>`;
+        html += `<text x="${padL - 8}" y="${sy + 3}" text-anchor="end" font-size="10" fill="#64748b">${yv.toFixed(state.mode === 'isobaric' ? 1 : 0)}</text>`;
+      }
+
+      // Записані точки
+      state.logs.filter(l => l.mode === state.mode).forEach(pt => {
+        let pxVal = state.mode === 'isothermal' ? pt.V : pt.T;
+        let pyVal = state.mode === 'isobaric' ? pt.V : pt.P;
+        const sx = padL + ((pxVal - xMin) / (xMax - xMin)) * W;
+        const sy = padT + H - (Math.min(pyVal, yMax) / yMax) * H;
+        if (sx >= padL && sx <= padL + W && sy >= padT && sy <= padT + H) {
+          html += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"/>`;
+        }
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function recordPoint() {
+      const n = activeN();
+      const P = calcP(n, state.V, state.T);
+      state.logs.push({
+        mode: state.mode,
+        modeLabel: state.mode === 'isothermal' ? 'Ізотермічний' : (state.mode === 'isobaric' ? 'Ізобарний' : 'Ізохорний'),
+        n: Number(n.toFixed(2)),
+        V: Number(state.V.toFixed(2)),
+        T: Math.round(state.T),
+        P: Number(P.toFixed(1)),
+        ratio: Number(((P * state.V) / state.T).toFixed(3))
+      });
+      saveLogs();
+      updateUI();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('log-body');
+      if (state.logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400 text-sm">Журнал порожній. Змініть параметри й натисніть «+ Записати точку».</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.logs.map((row, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2 font-mono text-xs text-slate-500">${idx + 1}</td>
+          <td class="px-4 py-2 text-xs font-medium">${row.modeLabel}</td>
+          <td class="px-4 py-2 font-mono text-xs">${state.blind ? '???' : row.n.toFixed(2)}</td>
+          <td class="px-4 py-2 font-mono text-xs">${row.V.toFixed(2)}</td>
+          <td class="px-4 py-2 font-mono text-xs">${row.T}</td>
+          <td class="px-4 py-2 font-mono text-xs font-semibold text-indigo-700">${row.P.toFixed(1)}</td>
+          <td class="px-4 py-2 font-mono text-xs text-emerald-700">${row.ratio.toFixed(3)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function saveLogs() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.logs)); } catch (e) {}
+    }
+
+    function clearTable() {
+      state.logs = [];
+      saveLogs();
+      updateUI();
+    }
+
+    function resetExperiment() {
+      state.n = 1.0; state.V = 5.0; state.T = 300;
+      document.getElementById('slider-n').value = 1.0;
+      document.getElementById('slider-v').value = 5.0;
+      document.getElementById('slider-t').value = 300;
+      if (state.mode === 'isobaric') state.P_fixed = calcP(activeN(), state.V, state.T);
+      updateUI();
+    }
+
+    function exportCSV() {
+      if (state.logs.length === 0) return;
+      const header = ['№', 'Режим', 'ν (моль)', 'V (л)', 'T (К)', 'P (кПа)', 'PV/T'];
+      const rows = state.logs.map((r, i) => [i + 1, r.modeLabel, state.blind ? '???' : r.n, r.V, r.T, r.P, r.ratio]);
+      const csv = '\uFEFF' + [header, ...rows].map(e => e.join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '03-gas-laws-log.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function toggleSolution() {
+      document.getElementById('debug-solution').classList.toggle('hidden');
+    }
+
+    function copyDebugAnswer() {
+      const text = document.getElementById('debug-answer').value.trim();
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const st = document.getElementById('copy-status');
+        st.textContent = 'Скопійовано для Слайду 7!';
+        setTimeout(() => st.textContent = '', 2500);
+      });
+    }
+
+    // Старт
+    setMode('isothermal');
+    animateParticles();
+  </script>
+</body>
+</html>

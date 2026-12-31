@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Методичний лист №3: Газові закони | STEM-хаб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <div class="no-print flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition shadow-sm">← На головну (STEM-хаб)</a>
+      <div class="flex flex-wrap gap-2">
+        <a href="../teacher/03-gas-laws.html" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs sm:text-sm font-semibold hover:bg-sky-700 transition">Симулятор</a>
+        <a href="../student-projects/03-gas-home-lab.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">Домашній дослід</a>
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">Друк / PDF</button>
+      </div>
+    </div>
+
+    <header class="card bg-gradient-to-br from-slate-900 via-sky-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-3">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/30 text-sky-200 text-xs font-semibold uppercase tracking-wide">
+        <span>Методичний лист №3</span>
+        <span>•</span>
+        <span>teacher-guides/03-gas-laws-guide.html</span>
+        <span>•</span>
+        <span>Фізика 10 клас (Додаток В.1)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Лабораторія ізопроцесів ідеального газу (PV = νRT)</h1>
+      <p class="text-sky-100/90 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Дидактичний супровід для вчителя до симулятора <strong>03-gas-laws.html</strong> (орієнтир: PhysicsLens, gromko.github.io/vlab) та домашнього досліду <strong>03-gas-home-lab.html</strong>.
+      </p>
+    </header>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">1. Паспорт уроку та таксономії</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div><strong class="text-slate-900">Клас / Предмет:</strong> 10 клас (НУШ), фізика (молекулярна фізика, ізопроцеси).</div>
+          <div><strong class="text-slate-900">Тип уроку:</strong> Урок-віртуальний практикум (Додаток В.1 магістерської роботи).</div>
+          <div><strong class="text-slate-900">Платформи-орієнтири:</strong> PhET Gas Properties, PhysicsLens, gromko.github.io/vlab.</div>
+          <div><strong class="text-slate-900">Prompt-коди:</strong> <code>/flowchart</code>, <code>/dashboard</code>, <code>/comparison</code>.</div>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50 border border-sky-100 space-y-1.5">
+          <div><strong class="text-sky-900">За Блумом:</strong> Аналіз та Оцінка (графіки P(V), V(T), P(T) та дебаггінг ШІ).</div>
+          <div><strong class="text-sky-900">За SOLO:</strong> Взаємопов’язаний рівень (поєднання P, V, T у рівняння PV = νRT).</div>
+          <div><strong class="text-sky-900">За DOK (Webb):</strong> Рівень 3 (Стратегічне мислення).</div>
+          <div><strong class="text-sky-900">Anti-AI механізм:</strong> «Сліпий дослід» (приховане ν) + спростування помилки ШІ.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">2. Покроковий таймінг уроку (45 хв)</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3 font-bold">Етап / Час</th>
+              <th class="px-4 py-3 font-bold">Діяльність вчителя</th>
+              <th class="px-4 py-3 font-bold">Діяльність учнів</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-sky-800 whitespace-nowrap">1. Актуалізація<br><span class="text-xs text-slate-500">7 хв</span></td>
+              <td class="px-4 py-3">Демонструє алгоритм роботи в симуляторі (<code>/flowchart</code>): фіксація параметра → зміна стану → запис у журнал.</td>
+              <td class="px-4 py-3">Перемикають режими (T=const, P=const, V=const) та спостерігають за стрілкою манометра й термометром.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-sky-800 whitespace-nowrap">2. Віртуальний дослід<br><span class="text-xs text-slate-500">20 хв</span></td>
+              <td class="px-4 py-3">Скеровує парну роботу: серія 1 (ізотермічний), серія 2 (ізобарний). За бажанням вмикає «Сліпий дослід».</td>
+              <td class="px-4 py-3">Збирають дані у таблицю <code>/dashboard</code>, перевіряють сталість <code>PV/T</code>, експортують CSV для Слайду 4 Логу.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-amber-800 whitespace-nowrap">3. Reflective Debugging<br><span class="text-xs text-slate-500">13 хв</span></td>
+              <td class="px-4 py-3">Виводить «ШІ-Опонент»: твердження про прямо пропорційну залежність P(V) і зміну швидкості молекул при T=const.</td>
+              <td class="px-4 py-3">Знаходять обидві наукові помилки, перевіряють за еталоном Senior Reviewer і копіюють на Слайд 7.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-emerald-800 whitespace-nowrap">4. Підсумок і ДЗ<br><span class="text-xs text-slate-500">5 хв</span></td>
+              <td class="px-4 py-3">Узагальнює через таблицю <code>/comparison</code> та пояснює правила безпеки для домашнього досліду.</td>
+              <td class="px-4 py-3">Обирають Ранг домашнього досліду (кулька+пляшка / шприц без голки / тиск у шинах взимку).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-lg font-bold text-slate-900">3. Готовий PARTS-промпт для вчителя (порівняльна таблиця)</h2>
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+        <div><span class="text-sky-400 font-bold">[Prompt Code]:</span> /comparison /exitticket</div>
+        <div><span class="text-emerald-400 font-bold">P (Persona):</span> Ти — досвідчений методист фізики старшої школи (10 клас НУШ).</div>
+        <div><span class="text-emerald-400 font-bold">A (Assignments):</span> Створи порівняльну таблицю трьох ізопроцесів (ізотермічний, ізобарний, ізохорний) із формулами, назвами законів та виглядом графіків.</div>
+        <div><span class="text-emerald-400 font-bold">R (Rules):</span> Використай <em>Chain of Thought</em>: перевір розмірності (P у кПа, V у л, T у К, R = 8.314 Дж/(моль·К)). Додай 1 життєвий приклад для кожного процесу.</div>
+        <div><span class="text-emerald-400 font-bold">T (Tools):</span> Симулятор 03-gas-laws.html, Google Classroom.</div>
+        <div><span class="text-emerald-400 font-bold">S (Steps):</span> Видай таблицю Markdown та 2 питання для швидкої рефлексії /exitticket.</div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 py-4">
+      STEM-хаб природничих наук • Магістерська робота 2027 • teacher-guides/03-gas-laws-guide.html
+    </footer>
+  </div>
+</body>
+</html>

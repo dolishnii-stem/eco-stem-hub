@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Живий Дослідницький Лог (8 слайдів) — Еко-Детективи</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1a2642;
+      --border: #2a3b63;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #172554 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 18px;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, rgba(52,211,153,0.14), rgba(56,189,248,0.12));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56,189,248,0.35);
+      background: rgba(56,189,248,0.14);
+      color: var(--accent);
+    }
+    .badge.green {
+      border-color: rgba(52,211,153,0.4);
+      background: rgba(52,211,153,0.14);
+      color: var(--emerald);
+    }
+
+    header h1 { font-size: 1.38rem; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--emerald));
+      transition: width 0.25s ease;
+    }
+
+    .slide-nav {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) { .slide-nav { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 520px) { .slide-nav { grid-template-columns: repeat(2, 1fr); } }
+
+    .nav-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn span { display: block; font-size: 0.7rem; font-weight: 400; margin-top: 2px; opacity: 0.85; }
+    .nav-btn:hover { border-color: var(--accent); color: var(--text); }
+    .nav-btn.active {
+      background: rgba(56,189,248,0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .nav-btn.done { border-color: rgba(52,211,153,0.55); }
+
+    .slide-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .slide-panel.active { display: block; }
+
+    .slide-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .slide-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(251,191,36,0.12);
+      border: 1px solid rgba(251,191,36,0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .slide-header h2 { font-size: 1.24rem; margin-top: 4px; }
+    .slide-header p { color: var(--muted); font-size: 0.88rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #e0f2fe;
+    }
+    .field small { display: block; color: var(--muted); font-size: 0.78rem; margin-bottom: 5px; }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .ranks-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+    @media (max-width: 720px) { .ranks-row { grid-template-columns: 1fr; } }
+
+    .rank-option {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .rank-option.selected {
+      border-color: var(--emerald);
+      background: rgba(52,211,153,0.12);
+    }
+    .rank-option strong { display: block; font-size: 0.9rem; color: var(--emerald); }
+    .rank-option span { font-size: 0.78rem; color: var(--muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.86rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px;
+      text-align: left;
+    }
+    th { background: var(--surface-alt); color: var(--accent); }
+    td input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 4px;
+      font-size: 0.86rem;
+    }
+    td input:focus { outline: none; background: rgba(56,189,248,0.08); border-radius: 4px; }
+
+    .tip-box {
+      background: var(--bg);
+      border-left: 3px solid var(--purple);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-top: 10px;
+    }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 720px) { .rating-grid { grid-template-columns: 1fr; } }
+
+    .skill-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .skill-item select { width: 78px; padding: 6px; text-align: center; }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    button.btn, a.btn {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.btn.secondary, a.btn.secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.btn.success, a.btn.success { background: var(--emerald); color: #064e3b; }
+    button.btn:hover, a.btn:hover { opacity: 0.92; }
+
+    .status-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #065f46;
+      color: #ecfdf5;
+      border: 1px solid #34d399;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+      z-index: 100;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 18px;
+    }
+
+    @media print {
+      body { background: #fff; color: #111; padding: 10px; }
+      .header-actions, .slide-nav, .slide-footer, .progress-wrap { display: none; }
+      .slide-panel { display: block !important; page-break-after: always; border: 1px solid #ccc; margin-bottom: 14px; background: #fff; color: #111; }
+      input, textarea, select { border: 1px solid #999; color: #111; background: #fff; }
+      .tip-box { background: #f8fafc; color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="badges">
+          <span class="badge green">Учнівський конструктор · c1</span>
+          <span class="badge">Еко-Детективи · 10 клас</span>
+          <span class="badge">Canva / Slides · Оцінювання 360°</span>
+        </div>
+        <h1>Живий Дослідницький Лог (8 слайдів)</h1>
+        <p>Командний простір для фіксації гіпотези, віртуальних вимірювань, ШІ-аналітики, аномалій та фінального постера <code>/poster</code>.</p>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html" class="btn secondary">&larr; На головну (STEM-хаб)</a>
+        <button class="btn secondary" onclick="exportLog()">Експорт (.txt)</button>
+        <button class="btn success" onclick="window.print()">Друк / PDF</button>
+        <button class="btn secondary" onclick="resetAll()">Очистити</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div style="font-size:0.86rem; font-weight:600;">Прогрес заповнення Логу: <span id="prog-text" style="color:var(--emerald);">0 / 8 слайдів</span></div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill"></div></div>
+      <div style="font-size:0.78rem; color:var(--muted);" id="save-status">Автозбереження у браузері увімкнено</div>
+    </div>
+
+    <div class="slide-nav" id="slide-nav">
+      <button class="nav-btn active" onclick="goSlide(1)">Слайд 1<span>Команда</span></button>
+      <button class="nav-btn" onclick="goSlide(2)">Слайд 2<span>Гіпотеза</span></button>
+      <button class="nav-btn" onclick="goSlide(3)">Слайд 3<span>Протокол</span></button>
+      <button class="nav-btn" onclick="goSlide(4)">Слайд 4<span>Таблиця</span></button>
+      <button class="nav-btn" onclick="goSlide(5)">Слайд 5<span>Промпти</span></button>
+      <button class="nav-btn" onclick="goSlide(6)">Слайд 6<span>Візуал ШІ</span></button>
+      <button class="nav-btn" onclick="goSlide(7)">Слайд 7<span>Аномалії</span></button>
+      <button class="nav-btn" onclick="goSlide(8)">Слайд 8<span>Постер</span></button>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <section class="slide-panel active" id="slide-1">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">Блок 1 · Урок 1</span>
+          <h2>Слайд 1. Герб та склад команди</h2>
+          <p>Зафіксуйте назву команди, оберіть Ранг складності та розподіліть ролі.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Назва команди</label>
+          <input type="text" data-key="s1_team" placeholder="Наприклад: Вартові Біосфери" />
+        </div>
+        <div class="field">
+          <label>Клас та дата старту</label>
+          <input type="text" data-key="s1_class" placeholder="10-А клас, дата..." />
+        </div>
+      </div>
+      <div class="field">
+        <label>Оберіть Ранг складності команди</label>
+        <div class="ranks-row" id="rank-cards">
+          <div class="rank-option" onclick="selectRank('Ранг 1: Молодший Лаборант', this)">
+            <strong>Ранг 1 · Молодший Лаборант</strong>
+            <span>1 параметр, базове моделювання та прості висновки.</span>
+          </div>
+          <div class="rank-option" onclick="selectRank('Ранг 2: Еко-Аналітик', this)">
+            <strong>Ранг 2 · Еко-Аналітик</strong>
+            <span>3 фактори, порівняльний аналіз і графіки залежностей.</span>
+          </div>
+          <div class="rank-option" onclick="selectRank('Ранг 3: Головний Еколог', this)">
+            <strong>Ранг 3 · Головний Еколог</strong>
+            <span>Міждисциплінарний проєкт, аномалії та прогноз через ШІ.</span>
+          </div>
+        </div>
+        <input type="hidden" data-key="s1_rank" id="s1_rank" />
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Керівник</label><input type="text" data-key="s1_lead" placeholder="ПІБ учня" /></div>
+        <div class="field"><label>Експериментатор</label><input type="text" data-key="s1_exp" placeholder="ПІБ учня" /></div>
+        <div class="field"><label>ШІ-Аналітик</label><input type="text" data-key="s1_ai" placeholder="ПІБ учня" /></div>
+        <div class="field"><label>Дизайнер</label><input type="text" data-key="s1_des" placeholder="ПІБ учня" /></div>
+      </div>
+      <div class="tip-box"><strong>Підказка:</strong> згенеруйте емблему команди у Canva Magic Media та вставте її на Слайд 1 у вашій презентації.</div>
+      <div class="slide-footer">
+        <span></span>
+        <button class="btn" onclick="goSlide(2)">Далі: Слайд 2 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide-panel" id="slide-2">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">Блок 1 · Урок 1</span>
+          <h2>Слайд 2. Науковий контекст і гіпотеза</h2>
+          <p>Сформулюйте екологічну проблему, дослідницьке питання та робочу гіпотезу.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label>Опис екологічної / природничої проблеми</label>
+        <textarea data-key="s2_context" placeholder="Яке явище чи проблему досліджує ваша команда?"></textarea>
+      </div>
+      <div class="field">
+        <label>Проблемне запитання дослідження</label>
+        <input type="text" data-key="s2_question" placeholder="Як зміниться ..., якщо ...?" />
+      </div>
+      <div class="field">
+        <label>Робоча гіпотеза команди</label>
+        <textarea data-key="s2_hypothesis" placeholder="Якщо ..., то ..., оскільки ..."></textarea>
+      </div>
+      <div class="slide-footer">
+        <button class="btn secondary" onclick="goSlide(1)">&larr; Слайд 1</button>
+        <button class="btn" onclick="goSlide(3)">Далі: Слайд 3 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide-panel" id="slide-3">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">Блок 2 · Урок 2</span>
+          <h2>Слайд 3. Протокол експерименту</h2>
+          <p>Опишіть симулятор, змінні величини та покроковий хід досліду.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Використана платформа / симуляція</label>
+          <input type="text" data-key="s3_sim" placeholder="PhET, Vascak.cz, Walter Fendt, GeoGebra..." />
+        </div>
+        <div class="field">
+          <label>Посилання на скриншот / симулятор (за наявності)</label>
+          <input type="text" data-key="s3_link" placeholder="https://..." />
+        </div>
+      </div>
+      <div class="field">
+        <label>Покроковий протокол проведення віртуального досліду</label>
+        <textarea data-key="s3_steps" placeholder="1. Встановили параметри...\n2. Змінювали ...\n3. Фіксували ..."></textarea>
+      </div>
+      <div class="tip-box"><strong>Не забудьте:</strong> зробіть 1–2 скриншоти робочого простору симулятора для вставки у Canva / Google Slides.</div>
+      <div class="slide-footer">
+        <button class="btn secondary" onclick="goSlide(2)">&larr; Слайд 2</button>
+        <button class="btn" onclick="goSlide(4)">Далі: Слайд 4 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide-panel" id="slide-4">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">Блок 2 · Урок 2</span>
+          <h2>Слайд 4. Таблиця спостережень</h2>
+          <p>Внесіть виміряні числові параметри та примітки до кожного досліду.</p>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="obs-table">
+          <thead>
+            <tr>
+              <th style="width:50px;">№</th>
+              <th>Досліджуваний параметр (одиниці)</th>
+              <th>Вихідне значення</th>
+              <th>Змінене значення</th>
+              <th>Отриманий результат / спостереження</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><input type="text" data-key="t_1_p" placeholder="напр. T, °C" /></td><td><input type="text" data-key="t_1_a" /></td><td><input type="text" data-key="t_1_b" /></td><td><input type="text" data-key="t_1_r" /></td></tr>
+            <tr><td>2</td><td><input type="text" data-key="t_2_p" /></td><td><input type="text" data-key="t_2_a" /></td><td><input type="text" data-key="t_2_b" /></td><td><input type="text" data-key="t_2_r" /></td></tr>
+            <tr><td>3</td><td><input type="text" data-key="t_3_p" /></td><td><input type="text" data-key="t_3_a" /></td><td><input type="text" data-key="t_3_b" /></td><td><input type="text" data-key="t_3_r" /></td></tr>
+            <tr><td>4</td><td><input type="text" data-key="t_4_p" /></td><td><input type="text" data-key="t_4_a" /></td><td><input type="text" data-key="t_4_b" /></td><td><input type="text" data-key="t_4_r" /></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label>Первинна виявлена закономірність</label>
+        <textarea data-key="s4_summary" placeholder="Коротко опишіть, що показують ваші числа..."></textarea>
+      </div>
+      <div class="slide-footer">
+        <button class="btn secondary" onclick="goSlide(3)">&larr; Слайд 3</button>
+        <button class="btn" onclick="goSlide(5)">Далі: Слайд 5 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide-panel" id="slide-5">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">Блок 3 · Урок 3</span>
+          <h2>Слайд 5. Промпт-коктейль (PARTS)</h2>
+          <p>Збережіть запит до ШІ, який ви використали для аналізу зібраних вимірювань.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>P (Persona / Роль)</label><input type="text" data-key="s5_p" placeholder="Екологічний аналітик..." /></div>
+        <div class="field"><label>A (Assignments / Завдання)</label><input type="text" data-key="s5_a" placeholder="Проаналізуй дані таблиці..." /></div>
+        <div class="field"><label>R (Rules / Правила + Chain of Thought)</label><input type="text" data-key="s5_r" placeholder="Не вигадуй цифр, перевір розрахунки..." /></div>
+        <div class="field"><label>T (Tools / Контекст)</label><input type="text" data-key="s5_t" placeholder="10 клас, інтегрований курс..." /></div>
+      </div>
+      <div class="field">
+        <label>S (Steps / Формат результату та використаний prompt-код)</label>
+        <textarea data-key="s5_s" placeholder="Наприклад: /infographic /flowchart — подай у вигляді 3 тез та схеми..."></textarea>
+      </div>
+      <div class="slide-footer">
+        <button class="btn secondary" onclick="goSlide(4)">&larr; Слайд 4</button>
+        <button class="btn" onclick="goSlide(6)">Далі: Слайд 6 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide-panel" id="slide-6">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">Блок 3 · Урок 3</span>
+          <h2>Слайд 6. Візуалізація ШІ</h2>
+          <p>Зафіксуйте тип візуалу, створеного за prompt-кодами, та ключовий висновок зі схеми.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label>Який prompt-код ви обрали?</label>
+        <select data-key="s6_code">
+          <option value="">— Оберіть код —</option>
+          <option value="/infographic">/infographic — Інфографіка</option>
+          <option value="/flowchart">/flowchart — Блок-схема процесу</option>
+          <option value="/diagram">/diagram — Діаграма / класифікація</option>
+          <option value="/blueprint">/blueprint — Технічне креслення</option>
+          <option value="/explodedview">/explodedview — «Розібраний» вигляд</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Опис згенерованої візуалізації та головна ідея</label>
+        <textarea data-key="s6_desc" placeholder="Які залежності зображено на схемі / інфографіці?"></textarea>
+      </div>
+      <div class="tip-box"><strong>Привид-Помічник:</strong> очікуйте коментар вчителя у Canva щодо точності підписів та відповідності вашим числам зі Слайду 4.</div>
+      <div class="slide-footer">
+        <button class="btn secondary" onclick="goSlide(5)">&larr; Слайд 5</button>
+        <button class="btn" onclick="goSlide(7)">Далі: Слайд 7 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide-panel" id="slide-7">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">Блок 4 · Урок 4</span>
+          <h2>Слайд 7. Журнал аномалій і похибок</h2>
+          <p>Результати перехресного тестування («Полювання на баги») та перевірки відповідей ШІ.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label>Які похибки або «галюцинації» ШІ вдалося виявити (Reflective Debugging)?</label>
+        <textarea data-key="s7_bugs" placeholder="Опишіть неточність та як ваша команда її виправила..."></textarea>
+      </div>
+      <div class="field">
+        <label>Відгук іншої команди після перехресного тестування</label>
+        <textarea data-key="s7_peer" placeholder="Яке запитання чи зауваження поставили вам колеги?"></textarea>
+      </div>
+      <div class="slide-footer">
+        <button class="btn secondary" onclick="goSlide(6)">&larr; Слайд 6</button>
+        <button class="btn" onclick="goSlide(8)">Далі: Слайд 8 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide-panel" id="slide-8">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">Блок 4 · Урок 4</span>
+          <h2>Слайд 8. Підсумковий постер (/poster) і Карта навичок</h2>
+          <p>Сформулюйте фінальний висновок та пройдіть самооцінювання команди (360°).</p>
+        </div>
+      </div>
+      <div class="field">
+        <label>Підтверджено чи спростовано робочу гіпотезу? Чому?</label>
+        <textarea data-key="s8_conclusion" placeholder="Головний науковий висновок на основі експерименту..."></textarea>
+      </div>
+      <div class="field">
+        <label>Екологічна рекомендація / заклик до дії для постера <code>/poster</code></label>
+        <input type="text" data-key="s8_cta" placeholder="Одне чітке речення для аудиторії саміту..." />
+      </div>
+      <div class="field">
+        <label>Самооцінювання «Карта Навичок Дослідника» (1–5)</label>
+        <div class="rating-grid">
+          <div class="skill-item">
+            <span>1. Промпт-інженерія (PARTS / коди)</span>
+            <select data-key="s8_r1"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+          </div>
+          <div class="skill-item">
+            <span>2. Віртуальний експеримент</span>
+            <select data-key="s8_r2"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+          </div>
+          <div class="skill-item">
+            <span>3. Аналіз та моделювання</span>
+            <select data-key="s8_r3"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+          </div>
+          <div class="skill-item">
+            <span>4. Колаборація та фідбек</span>
+            <select data-key="s8_r4"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <button class="btn secondary" onclick="goSlide(7)">&larr; Слайд 7</button>
+        <button class="btn success" onclick="exportLog()">Завершити та експортувати (.txt)</button>
+      </div>
+    </section>
+
+    <footer>
+      Учнівський шаблон-конструктор · Проєкт «Еко-Детективи: Врятувати Біосферу» (10 клас НУШ) · c1
+    </footer>
+  </div>
+
+  <div class="status-toast" id="toast"></div>
+
+  <script>
+    const STORE_KEY = 'eco_detectives_log_v1';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    function goSlide(n) {
+      document.querySelectorAll('.slide-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('slide-' + n).classList.add('active');
+      document.querySelectorAll('.nav-btn')[n - 1].classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectRank(label, el) {
+      document.querySelectorAll('.rank-option').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('s1_rank').value = label;
+      saveData();
+    }
+
+    function getFormData() {
+      const data = {};
+      document.querySelectorAll('[data-key]').forEach(el => {
+        data[el.dataset.key] = el.value;
+      });
+      return data;
+    }
+
+    function saveData() {
+      const data = getFormData();
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {}
+      updateProgress(data);
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        document.querySelectorAll('[data-key]').forEach(el => {
+          if (data[el.dataset.key] !== undefined) el.value = data[el.dataset.key];
+        });
+        if (data.s1_rank) {
+          document.querySelectorAll('.rank-option').forEach(c => {
+            if (c.innerText.includes(data.s1_rank.split(':')[0])) c.classList.add('selected');
+          });
+        }
+        updateProgress(data);
+      } catch (e) {}
+    }
+
+    function updateProgress(data) {
+      const slideChecks = [
+        () => !!(data.s1_team || data.s1_rank || data.s1_lead),
+        () => !!(data.s2_context || data.s2_hypothesis),
+        () => !!(data.s3_sim || data.s3_steps),
+        () => !!(data.t_1_p || data.s4_summary),
+        () => !!(data.s5_p || data.s5_a || data.s5_s),
+        () => !!(data.s6_code || data.s6_desc),
+        () => !!(data.s7_bugs || data.s7_peer),
+        () => !!(data.s8_conclusion || data.s8_cta)
+      ];
+      let done = 0;
+      const btns = document.querySelectorAll('.nav-btn');
+      slideChecks.forEach((fn, i) => {
+        const ok = fn();
+        if (ok) done++;
+        btns[i].classList.toggle('done', ok);
+      });
+      document.getElementById('prog-text').textContent = `${done} / 8 слайдів`;
+      document.getElementById('prog-fill').style.width = `${(done / 8) * 100}%`;
+    }
+
+    function exportLog() {
+      const d = getFormData();
+      const lines = [
+        'ЖИВИЙ ДОСЛІДНИЦЬКИЙ ЛОГ — ЕКО-ДЕТЕКТИВИ (10 клас)',
+        '='.repeat(54),
+        `[СЛАЙД 1] Команда: ${d.s1_team || '—'} | Клас: ${d.s1_class || '—'}`,
+        `Ранг: ${d.s1_rank || '—'}`,
+        `Ролі: Керівник — ${d.s1_lead || '—'}, Експериментатор — ${d.s1_exp || '—'}, ШІ-Аналітик — ${d.s1_ai || '—'}, Дизайнер — ${d.s1_des || '—'}`,
+        '',
+        `[СЛАЙД 2] Контекст: ${d.s2_context || '—'}`,
+        `Питання: ${d.s2_question || '—'}`,
+        `Гіпотеза: ${d.s2_hypothesis || '—'}`,
+        '',
+        `[СЛАЙД 3] Симулятор: ${d.s3_sim || '—'} | Посилання: ${d.s3_link || '—'}`,
+        `Протокол: ${d.s3_steps || '—'}`,
+        '',
+        `[СЛАЙД 4] Спостереження:`,
+        `1. ${d.t_1_p || '—'}: ${d.t_1_a || '—'} -> ${d.t_1_b || '—'} | ${d.t_1_r || '—'}`,
+        `2. ${d.t_2_p || '—'}: ${d.t_2_a || '—'} -> ${d.t_2_b || '—'} | ${d.t_2_r || '—'}`,
+        `3. ${d.t_3_p || '—'}: ${d.t_3_a || '—'} -> ${d.t_3_b || '—'} | ${d.t_3_r || '—'}`,
+        `4. ${d.t_4_p || '—'}: ${d.t_4_a || '—'} -> ${d.t_4_b || '—'} | ${d.t_4_r || '—'}`,
+        `Закономірність: ${d.s4_summary || '—'}`,
+        '',
+        `[СЛАЙД 5] PARTS-промпт: P=${d.s5_p || '—'} | A=${d.s5_a || '—'} | R=${d.s5_r || '—'} | T=${d.s5_t || '—'} | S=${d.s5_s || '—'}`,
+        '',
+        `[СЛАЙД 6] Prompt-код: ${d.s6_code || '—'} | Опис: ${d.s6_desc || '—'}`,
+        '',
+        `[СЛАЙД 7] Аномалії / Reflective Debugging: ${d.s7_bugs || '—'}`,
+        `Фідбек іншої команди: ${d.s7_peer || '—'}`,
+        '',
+        `[СЛАЙД 8] Висновок: ${d.s8_conclusion || '—'}`,
+        `Заклик для /poster: ${d.s8_cta || '—'}`,
+        `Самооцінка (1–5): Промпти=${d.s8_r1 || '—'}, Експеримент=${d.s8_r2 || '—'}, Аналіз=${d.s8_r3 || '—'}, Колаборація=${d.s8_r4 || '—'}`
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `living-research-log-${(d.s1_team || 'team').toLowerCase().replace(/\s+/g, '-')}.txt`;
+      a.click();
+      showToast('Лог експортовано у файл .txt!');
+    }
+
+    function resetAll() {
+      if (!confirm('Очистити всі введені дані в Лозі?')) return;
+      localStorage.removeItem(STORE_KEY);
+      document.querySelectorAll('[data-key]').forEach(el => el.value = '');
+      document.querySelectorAll('.rank-option').forEach(c => c.classList.remove('selected'));
+      updateProgress({});
+      showToast('Усі поля очищено.');
+    }
+
+    document.querySelectorAll('[data-key]').forEach(el => {
+      el.addEventListener('input', saveData);
+      el.addEventListener('change', saveData);
+    });
+
+    loadData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тиждень 7–8: Збір матеріалів та Зала слави | Еко-Детективи</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      #certModal {
+        position: static !important;
+        background: transparent !important;
+        display: flex !important;
+        padding: 0 !important;
+      }
+      #certCard {
+        box-shadow: none !important;
+        border: 4px solid #0f172a !important;
+        width: 100% !important;
+        max-width: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 no-print">
+
+    <!-- Навігація -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition shadow-sm">
+        ← На головну (STEM-хаб)
+      </a>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="exportAllCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">
+          ⬇ Експорт реєстру (CSV)
+        </button>
+        <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">
+          ↺ Скинути до прикладу
+        </button>
+      </div>
+    </div>
+
+    <!-- Шапка -->
+    <header class="bg-gradient-to-br from-slate-900 via-indigo-950 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-3">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold uppercase tracking-wide">
+        <span>Тиждень 7–8</span>
+        <span>•</span>
+        <span>Google Drive & Classroom</span>
+        <span>•</span>
+        <span>Оцінювання 360°</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        Архів проєктів та <span class="text-amber-300">«Зала слави»</span>
+      </h1>
+      <p class="text-slate-200/90 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Фінальний етап STEM-проєкту «Еко-Детективи: Врятувати Біосферу»: централізований збір посилань на <strong>«Живий Дослідницький Лог»</strong> із Google Drive / Classroom, перехресне голосування за номінаціями та генерація віртуальних нагород.
+      </p>
+    </header>
+
+    <!-- Перемикач вкладок -->
+    <div class="flex flex-wrap gap-3">
+      <button id="tab-w7" onclick="switchTab('w7')" class="tab-btn active px-5 py-3 rounded-2xl border border-slate-200 bg-white text-slate-800 font-bold text-sm transition">
+        📂 Тиждень 7: Збір опрацьованих матеріалів
+      </button>
+      <button id="tab-w8" onclick="switchTab('w8')" class="tab-btn px-5 py-3 rounded-2xl border border-slate-200 bg-white text-slate-800 font-bold text-sm transition">
+        🏆 Тиждень 8: «Зала слави» та нагороди
+      </button>
+    </div>
+
+    <!-- ==================== ВКЛАДКА ТИЖНЯ 7 ==================== -->
+    <section id="panel-w7" class="space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Здача командного портфоліо (Drive / Classroom)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Вкажіть перевірені посилання з відкритим доступом «Усім, хто має посилання — перегляд».</p>
+        </div>
+
+        <form id="submitForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Назва команди *</label>
+            <input id="fTeam" type="text" required placeholder="Напр., Вартові Біосфери" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Клас *</label>
+            <select id="fClass" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="10-А">10-А (НУШ)</option>
+              <option value="10-Б">10-Б (НУШ)</option>
+              <option value="11-А">11-А (профільний)</option>
+              <option value="11-Б">11-Б (профільний)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Ранг складності *</label>
+            <select id="fRank" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="Ранг 1: Молодший Лаборант">Ранг 1: Молодший Лаборант</option>
+              <option value="Ранг 2: Еко-Аналітик">Ранг 2: Еко-Аналітик</option>
+              <option value="Ранг 3: Головний Еколог">Ранг 3: Головний Еколог</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Посилання на Google Drive / Canva (Лог 8 слайдів) *</label>
+            <input id="fDrive" type="url" required placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Посилання на Google Classroom (завдання) *</label>
+            <input id="fClassroom" type="url" required placeholder="https://classroom.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Посилання на CSV / додаткові фото досліду</label>
+            <input id="fExtra" type="url" placeholder="https://docs.google.com/spreadsheets/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Короткий опис головного відкриття / спростованої помилки ШІ *</label>
+            <textarea id="fSummary" required rows="2" placeholder="Яку помилку ШІ ви знайшли (Reflective Debugging) і що довели в симуляторі?" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+          </div>
+          <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+              <input id="fIntegrity" type="checkbox" required class="mt-0.5 w-4 h-4 accent-emerald-600 rounded" />
+              <span><strong>Декларація доброчесності:</strong> підтверджуємо, що всі дані зібрано у реальних/віртуальних дослідах, а тексти ШІ пройшли критичний аудит (<em>Reflective Debugging</em>).</span>
+            </label>
+            <button type="submit" class="shrink-0 px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition shadow-sm">
+              + Додати проєкт у «Залу слави»
+            </button>
+          </div>
+        </form>
+
+        <!-- Таблиця зібраних матеріалів -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600">Реєстр зданих робіт (Тиждень 7)</h3>
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-100 text-slate-600 uppercase text-[11px] tracking-wider">
+                <tr>
+                  <th class="px-4 py-3 font-bold">Команда / Клас</th>
+                  <th class="px-4 py-3 font-bold">Ранг</th>
+                  <th class="px-4 py-3 font-bold">Підключені посилання</th>
+                  <th class="px-4 py-3 font-bold">Дата</th>
+                  <th class="px-4 py-3 font-bold text-right">Дія</th>
+                </tr>
+              </thead>
+              <tbody id="archiveTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА ТИЖНЯ 8 ==================== -->
+    <section id="panel-w8" class="hidden space-y-6">
+      <!-- Фільтр та статистика -->
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-500 uppercase mr-1">Фільтр:</span>
+          <button onclick="setFilter('all')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white" data-filter="all">Усі</button>
+          <button onclick="setFilter('Ранг 1')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="Ранг 1">Ранг 1</button>
+          <button onclick="setFilter('Ранг 2')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="Ранг 2">Ранг 2</button>
+          <button onclick="setFilter('Ранг 3')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="Ранг 3">Ранг 3</button>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-slate-600">
+          Усього проєктів: <span id="statCount" class="font-extrabold text-indigo-700">0</span> • Голосів: <span id="statVotes" class="font-extrabold text-emerald-700">0</span>
+        </div>
+      </div>
+
+      <!-- Сітка карток «Зали слави» -->
+      <div id="hallGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 py-2">
+      STEM-хаб природничих наук (10–11 класи) • Тиждень 7–8: Архів & «Зала слави» • Дані зберігаються у браузері (localStorage)
+    </footer>
+  </div>
+
+  <!-- Модальне вікно віртуального сертифіката -->
+  <div id="certModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div id="certCard" class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-10 shadow-2xl border-8 border-double border-amber-500 text-center space-y-5 relative">
+      <button onclick="closeCert()" class="no-print absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      <div class="text-5xl">🏆</div>
+      <div class="text-xs font-bold uppercase tracking-[0.25em] text-amber-600">Сертифікат • «Зала слави» STEM-проєкту</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">«Еко-Детективи: Врятувати Біосферу»</h2>
+      <p class="text-sm text-slate-500">Цим засвідчується, що команда</p>
+      <div id="certTeam" class="text-3xl font-extrabold text-indigo-700">Назва команди</div>
+      <div id="certClassRank" class="inline-block px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">10-А • Ранг 3</div>
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-1">
+        <div class="text-xs font-semibold uppercase text-amber-800">Присуджена віртуальна нагорода:</div>
+        <div id="certBadge" class="text-lg font-extrabold text-slate-900">🛡️ Майстер дебаггінгу ШІ</div>
+      </div>
+      <div class="flex justify-between items-center text-xs text-slate-400 pt-4 border-t border-slate-200">
+        <span id="certDate">Дата: 2027</span>
+        <span>Оцінювання 360° • Anti-AI Design</span>
+      </div>
+      <div class="no-print flex justify-center gap-3 pt-2">
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-indigo-700 transition">
+          🖨️ Друкувати / Зберегти PDF
+        </button>
+        <button onclick="closeCert()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-50 transition">
+          Закрити
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'eco_detectives_w7_w8_v1';
+    const BADGES = [
+      '🛡️ Майстер дебаггінгу ШІ',
+      '🔬 Точний експериментатор',
+      '🎨 Найкращий /poster',
+      '🌟 Вибір спільноти'
+    ];
+
+    const DEMO_PROJECTS = [
+      {
+        id: 'p1',
+        team: 'Вартові Біосфери',
+        cls: '10-А',
+        rank: 'Ранг 3: Головний Еколог',
+        drive: 'https://drive.google.com/',
+        classroom: 'https://classroom.google.com/',
+        extra: 'https://docs.google.com/spreadsheets/',
+        summary: 'Довели вплив температури на розчинність CO₂ в океані та спростували 3 галюцинації ШІ у звіті про фотосинтез.',
+        badge: '🛡️ Майстер дебаггінгу ШІ',
+        votes: 7,
+        date: new Date().toLocaleDateString('uk-UA')
+      },
+      {
+        id: 'p2',
+        team: 'Аква-Інженери',
+        cls: '10-Б',
+        rank: 'Ранг 2: Еко-Аналітик',
+        drive: 'https://drive.google.com/',
+        classroom: 'https://classroom.google.com/',
+        extra: '',
+        summary: 'Порівняли домашнє вимірювання розширення льоду (+8,6%) з моделлю симулятора (+9%) та пояснили роль ПАР у водоймах.',
+        badge: '🔬 Точний експериментатор',
+        votes: 5,
+        date: new Date().toLocaleDateString('uk-UA')
+      },
+      {
+        id: 'p3',
+        team: 'Квантовий Імпульс',
+        cls: '11-А',
+        rank: 'Ранг 3: Головний Еколог',
+        drive: 'https://drive.google.com/',
+        classroom: 'https://classroom.google.com/',
+        extra: '',
+        summary: 'Провели «сліпе» титрування HCl + NaOH із похибкою ≤ 0,01 моль/л та створили наочний плакат /poster.',
+        badge: '🎨 Найкращий /poster',
+        votes: 6,
+        date: new Date().toLocaleDateString('uk-UA')
+      }
+    ];
+
+    let projects = [];
+    let activeFilter = 'all';
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        projects = raw ? JSON.parse(raw) : [...DEMO_PROJECTS];
+      } catch (e) {
+        projects = [...DEMO_PROJECTS];
+      }
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(projects)); } catch (e) {}
+    }
+
+    function resetDemoData() {
+      if (!confirm('Скинути всі записи до демонстраційного прикладу?')) return;
+      projects = [...DEMO_PROJECTS];
+      saveData();
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('panel-w7').classList.toggle('hidden', tab !== 'w7');
+      document.getElementById('panel-w8').classList.toggle('hidden', tab !== 'w8');
+      document.getElementById('tab-w7').classList.toggle('active', tab === 'w7');
+      document.getElementById('tab-w8').classList.toggle('active', tab === 'w8');
+      renderAll();
+    }
+
+    function setFilter(f) {
+      activeFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === f;
+        btn.className = isActive
+          ? 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white'
+          : 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      renderHall();
+    }
+
+    document.getElementById('submitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newProj = {
+        id: 'p_' + Date.now(),
+        team: document.getElementById('fTeam').value.trim(),
+        cls: document.getElementById('fClass').value,
+        rank: document.getElementById('fRank').value,
+        drive: document.getElementById('fDrive').value.trim(),
+        classroom: document.getElementById('fClassroom').value.trim(),
+        extra: document.getElementById('fExtra').value.trim(),
+        summary: document.getElementById('fSummary').value.trim(),
+        badge: BADGES[3],
+        votes: 0,
+        date: new Date().toLocaleDateString('uk-UA')
+      };
+      projects.unshift(newProj);
+      saveData();
+      e.target.reset();
+      switchTab('w8');
+    });
+
+    function deleteProject(id) {
+      if (!confirm('Видалити цей проєкт з реєстру?')) return;
+      projects = projects.filter(p => p.id !== id);
+      saveData();
+      renderAll();
+    }
+
+    function voteProject(id) {
+      const p = projects.find(x => x.id === id);
+      if (p) {
+        p.votes += 1;
+        saveData();
+        renderHall();
+      }
+    }
+
+    function changeBadge(id, newBadge) {
+      const p = projects.find(x => x.id === id);
+      if (p) {
+        p.badge = newBadge;
+        saveData();
+      }
+    }
+
+    function openCert(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('certTeam').textContent = p.team;
+      document.getElementById('certClassRank').textContent = `${p.cls} • ${p.rank}`;
+      document.getElementById('certBadge').textContent = p.badge;
+      document.getElementById('certDate').textContent = `Дата видачі: ${p.date}`;
+      document.getElementById('certModal').classList.remove('hidden');
+    }
+
+    function closeCert() {
+      document.getElementById('certModal').classList.add('hidden');
+    }
+
+    function renderArchive() {
+      const tbody = document.getElementById('archiveTableBody');
+      if (projects.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-400">Поки немає жодного проєкту. Додайте перший вище!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = projects.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3">
+            <div class="font-bold text-slate-900">${escapeHtml(p.team)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(p.cls)}</div>
+          </td>
+          <td class="px-4 py-3 text-xs font-semibold text-indigo-700">${escapeHtml(p.rank)}</td>
+          <td class="px-4 py-3 space-x-2 text-xs">
+            <a href="${escapeHtml(p.drive)}" target="_blank" rel="noopener" class="inline-block px-2 py-1 rounded bg-sky-50 text-sky-700 border border-sky-200 font-semibold hover:bg-sky-100">Drive / Лог ↗</a>
+            <a href="${escapeHtml(p.classroom)}" target="_blank" rel="noopener" class="inline-block px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold hover:bg-emerald-100">Classroom ↗</a>
+            ${p.extra ? `<a href="${escapeHtml(p.extra)}" target="_blank" rel="noopener" class="inline-block px-2 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 font-semibold hover:bg-slate-200">CSV / Фото ↗</a>` : ''}
+          </td>
+          <td class="px-4 py-3 text-xs text-slate-500">${escapeHtml(p.date)}</td>
+          <td class="px-4 py-3 text-right">
+            <button onclick="deleteProject('${p.id}')" class="text-xs text-rose-600 hover:underline font-semibold">Видалити</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderHall() {
+      const grid = document.getElementById('hallGrid');
+      const filtered = activeFilter === 'all'
+        ? projects
+        : projects.filter(p => p.rank.startsWith(activeFilter));
+
+      document.getElementById('statCount').textContent = projects.length;
+      document.getElementById('statVotes').textContent = projects.reduce((s, p) => s + p.votes, 0);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="md:col-span-3 bg-white rounded-3xl p-10 text-center text-slate-400 border border-slate-200">У цій категорії поки немає проєктів.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-4 hover:shadow-md transition">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHtml(p.cls)}</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">${escapeHtml(p.rank.split(':')[0])}</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 leading-tight">${escapeHtml(p.team)}</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(p.summary)}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <a href="${escapeHtml(p.drive)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 font-semibold border border-sky-200 hover:bg-sky-100">Drive ↗</a>
+              <a href="${escapeHtml(p.classroom)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 hover:bg-emerald-100">Classroom ↗</a>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-3 border-t border-slate-100">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Віртуальна нагорода (номінація)</label>
+              <select onchange="changeBadge('${p.id}', this.value)" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50">
+                ${BADGES.map(b => `<option value="${b}" ${p.badge === b ? 'selected' : ''}>${b}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="voteProject('${p.id}')" class="flex-1 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                ⭐ Підтримати (${p.votes})
+              </button>
+              <button onclick="openCert('${p.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                🏆 Сертифікат
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function exportAllCSV() {
+      if (projects.length === 0) return;
+      const header = ['Команда', 'Клас', 'Ранг', 'Drive', 'Classroom', 'Додатково', 'Номінація', 'Голоси', 'Дата', 'Опис'];
+      const rows = projects.map(p => [p.team, p.cls, p.rank, p.drive, p.classroom, p.extra || '', p.badge, p.votes, p.date, p.summary]
+        .map(x => `"${String(x).replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'eco_detectives_w7_w8_archive.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderAll() {
+      renderArchive();
+      renderHall();
+    }
+
+    loadData();
+    renderAll();
+  </script>
+</body>
+</html>

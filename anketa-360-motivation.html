@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Діагностична анкета 360°: Мотивація та залученість | Еко-Детективи (10–11 класи)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .likert-btn {
+      transition: all 0.15s ease;
+    }
+    .likert-btn.selected {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+      transform: translateY(-1px);
+    }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .card-shadow { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-12">
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Навігація / Верхня панель -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Методична система «Еко-Детективи» • Оцінювання 360°</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition shadow-sm">
+          🖨️ Друк / PDF
+        </button>
+        <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition shadow-sm">
+          ⬇ Експорт CSV (Excel)
+        </button>
+      </div>
+    </div>
+
+    <!-- Шапка анкети -->
+    <header class="bg-gradient-to-br from-slate-900 via-sky-950 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-3">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/30 text-sky-200 text-xs font-semibold uppercase tracking-wide">
+        <span>Інструмент 1 та 2 • Педагогічний експеримент</span>
+        <span>•</span>
+        <span>10–11 класи (НУШ / профіль)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Вхідна / Вихідна анкета мотивації та залученості
+      </h1>
+      <p class="text-slate-200/90 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Оцінювання за шкалою Лікерта (1–5) та самодіагностика <strong>«Магічна Карта Навичок Дослідника»</strong> для констатувального та контрольного етапів експерименту. Усі відповіді зберігаються локально у браузері та готові до експорту в CSV.
+      </p>
+    </header>
+
+    <!-- Дані учасника -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 card-shadow space-y-4">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900">1. Паспорт учасника</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label for="studentName" class="block text-xs font-semibold text-slate-600 mb-1">Прізвище, ім’я або код</label>
+          <input id="studentName" type="text" placeholder="Напр., Учень_01 або Іваненко А." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30" />
+        </div>
+        <div>
+          <label for="studentClass" class="block text-xs font-semibold text-slate-600 mb-1">Клас</label>
+          <select id="studentClass" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+            <option value="10 клас">10 клас (НУШ)</option>
+            <option value="11 клас">11 клас (профіль)</option>
+          </select>
+        </div>
+        <div>
+          <label for="groupType" class="block text-xs font-semibold text-slate-600 mb-1">Група експерименту</label>
+          <select id="groupType" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+            <option value="ЕГ">Експериментальна (ЕГ)</option>
+            <option value="КГ">Контрольна (КГ)</option>
+          </select>
+        </div>
+        <div>
+          <label for="stageType" class="block text-xs font-semibold text-slate-600 mb-1">Етап зрізу</label>
+          <select id="stageType" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+            <option value="Констатувальний (вхідний)">Констатувальний (вхідний)</option>
+            <option value="Контрольний (вихідний)">Контрольний (вихідний)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 1: Шкала Лікерта (5 питань) -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 card-shadow space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">2. Мотивація та залученість (Шкала Лікерта 1–5)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">1 — зовсім не згоден(-на) • 3 — нейтрально • 5 — повністю згоден(-на)</p>
+        </div>
+        <span id="likertAvgBadge" class="px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold">
+          Середній бал: —
+        </span>
+      </div>
+
+      <div id="likertContainer" class="space-y-4">
+        <!-- Генерується JS -->
+      </div>
+    </section>
+
+    <!-- Блок 2: Магічна Карта Навичок Дослідника -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 card-shadow space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">3. «Магічна Карта Навичок Дослідника» (Самооцінювання)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Оцініть власний рівень сформованості кожної навички від 1 (початковий) до 5 (впевнений).</p>
+        </div>
+        <span id="skillsAvgBadge" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+          Середній бал: —
+        </span>
+      </div>
+
+      <div id="skillsContainer" class="space-y-4">
+        <!-- Генерується JS -->
+      </div>
+    </section>
+
+    <!-- Підсумкова діагностика та кнопка збереження -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 card-shadow space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">4. Результат та рівень сформованості</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Автоматичний розрахунок рівня відповідно до критеріальної бази магістерської роботи (Розділ 3.2)</p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button type="button" onclick="saveSubmission()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-sky-700 transition shadow-sm">
+            + Зберегти анкету в журнал
+          </button>
+          <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+            Скинути поля
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Загальна сума балів</div>
+          <div id="totalScoreDisplay" class="mt-1 text-2xl font-extrabold text-slate-900 tabular-nums">0 / 45</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Середній індекс</div>
+          <div id="avgScoreDisplay" class="mt-1 text-2xl font-extrabold text-sky-700 tabular-nums">0.00</div>
+        </div>
+        <div id="levelCard" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Визначений рівень</div>
+          <div id="levelDisplay" class="mt-1 text-lg font-extrabold text-slate-700">Заповніть анкету</div>
+        </div>
+      </div>
+
+      <!-- Прогрес-бар -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-semibold text-slate-500">
+          <span>Прогрес заповнення питань</span>
+          <span id="progressText">0 / 9</span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Журнал збережених анкет (для вчителя / експериментатора) -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 card-shadow space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Зібрані анкети (журнал експерименту)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Дані зберігаються у <code>localStorage</code>. Ви можете зібрати відповіді класу та експортувати їх у CSV для обрахунку χ² Пірсона.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition">
+            ⬇ Експорт CSV
+          </button>
+          <button type="button" onclick="clearJournal()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100 transition">
+            Очистити журнал
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-600 uppercase text-[11px] tracking-wider">
+            <tr>
+              <th class="px-4 py-3 font-bold">#</th>
+              <th class="px-4 py-3 font-bold">Учасник</th>
+              <th class="px-4 py-3 font-bold">Клас / Група</th>
+              <th class="px-4 py-3 font-bold">Етап</th>
+              <th class="px-4 py-3 font-bold">Сума (45)</th>
+              <th class="px-4 py-3 font-bold">Рівень</th>
+              <th class="px-4 py-3 font-bold text-right no-print">Дія</th>
+            </tr>
+          </thead>
+          <tbody id="journalBody" class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td colspan="7" class="px-4 py-8 text-center text-slate-400">
+                Поки немає збережених анкет. Заповніть форму вище та натисніть «+ Зберегти анкету в журнал».
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 pt-2">
+      Магістерське дослідження (2027) • Методична система інтеграції ШІ та інтерактивних симуляцій у проєктну діяльність учнів 10–11 класів
+    </footer>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg hidden z-50"></div>
+
+  <script>
+    const LIKERT_QUESTIONS = [
+      { id: 'l1', text: 'Мені цікаво досліджувати складні природничі явища та знаходити відповіді на практичні виклики.' },
+      { id: 'l2', text: 'Я розумію, як знання з фізики / хімії / біології застосовуються в реальному житті та сучасних технологіях.' },
+      { id: 'l3', text: 'Використання онлайн-симуляторів (PhET, Vascak.cz та ін.) допомагає краще зрозуміти процеси, які неможливо побачити вживу.' },
+      { id: 'l4', text: 'Застосування ШІ як наукового консультанта робить процес навчання більш захопливим.' },
+      { id: 'l5', text: 'Робота в спільному цифровому просторі («Живому Дослідницькому Лозі») робить командну взаємодію прозорою.' }
+    ];
+
+    const SKILLS_QUESTIONS = [
+      { id: 's1', title: 'Промпт-інженерія (ШІ)', text: 'Вміння складати наукові запити (PARTS) та використовувати візуальні prompt-коди (/flowchart, /diagram, /infographic).' },
+      { id: 's2', title: 'Віртуальний експеримент', text: 'Вміння керувати параметрами у симуляторах (PhET, Vascak.cz), проводити вимірювання та збирати дані.' },
+      { id: 's3', title: 'Аналіз та моделювання', text: 'Вміння знаходити закономірності у таблицях даних, виявляти помилки ШІ (Reflective Debugging) та перевіряти гіпотезу.' },
+      { id: 's4', title: 'Колаборація та фідбек', text: 'Активна участь у веденні «Живого Логу», розподілі ролей та наданні конструктивних коментарів.' }
+    ];
+
+    const STORAGE_KEY = 'master_2027_survey_360_v1';
+    let answers = {};
+    let journal = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function renderQuestions() {
+      const likertEl = document.getElementById('likertContainer');
+      likertEl.innerHTML = LIKERT_QUESTIONS.map((q, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="text-sm text-slate-800 leading-snug max-w-2xl">
+            <span class="font-bold text-sky-700 mr-1">${idx + 1}.</span>${q.text}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${[1, 2, 3, 4, 5].map(val => `
+              <button type="button" data-q="${q.id}" data-v="${val}" onclick="setAnswer('${q.id}', ${val})"
+                class="likert-btn w-9 h-9 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-bold hover:border-sky-400">
+                ${val}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const skillsEl = document.getElementById('skillsContainer');
+      skillsEl.innerHTML = SKILLS_QUESTIONS.map((q, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="text-sm text-slate-800 leading-snug max-w-2xl">
+            <div class="font-bold text-emerald-800">${idx + 1}. ${q.title}</div>
+            <div class="text-xs text-slate-600 mt-0.5">${q.text}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${[1, 2, 3, 4, 5].map(val => `
+              <button type="button" data-q="${q.id}" data-v="${val}" onclick="setAnswer('${q.id}', ${val})"
+                class="likert-btn w-9 h-9 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-bold hover:border-emerald-400">
+                ${val}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setAnswer(qId, val) {
+      answers[qId] = val;
+      document.querySelectorAll(`button[data-q="${qId}"]`).forEach(btn => {
+        btn.classList.toggle('selected', Number(btn.dataset.v) === val);
+      });
+      updateScores();
+    }
+
+    function getLevelInfo(avg) {
+      if (avg >= 4.2) return { label: 'Високий', cls: 'bg-emerald-50 border-emerald-200 text-emerald-800' };
+      if (avg >= 3.4) return { label: 'Достатній', cls: 'bg-sky-50 border-sky-200 text-sky-800' };
+      if (avg >= 2.4) return { label: 'Середній', cls: 'bg-amber-50 border-amber-200 text-amber-800' };
+      return { label: 'Низький', cls: 'bg-rose-50 border-rose-200 text-rose-800' };
+    }
+
+    function updateScores() {
+      const lVals = LIKERT_QUESTIONS.map(q => answers[q.id]).filter(Boolean);
+      const sVals = SKILLS_QUESTIONS.map(q => answers[q.id]).filter(Boolean);
+      const allVals = [...lVals, ...sVals];
+      const totalQ = LIKERT_QUESTIONS.length + SKILLS_QUESTIONS.length;
+
+      document.getElementById('likertAvgBadge').textContent = lVals.length
+        ? `Середній бал: ${(lVals.reduce((a, b) => a + b, 0) / lVals.length).toFixed(2)}`
+        : 'Середній бал: —';
+      document.getElementById('skillsAvgBadge').textContent = sVals.length
+        ? `Середній бал: ${(sVals.reduce((a, b) => a + b, 0) / sVals.length).toFixed(2)}`
+        : 'Середній бал: —';
+
+      const sum = allVals.reduce((a, b) => a + b, 0);
+      const avg = allVals.length ? (sum / allVals.length) : 0;
+
+      document.getElementById('totalScoreDisplay').textContent = `${sum} / ${totalQ * 5}`;
+      document.getElementById('avgScoreDisplay').textContent = avg.toFixed(2);
+      document.getElementById('progressText').textContent = `${allVals.length} / ${totalQ}`;
+      document.getElementById('progressBar').style.width = `${(allVals.length / totalQ) * 100}%`;
+
+      const levelCard = document.getElementById('levelCard');
+      const levelDisplay = document.getElementById('levelDisplay');
+      if (allVals.length === totalQ) {
+        const info = getLevelInfo(avg);
+        levelCard.className = `rounded-2xl p-4 text-center border ${info.cls}`;
+        levelDisplay.textContent = info.label;
+        levelDisplay.className = 'mt-1 text-lg font-extrabold';
+      } else {
+        levelCard.className = 'bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center';
+        levelDisplay.textContent = 'Заповніть усі 9 питань';
+        levelDisplay.className = 'mt-1 text-base font-bold text-slate-500';
+      }
+    }
+
+    function saveSubmission() {
+      const name = document.getElementById('studentName').value.trim();
+      if (!name) {
+        showToast('Вкажіть прізвище, ім’я або код учасника!');
+        return;
+      }
+      const totalQ = LIKERT_QUESTIONS.length + SKILLS_QUESTIONS.length;
+      const allVals = [...LIKERT_QUESTIONS, ...SKILLS_QUESTIONS].map(q => answers[q.id]).filter(Boolean);
+      if (allVals.length < totalQ) {
+        showToast(`Будь ласка, дайте відповідь на всі ${totalQ} питань.`);
+        return;
+      }
+
+      const sum = allVals.reduce((a, b) => a + b, 0);
+      const avg = Number((sum / totalQ).toFixed(2));
+      const level = getLevelInfo(avg).label;
+
+      const entry = {
+        date: new Date().toLocaleDateString('uk-UA'),
+        name,
+        cls: document.getElementById('studentClass').value,
+        group: document.getElementById('groupType').value,
+        stage: document.getElementById('stageType').value,
+        l1: answers.l1, l2: answers.l2, l3: answers.l3, l4: answers.l4, l5: answers.l5,
+        s1: answers.s1, s2: answers.s2, s3: answers.s3, s4: answers.s4,
+        sum, avg, level
+      };
+
+      journal.push(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(journal));
+      renderJournal();
+      showToast('Анкету збережено в журнал експерименту!');
+    }
+
+    function deleteEntry(idx) {
+      journal.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(journal));
+      renderJournal();
+    }
+
+    function clearJournal() {
+      if (!journal.length) return;
+      if (!confirm('Очистити всі збережені анкети з журналу?')) return;
+      journal = [];
+      localStorage.removeItem(STORAGE_KEY);
+      renderJournal();
+      showToast('Журнал очищено.');
+    }
+
+    function resetForm() {
+      answers = {};
+      document.getElementById('studentName').value = '';
+      document.querySelectorAll('.likert-btn').forEach(b => b.classList.remove('selected'));
+      updateScores();
+    }
+
+    function renderJournal() {
+      const tbody = document.getElementById('journalBody');
+      if (!journal.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">Поки немає збережених анкет. Заповніть форму вище та натисніть «+ Зберегти анкету в журнал».</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = journal.map((e, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3 text-slate-500 font-mono text-xs">${i + 1}</td>
+          <td class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(e.name)}</td>
+          <td class="px-4 py-3 text-slate-700">${e.cls} • <strong>${e.group}</strong></td>
+          <td class="px-4 py-3 text-xs text-slate-600">${e.stage}</td>
+          <td class="px-4 py-3 font-mono font-bold text-sky-700">${e.sum} (${e.avg.toFixed(2)})</td>
+          <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${getLevelInfo(e.avg).cls}">${e.level}</span></td>
+          <td class="px-4 py-3 text-right no-print">
+            <button type="button" onclick="deleteEntry(${i})" class="text-xs text-rose-600 hover:underline font-semibold">Видалити</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function exportCSV() {
+      if (!journal.length) {
+        showToast('Спочатку збережіть хоча б одну анкету в журнал!');
+        return;
+      }
+      const header = ['№', 'Дата', 'Учасник', 'Клас', 'Група', 'Етап', 'L1', 'L2', 'L3', 'L4', 'L5', 'S1', 'S2', 'S3', 'S4', 'Сума', 'Середнє', 'Рівень'];
+      const rows = journal.map((e, i) => [
+        i + 1, e.date, e.name, e.cls, e.group, e.stage,
+        e.l1, e.l2, e.l3, e.l4, e.l5,
+        e.s1, e.s2, e.s3, e.s4,
+        e.sum, e.avg, e.level
+      ].map(x => `"${String(x).replace(/"/g, '""')}"`).join(';'));
+
+      const csv = '\uFEFF' + [header.join(';'), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'anketa_360_eko_detektyvy.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV-файл успішно завантажено!');
+    }
+
+    renderQuestions();
+    renderJournal();
+    updateScores();
+  </script>
+</body>
+</html>

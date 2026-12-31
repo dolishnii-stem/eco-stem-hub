@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Міні-проєкт №4: Біосфера та вуглецевий слід | Інструкція для учня (11 клас)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .rank-btn.active { background-color: #10b981; color: #022c22; border-color: #10b981; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30">
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-900 border border-emerald-800/40 rounded-3xl p-6 sm:p-8 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold uppercase tracking-wide">
+          <span>11 клас</span>
+          <span>•</span>
+          <span>Для учнів</span>
+          <span>•</span>
+          <span>STEM-проєкт «Еко-Детективи»</span>
+        </div>
+        <a href="../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition">← На головну STEM-хабу</a>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Міні-проєкт №4: <span class="text-emerald-400">Мій вуглецевий слід</span> та баланс біосфери
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Дослідницька місія для 11 класу: оціни власний (або шкільний) внесок у викиди CO₂, змоделюй сценарій порятунку екосистеми у симуляторі, перевір звіт ШІ на наукові помилки та заповни блок для <strong class="text-white">«Живого Дослідницького Логу»</strong>.
+      </p>
+    </header>
+
+    <!-- Rank Selector -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white">1. Обери свій Ранг складності</h2>
+          <p class="text-xs text-slate-400">Система диференціації проєкту «Еко-Детективи»</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="selectRank(1)" id="btnRank1" class="rank-btn active px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">Ранг 1: Молодший Лаборант</button>
+          <button onclick="selectRank(2)" id="btnRank2" class="rank-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">Ранг 2: Еко-Аналітик</button>
+          <button onclick="selectRank(3)" id="btnRank3" class="rank-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">Ранг 3: Головний Еколог</button>
+        </div>
+      </div>
+
+      <div id="rankCard" class="bg-slate-950/70 border border-emerald-500/30 rounded-2xl p-4 text-sm text-slate-200 leading-relaxed">
+        <!-- Updated via JS -->
+      </div>
+    </section>
+
+    <!-- Interactive Home Carbon Mini-Calculator -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-white">2. Домашній міні-аудит вуглецевого сліду</h2>
+          <p class="text-xs text-slate-400">Введи реальні або орієнтовні тижневі показники своєї родини (учнівський аудит)</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold">Анти-ШІ: твої власні дані</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+          <label for="elecInput" class="text-xs font-semibold text-slate-300 block">Електроенергія (кВт·год/міс)</label>
+          <input id="elecInput" type="number" min="0" value="180" oninput="calcFootprint()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
+          <p class="text-[11px] text-slate-500">Коефіцієнт ~0.4 кг CO₂ / кВт·год</p>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+          <label for="carInput" class="text-xs font-semibold text-slate-300 block">Автотранспорт (км/міс)</label>
+          <input id="carInput" type="number" min="0" value="250" oninput="calcFootprint()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
+          <p class="text-[11px] text-slate-500">Коефіцієнт ~0.19 кг CO₂ / км</p>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+          <label for="meatInput" class="text-xs font-semibold text-slate-300 block">Порцій червоного м'яса / тиждень</label>
+          <input id="meatInput" type="number" min="0" value="3" oninput="calcFootprint()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
+          <p class="text-[11px] text-slate-500">~6.5 кг CO₂ на порцію</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-emerald-300 uppercase font-semibold">Твій орієнтовний слід за місяць</div>
+            <div id="co2Month" class="text-2xl font-extrabold text-white mt-0.5">198 кг CO₂</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-400">За рік</div>
+            <div id="co2Year" class="text-lg font-bold text-emerald-400">2.38 т CO₂</div>
+          </div>
+        </div>
+        <div class="bg-sky-950/40 border border-sky-500/30 rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-sky-300 uppercase font-semibold">Потрібно дерев для компенсації</div>
+            <div id="treesNeeded" class="text-2xl font-extrabold text-white mt-0.5">108 дерев</div>
+          </div>
+          <div class="text-[11px] text-slate-400 text-right max-w-[140px]">~22 кг CO₂ поглинає 1 доросле дерево за рік</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Steps -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base font-bold text-white">3. Покроковий маршрут дослідження</h2>
+      <ol class="space-y-3 text-sm text-slate-300">
+        <li class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+          <div><strong class="text-white">Збір власних даних:</strong> скористайся калькулятором вище та запиши свої показники у таблицю «Живого Дослідницького Логу» (Слайд 4).</div>
+        </li>
+        <li class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+          <div><strong class="text-white">Перевірка у симуляторі:</strong> відкрий <a href="../teacher/04-biosphere-carbon.html" class="text-emerald-400 underline hover:text-emerald-300">симулятор «Біосфера та вуглецевий слід»</a> і протестуй 2 сценарії: <em>«2026 р. (Поточний)»</em> та <em>«Сталий розвиток 2030»</em>. Збережи результати в CSV.</div>
+        </li>
+        <li class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">3</span>
+          <div><strong class="text-white">Reflective Debugging:</strong> у симуляторі перейди на вкладку <em>«ШІ-Опонент»</em>, знайди 3 наукові помилки у тексті ШІ та запиши їх спростування на Слайд 7 Логу.</div>
+        </li>
+        <li class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">4</span>
+          <div><strong class="text-white">Візуалізація висновків:</strong> згенеруй для Слайда 8 Логу короткий екологічний плакат за допомогою промпт-коду <code>/poster</code> або <code>/infographic</code>.</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Exit Ticket -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-emerald-400">/exitticket • Картка самоперевірки</h2>
+        <span class="text-xs text-slate-400">Збережи або скопіюй відповіді для вчителя</span>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-300 block mb-1">1. Яка твоя головна дія для зменшення власного вуглецевого сліду?</label>
+          <input id="ans1" type="text" placeholder="Наприклад: зменшення споживання електроенергії або велопоїздки..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-300 block mb-1">2. Чому розчинність CO₂ у Світовому океані падає при нагріванні?</label>
+          <input id="ans2" type="text" placeholder="Коротке наукове пояснення..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <button onclick="copySummary()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">Скопіювати мій звіт для Classroom / Логу</button>
+        <span id="copyMsg" class="text-xs text-emerald-400 ml-3 hidden">Скопійовано!</span>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 py-2">
+      STEM-хаб природничих наук (10–11 класи) • student-projects/04-biosphere-home-audit.html
+    </footer>
+  </div>
+
+  <script>
+    const RANKS = {
+      1: {
+        title: 'Ранг 1 «Молодший Лаборант»',
+        text: 'Проведи домашній аудит за калькулятором вище, протестуй 1 параметр (площа лісів) у симуляторі та заповни картку рефлексії /exitticket.'
+      },
+      2: {
+        title: 'Ранг 2 «Еко-Аналітик»',
+        text: 'Порівняй у симуляторі 2 сценарії («2026 р.» vs «Сталий розвиток 2030»), експортуй таблицю CSV та знайди 3 помилки ШІ у вкладці Reflective Debugging.'
+      },
+      3: {
+        title: 'Ранг 3 «Головний Еколог»',
+        text: 'Виконай повний аудит, розроби власний сценарій досягнення балансу ΔT ≤ 1.5 °C, сформуй науковий постер (/poster) і захисти рішення у форматі «ШІ-Опонент».'
+      }
+    };
+
+    let currentRank = 1;
+
+    function selectRank(r) {
+      currentRank = r;
+      [1, 2, 3].forEach(i => {
+        document.getElementById('btnRank' + i).classList.toggle('active', i === r);
+      });
+      document.getElementById('rankCard').innerHTML = `<strong class="text-emerald-400">${RANKS[r].title}:</strong> ${RANKS[r].text}`;
+    }
+
+    function calcFootprint() {
+      const elec = Math.max(0, Number(document.getElementById('elecInput').value) || 0);
+      const car = Math.max(0, Number(document.getElementById('carInput').value) || 0);
+      const meat = Math.max(0, Number(document.getElementById('meatInput').value) || 0);
+
+      const monthCO2 = elec * 0.4 + car * 0.19 + meat * 4.3 * 6.5;
+      const yearCO2t = (monthCO2 * 12) / 1000;
+      const trees = Math.ceil((monthCO2 * 12) / 22);
+
+      document.getElementById('co2Month').textContent = Math.round(monthCO2) + ' кг CO₂';
+      document.getElementById('co2Year').textContent = yearCO2t.toFixed(2) + ' т CO₂';
+      document.getElementById('treesNeeded').textContent = trees + ' дерев';
+    }
+
+    function copySummary() {
+      const a1 = document.getElementById('ans1').value.trim() || '—';
+      const a2 = document.getElementById('ans2').value.trim() || '—';
+      const month = document.getElementById('co2Month').textContent;
+      const trees = document.getElementById('treesNeeded').textContent;
+      const txt = `Міні-проєкт №4 (11 клас) | Ранг ${currentRank}
+Мій слід: ${month}/міс (потрібно ~${trees})
+/exitticket:
+1) ${a1}
+2) ${a2}`;
+      navigator.clipboard.writeText(txt).then(() => {
+        const m = document.getElementById('copyMsg');
+        m.classList.remove('hidden');
+        setTimeout(() => m.classList.add('hidden'), 2500);
+      });
+    }
+
+    selectRank(1);
+    calcFootprint();
+  </script>
+</body>
+</html>

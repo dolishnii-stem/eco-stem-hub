@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гід вчителя: Живий Дослідницький Лог (8 слайдів) — Еко-Детективи</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1a2642;
+      --border: #2a3b63;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container { max-width: 1220px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, rgba(52,211,153,0.14), rgba(56,189,248,0.12));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56,189,248,0.35);
+      background: rgba(56,189,248,0.14);
+      color: var(--accent);
+    }
+
+    .badge.green {
+      border-color: rgba(52,211,153,0.4);
+      background: rgba(52,211,153,0.14);
+      color: var(--emerald);
+    }
+
+    .badge.purple {
+      border-color: rgba(167,139,250,0.4);
+      background: rgba(167,139,250,0.14);
+      color: var(--purple);
+    }
+
+    header h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; max-width: 760px; }
+
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      min-width: 240px;
+    }
+
+    .meta-box div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+    .meta-box span:first-child { color: var(--muted); }
+    .meta-box strong { color: var(--emerald); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active {
+      background: rgba(56,189,248,0.16);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 1.12rem;
+      margin-bottom: 12px;
+      color: #e0f2fe;
+    }
+
+    .slides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .slide-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slide-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(251,191,36,0.12);
+      border: 1px solid rgba(251,191,36,0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .slide-lesson { font-size: 0.76rem; color: var(--muted); }
+    .slide-card h3 { font-size: 1rem; color: var(--text); }
+    .slide-card p { font-size: 0.86rem; color: var(--muted); }
+    .slide-tip {
+      margin-top: auto;
+      font-size: 0.8rem;
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: #cbd5e1;
+    }
+
+    .ranks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) { .ranks-grid { grid-template-columns: 1fr; } }
+
+    .rank-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .rank-card h3 { font-size: 1rem; margin-bottom: 6px; color: var(--emerald); }
+    .rank-card p { font-size: 0.87rem; color: var(--muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .rubric-row {
+      display: grid;
+      grid-template-columns: 1fr 110px 90px;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .rubric-row { grid-template-columns: 1fr; }
+    }
+
+    .rubric-row input[type="number"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .score-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) { .score-summary { grid-template-columns: 1fr; } }
+
+    .score-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .score-box .lbl { font-size: 0.78rem; color: var(--muted); }
+    .score-box .val { font-size: 1.55rem; font-weight: 800; color: var(--emerald); margin-top: 4px; }
+
+    .prompt-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--purple);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    button.btn {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    button.btn.secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.btn.success {
+      background: var(--emerald);
+      color: #064e3b;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 20px;
+    }
+
+    @media print {
+      body { background: #fff; color: #111; padding: 10px; }
+      .tabs, .actions { display: none; }
+      .panel { display: block !important; page-break-inside: avoid; }
+      .card, .slide-card, .rank-card, .rubric-row, .score-box, .prompt-box, header {
+        background: #fff; color: #111; border-color: #ccc;
+      }
+      header p, .slide-card p, .rank-card p, .slide-lesson, .score-box .lbl { color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="badges">
+          <span class="badge green">ID: c1 · Фінальний проєкт</span>
+          <span class="badge">Еко-Детективи · 10 клас</span>
+          <span class="badge purple">Canva / Slides · Оцінювання 360° · /poster</span>
+        </div>
+        <h1>Гід вчителя: Живий Дослідницький Лог (8 слайдів)</h1>
+        <p>Готова структура командного звіту та методичний супровід для 4-урокного STEM-циклу «Еко-Детективи: Врятувати Біосферу» (інтегрований курс природничих дисциплін, 10 клас НУШ).</p>
+      </div>
+      <div class="meta-box">
+        <div><span>Роль учня:</span><strong>Еко-Детективи</strong></div>
+        <div><span>Формат:</span><strong>8 слайдів (Canva / Slides)</strong></div>
+        <div><span>Шкала оцінки:</span><strong>100 балів (50 + 50)</strong></div>
+        <div><span>Prompt-коди:</span><strong>/poster /infographic</strong></div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('slides', this)">1. Структура 8 слайдів</button>
+      <button class="tab-btn" onclick="switchTab('cycle', this)">2. План 4 уроків + Ранги</button>
+      <button class="tab-btn" onclick="switchTab('rubric', this)">3. Калькулятор оцінювання 360°</button>
+      <button class="tab-btn" onclick="switchTab('prompts', this)">4. Промпт для /poster та Anti-AI</button>
+    </div>
+
+    <!-- TAB 1: 8 SLIDES -->
+    <section id="panel-slides" class="panel active">
+      <div class="card">
+        <h2>Структура «Живого Дослідницького Логу» (Research Logbook)</h2>
+        <div class="slides-grid">
+          <div class="slide-card">
+            <div class="slide-head"><span class="slide-num">Слайд 1</span><span class="slide-lesson">Блок 1 · Урок 1</span></div>
+            <h3>Герб та склад команди</h3>
+            <p>Назва команди, емблема та розподіл ролей: Керівник, Експериментатор, ШІ-Аналітик, Дизайнер.</p>
+            <div class="slide-tip"><strong>Інструмент:</strong> Canva Magic Media для генерації герба команди.</div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-head"><span class="slide-num">Слайд 2</span><span class="slide-lesson">Блок 1 · Урок 1</span></div>
+            <h3>Науковий контекст і гіпотеза</h3>
+            <p>Опис екологічної проблеми, проблемне запитання та сформульована робоча гіпотеза команди.</p>
+            <div class="slide-tip"><strong>Інструмент:</strong> ШІ для мозкового штурму формулювання гіпотези.</div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-head"><span class="slide-num">Слайд 3</span><span class="slide-lesson">Блок 2 · Урок 2</span></div>
+            <h3>Протокол експерименту</h3>
+            <p>Покроковий опис ходу досліду та скриншоти робочого простору у віртуальних симуляторах.</p>
+            <div class="slide-tip"><strong>Симулятори:</strong> PhET, Vascak.cz, Walter Fendt, GeoGebra.</div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-head"><span class="slide-num">Слайд 4</span><span class="slide-lesson">Блок 2 · Урок 2</span></div>
+            <h3>Таблиця спостережень</h3>
+            <p>Масив виміряних параметрів, одиниці вимірювання та первинні числові залежності.</p>
+            <div class="slide-tip"><strong>Порада вчителю:</strong> перевірте відтворюваність 2–3 серій вимірювань.</div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-head"><span class="slide-num">Слайд 5</span><span class="slide-lesson">Блок 3 · Урок 3</span></div>
+            <h3>Промпт-коктейль</h3>
+            <p>Збережені запити команди до ШІ за фреймворком PARTS для аналізу зібраних вимірювань.</p>
+            <div class="slide-tip"><strong>Техніка:</strong> «Привид-Помічник» вчителя у Canva (коментарі в реальному часі).</div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-head"><span class="slide-num">Слайд 6</span><span class="slide-lesson">Блок 3 · Урок 3</span></div>
+            <h3>Візуалізація ШІ</h3>
+            <p>Інфографіка або блок-схема виявлених залежностей, створена за візуальними prompt-кодами.</p>
+            <div class="slide-tip"><strong>Коди:</strong> <code>/infographic</code>, <code>/flowchart</code>, <code>/diagram</code>.</div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-head"><span class="slide-num">Слайд 7</span><span class="slide-lesson">Блок 4 · Урок 4</span></div>
+            <h3>Журнал аномалій і похибок</h3>
+            <p>Аналіз похибок віртуального досліду та результати перехресного тестування («Полювання на баги»).</p>
+            <div class="slide-tip"><strong>Anti-AI:</strong> учні виступають у ролі Senior Reviewer.</div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-head"><span class="slide-num">Слайд 8</span><span class="slide-lesson">Блок 4 · Урок 4</span></div>
+            <h3>Підсумковий постер і висновки</h3>
+            <p>Фінальний науковий постер (<code>/poster</code>), підтвердження чи спростування гіпотези та рекомендації.</p>
+            <div class="slide-tip"><strong>Захист:</strong> голосування «Трофеї Саміту» + Карта навичок.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 4-LESSON CYCLE & RANKS -->
+    <section id="panel-cycle" class="panel">
+      <div class="card">
+        <h2>Диференціація: Система Рангів складності</h2>
+        <div class="ranks-grid">
+          <div class="rank-card">
+            <h3>Ранг 1 · Молодший Лаборант</h3>
+            <p>Дослідження одного параметра, базове моделювання у віртуальних симуляторах та прості висновки.</p>
+          </div>
+          <div class="rank-card">
+            <h3>Ранг 2 · Еко-Аналітик</h3>
+            <p>Дослідження 3 факторів, порівняльний аналіз даних у таблиці та побудова графіків залежностей.</p>
+          </div>
+          <div class="rank-card">
+            <h3>Ранг 3 · Головний Еколог</h3>
+            <p>Комплексний міждисциплінарний проєкт, виявлення аномалій та прогноз розвитку екосистеми через ШІ.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Календарно-поурочне планування (4-урокний STEM-цикл)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Урок</th>
+              <th>Тривалість</th>
+              <th>Тема та зміст</th>
+              <th>Діяльність та цифрові інструменти</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Урок 1</strong></td>
+              <td>45 хв</td>
+              <td>Науковий брифінг та формулювання гіпотези</td>
+              <td>Занурення в легенду, формування команд, вибір «Рангу». Мозковий штурм гіпотези з ШІ; Canva Magic Media для герба. Заповнення <strong>Блоку 1 (Слайди 1–2)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Урок 2</strong></td>
+              <td>45 хв</td>
+              <td>Віртуальний експеримент у симуляторах</td>
+              <td>Запуск симуляцій (PhET, Vascak.cz, Walter Fendt, GeoGebra). Вимірювання параметрів, заповнення протоколу та таблиць у <strong>Блоці 2 (Слайди 3–4)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Урок 3</strong></td>
+              <td>45 хв</td>
+              <td>ШІ-аналітика та системне моделювання</td>
+              <td>Обробка масивів даних через ШІ. Генерація візуалів за кодами (<code>/flowchart</code>, <code>/infographic</code>, <code>/diagram</code>). Техніка «Привид-Помічник» вчителя у Canva. Заповнення <strong>Блоку 3 (Слайди 5–6)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Урок 4</strong></td>
+              <td>45 хв</td>
+              <td>Науковий саміт та захист Логів</td>
+              <td>Перехресне тестування («Полювання на баги»). Публічний захист постерів (<code>/poster</code>). Голосування в Google Forms («Трофеї Саміту») та самооцінювання через «Карту навичок». Заповнення <strong>Блоку 4 (Слайди 7–8)</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: RUBRIC CALCULATOR -->
+    <section id="panel-rubric" class="panel">
+      <div class="card">
+        <h2>Інтерактивна критеріальна сітка оцінювання «Живого Логу» (100 балів)</h2>
+        <p style="color:var(--muted); font-size:0.88rem; margin-bottom:14px;">Введіть бали команди за кожним критерієм — підсумок та 12-бальний еквівалент розраховуються автоматично.</p>
+
+        <h3 style="font-size:0.98rem; color:var(--accent); margin-bottom:8px;">Частина А. Оцінка Продукту (макс. 50 балів)</h3>
+        <div class="rubric-row">
+          <div><strong>Обґрунтованість гіпотези</strong> (Слайд 2)</div>
+          <div style="color:var(--muted); font-size:0.82rem;">Макс: 10 б.</div>
+          <input type="number" class="score-a" min="0" max="10" value="0" oninput="calcScore()" />
+        </div>
+        <div class="rubric-row">
+          <div><strong>Точність віртуального досліду</strong> (Слайди 3–4)</div>
+          <div style="color:var(--muted); font-size:0.82rem;">Макс: 15 б.</div>
+          <input type="number" class="score-a" min="0" max="15" value="0" oninput="calcScore()" />
+        </div>
+        <div class="rubric-row">
+          <div><strong>Глибина ШІ-аналітики та візуалізації</strong> (Слайди 5–6)</div>
+          <div style="color:var(--muted); font-size:0.82rem;">Макс: 15 б.</div>
+          <input type="number" class="score-a" min="0" max="15" value="0" oninput="calcScore()" />
+        </div>
+        <div class="rubric-row">
+          <div><strong>Наукові висновки та постер</strong> (Слайд 8)</div>
+          <div style="color:var(--muted); font-size:0.82rem;">Макс: 10 б.</div>
+          <input type="number" class="score-a" min="0" max="10" value="0" oninput="calcScore()" />
+        </div>
+
+        <h3 style="font-size:0.98rem; color:var(--purple); margin:16px 0 8px;">Частина Б. Оцінка Процесу (макс. 50 балів)</h3>
+        <div class="rubric-row">
+          <div><strong>Повнота заповнення «Живого Логу»</strong> (усі 8 слайдів)</div>
+          <div style="color:var(--muted); font-size:0.82rem;">Макс: 15 б.</div>
+          <input type="number" class="score-b" min="0" max="15" value="0" oninput="calcScore()" />
+        </div>
+        <div class="rubric-row">
+          <div><strong>Якість промпт-дизайну (PARTS / prompt-коди)</strong></div>
+          <div style="color:var(--muted); font-size:0.82rem;">Макс: 15 б.</div>
+          <input type="number" class="score-b" min="0" max="15" value="0" oninput="calcScore()" />
+        </div>
+        <div class="rubric-row">
+          <div><strong>Перехресне тестування («Полювання на баги»)</strong> (Слайд 7)</div>
+          <div style="color:var(--muted); font-size:0.82rem;">Макс: 10 б.</div>
+          <input type="number" class="score-b" min="0" max="10" value="0" oninput="calcScore()" />
+        </div>
+        <div class="rubric-row">
+          <div><strong>Взаємооцінювання та саморефлексія</strong> (360°)</div>
+          <div style="color:var(--muted); font-size:0.82rem;">Макс: 10 б.</div>
+          <input type="number" class="score-b" min="0" max="10" value="0" oninput="calcScore()" />
+        </div>
+
+        <div class="score-summary">
+          <div class="score-box">
+            <div class="lbl">Частина А (Продукт)</div>
+            <div class="val" id="sum-a">0 / 50</div>
+          </div>
+          <div class="score-box">
+            <div class="lbl">Частина Б (Процес)</div>
+            <div class="val" id="sum-b">0 / 50</div>
+          </div>
+          <div class="score-box">
+            <div class="lbl">Разом / Рівень НУШ</div>
+            <div class="val" id="sum-total">0 / 100</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn secondary" onclick="resetScore()">Скинути бали</button>
+          <button class="btn success" onclick="window.print()">Друк / Зберегти PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROMPTS & ANTI-AI -->
+    <section id="panel-prompts" class="panel">
+      <div class="card">
+        <h2>Готовий PARTS-промпт для генерації Слайду 8 (<code>/poster</code>)</h2>
+        <div class="prompt-box" id="prompt-poster">[Prompt Code]: /poster /infographic
+
+P (Persona): Ти — науковий дизайнер і популяризатор природничих наук для учнів 10 класу.
+A (Assignments): Створи структуру та текстовий контент підсумкового наукового постера для команди «Еко-Детективи» (Слайд 8 «Живого Дослідницького Логу»).
+R (Rules):
+1. Використовуй лише фактичні дані з нашої таблиці спостережень (Слайд 4). Не вигадуй додаткові цифри.
+2. Застосуй Chain of Thought: перед виведенням тексту перевір, чи відповідають висновки нашій робочій гіпотезі (Слайд 2).
+3. Подай максимум 4 стислі блоки: Проблема → Експеримент → Головна закономірність → Екологічна рекомендація.
+T (Tools/Focus): Canva / Google Slides, інтегрований курс природничих дисциплін (10 клас НУШ).
+S (Steps / Structure): Заголовок, 3 ключові числові показники, 1 блок-висновок і 1 заклик до дії.</div>
+        <div class="actions">
+          <button class="btn" onclick="copyText('prompt-poster', this)">Скопіювати промпт</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Промпт для «Полювання на баги» (Слайд 7 · Reflective Debugging)</h2>
+        <div class="prompt-box" id="prompt-debug">[Prompt Code]: /exitticket
+
+Виступи у ролі «ШІ-Опонента». Перевір наш «Живий Дослідницький Лог» (8 слайдів):
+1. Знайди 2 потенційні похибки або суперечності між нашою гіпотезою та таблицею вимірювань.
+2. Сформулюй 2 уточнювальні запитання у сократівському стилі (без готової відповіді), які допоможуть команді підготуватися до захисту на Науковому саміті.</div>
+        <div class="actions">
+          <button class="btn" onclick="copyText('prompt-debug', this)">Скопіювати промпт</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Методичний гід вчителя · Проєкт «Еко-Детективи: Врятувати Біосферу» (10 клас НУШ) · c1
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function calcScore() {
+      let a = 0, b = 0;
+      document.querySelectorAll('.score-a').forEach(inp => {
+        const v = Math.min(parseFloat(inp.max), Math.max(0, parseFloat(inp.value) || 0));
+        a += v;
+      });
+      document.querySelectorAll('.score-b').forEach(inp => {
+        const v = Math.min(parseFloat(inp.max), Math.max(0, parseFloat(inp.value) || 0));
+        b += v;
+      });
+      const total = a + b;
+      document.getElementById('sum-a').textContent = `${a} / 50`;
+      document.getElementById('sum-b').textContent = `${b} / 50`;
+      document.getElementById('sum-total').textContent = `${total} / 100`;
+    }
+
+    function resetScore() {
+      document.querySelectorAll('.score-a, .score-b').forEach(inp => inp.value = 0);
+      calcScore();
+    }
+
+    function copyText(elId, btn) {
+      const text = document.getElementById(elId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Скопійовано!';
+        setTimeout(() => btn.textContent = old, 1400);
+      });
+    }
+  </script>
+</body>
+</html>

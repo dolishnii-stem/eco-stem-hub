@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Методичний лист №5: Живий Дослідницький Лог | STEM-хаб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <div class="no-print flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition shadow-sm">← На головну (STEM-хаб)</a>
+      <div class="flex flex-wrap gap-2">
+        <a href="../student-projects/c1-living-research-log-lab.html" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs sm:text-sm font-semibold hover:bg-teal-700 transition">Конструктор Логу (c1)</a>
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">Друк / PDF</button>
+      </div>
+    </div>
+
+    <header class="card bg-gradient-to-br from-slate-900 via-teal-950 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-3">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-xs font-semibold uppercase tracking-wide">
+        <span>Методичний лист №5</span>
+        <span>•</span>
+        <span>teacher-guides/05-living-research-log-guide.html</span>
+        <span>•</span>
+        <span>4-урокний STEM-цикл</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Командний проєкт «Еко-Детективи: Врятувати Біосферу» та Живий Дослідницький Лог</h1>
+      <p class="text-emerald-100/90 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Повний методичний гід вчителя для організації 4-тижневого (4-урокного) STEM-циклу з використанням 8-слайдового конструктора <strong>c1-living-research-log-lab.html</strong>, системи Рангів 1–3 та оцінювання 360°.
+      </p>
+    </header>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">1. Календарно-поурочне планування (4-урокний STEM-цикл)</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3 font-bold">Урок</th>
+              <th class="px-4 py-3 font-bold">Слайди Логу</th>
+              <th class="px-4 py-3 font-bold">Зміст та ШІ / Цифрові інструменти</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-teal-800 whitespace-nowrap">Урок 1 (45 хв)</td>
+              <td class="px-4 py-3 font-semibold">Слайди 1–2</td>
+              <td class="px-4 py-3">Науковий брифінг, розподіл ролей (Керівник, Експериментатор, ШІ-Аналітик, Дизайнер), вибір Рангу (1–3), генерація герба, формулювання робочої гіпотези.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-teal-800 whitespace-nowrap">Урок 2 (45 хв)</td>
+              <td class="px-4 py-3 font-semibold">Слайди 3–4</td>
+              <td class="px-4 py-3">Віртуальний експеримент у симуляторах (PhET, Vascak.cz або власних модулях 01–04), збір числових даних у таблицю спостережень.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-teal-800 whitespace-nowrap">Урок 3 (45 хв)</td>
+              <td class="px-4 py-3 font-semibold">Слайди 5–6</td>
+              <td class="px-4 py-3">ШІ-аналітика масивів даних через PARTS-запити, візуалізація за prompt-кодами (<code>/infographic</code>, <code>/flowchart</code>, <code>/diagram</code>, <code>/blueprint</code>). Техніка «Привид-Помічник» вчителя.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-teal-800 whitespace-nowrap">Урок 4 (45 хв)</td>
+              <td class="px-4 py-3 font-semibold">Слайди 7–8</td>
+              <td class="px-4 py-3">Перехресне тестування («Полювання на баги» / Reflective Debugging), публічний захист постерів <code>/poster</code>, голосування 360° та самооцінювання через «Карту навичок».</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">2. Система оцінювання 360° (100 балів)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">Частина А. Оцінка Продукту (50 балів)</div>
+          <ul class="list-disc pl-5 text-slate-700 space-y-1">
+            <li>Обґрунтованість гіпотези (Слайд 2) — <strong>10 б.</strong></li>
+            <li>Точність віртуального досліду (Слайди 3–4) — <strong>15 б.</strong></li>
+            <li>Глибина ШІ-аналітики (Слайди 5–6) — <strong>15 б.</strong></li>
+            <li>Наукові висновки та постер (Слайд 8) — <strong>10 б.</strong></li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100 space-y-1.5">
+          <div class="font-bold text-emerald-900">Частина Б. Оцінка Процесу (50 балів)</div>
+          <ul class="list-disc pl-5 text-slate-700 space-y-1">
+            <li>Повнота заповнення «Живого Логу» — <strong>15 б.</strong></li>
+            <li>Якість промпт-дизайну (PARTS / коди) — <strong>15 б.</strong></li>
+            <li>Перехресне тестування («Полювання на баги») — <strong>10 б.</strong></li>
+            <li>Взаємооцінювання та саморефлексія — <strong>10 б.</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-lg font-bold text-slate-900">3. Підготовка вчителя до циклу (Google Workspace)</h2>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+        <li><strong>NotebookLM:</strong> завантажте чинні підручники й критерії оцінювання для створення бази знань без «галюцинацій».</li>
+        <li><strong>Custom Gems:</strong> ініціалізуйте бота-ментора за сократівським методом (заборона видавати готові розв’язки).</li>
+        <li><strong>Експорт результатів:</strong> учні натискають «Експорт (.txt)» у <code>c1-living-research-log-lab.html</code> або друкують у PDF та здають у Google Classroom.</li>
+      </ul>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 py-4">
+      STEM-хаб природничих наук • Магістерська робота 2027 • teacher-guides/05-living-research-log-guide.html
+    </footer>
+  </div>
+</body>
+</html>

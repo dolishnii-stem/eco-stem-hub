@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Симулятор «Біосфера та вуглецевий слід» (11 клас) | Для вчителя та учнів</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    input[type="range"] {
+      accent-color: #10b981;
+    }
+    .tab-active {
+      background-color: #10b981;
+      color: #022c22;
+      border-color: #10b981;
+    }
+    .preset-active {
+      border-color: #10b981;
+      background-color: rgba(16, 185, 129, 0.16);
+      color: #a7f3d0;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Навігація -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">
+          ← На головну (STEM-хаб)
+        </a>
+        <a href="../student-projects/04-biosphere-home-lab.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950/60 border border-emerald-700/50 text-emerald-300 text-xs sm:text-sm font-semibold hover:bg-emerald-900/60 transition">
+          Учнівський файл: 04-biosphere-home-lab.html →
+        </a>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-950/70 border border-sky-700/50 text-sky-300 text-xs font-bold">
+        <span>Орієнтир: PhET Greenhouse Effect</span>
+        <span>•</span>
+        <span>Додаток В.3 (11 клас)</span>
+      </div>
+    </div>
+
+    <!-- Шапка -->
+    <header class="bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-900 border border-emerald-800/40 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-2">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold uppercase tracking-wide">
+            <span>Вчительський симулятор №4</span>
+            <span>•</span>
+            <span>teacher/04-biosphere-carbon.html</span>
+            <span>•</span>
+            <span>Біологія та екологія 11 клас</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Біосфера та <span class="text-emerald-400">вуглецевий слід</span>: модель балансу
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+            Досліджуйте вплив викидів CO₂, площі лісів, частки ВДЕ та температури Світового океану на приріст глобальної температури <strong>ΔT</strong>, фіксуйте сценарії у CSV та перевіряйте критичне мислення учнів у вкладці <strong>«ШІ-Опонент»</strong>.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 self-start md:self-center shrink-0">
+          <div class="bg-slate-900/80 border border-slate-700 rounded-2xl px-4 py-3 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Ціль 2030</div>
+            <div class="text-xl font-extrabold text-emerald-400">ΔT ≤ 1.5 °C</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Вкладки -->
+    <div class="flex flex-wrap gap-2 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800 w-fit">
+      <button type="button" id="tab-sim-btn" onclick="switchTab('sim')" class="tab-active px-4 py-2 rounded-xl border border-transparent text-sm font-bold transition">
+        🌍 Симулятор біосфери
+      </button>
+      <button type="button" id="tab-ai-btn" onclick="switchTab('ai')" class="px-4 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white text-sm font-bold transition">
+        🤖 ШІ-Опонент (Reflective Debugging)
+      </button>
+    </div>
+
+    <!-- ВКЛАДКА 1: СИМУЛЯТОР -->
+    <div id="tab-sim" class="space-y-6">
+
+      <!-- Сценарії-пресети -->
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-sm font-bold text-white uppercase tracking-wide">1. Оберіть базовий сценарій для порівняння</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Синхронізовано з інструкцією учня (Слайд 4 «Живого Дослідницького Логу»)</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="preset-2026" onclick="applyPreset('2026')" class="preset-btn preset-active px-4 py-2 rounded-xl border border-slate-700 bg-slate-800 text-xs sm:text-sm font-bold transition">
+            📊 2026 р. (Поточний)
+          </button>
+          <button type="button" id="preset-2030" onclick="applyPreset('2030')" class="preset-btn px-4 py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs sm:text-sm font-bold transition">
+            🌱 Сталий розвиток 2030
+          </button>
+          <button type="button" id="preset-crisis" onclick="applyPreset('crisis')" class="preset-btn px-4 py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs sm:text-sm font-bold transition">
+            🔥 Критичний ризик (2050)
+          </button>
+        </div>
+      </section>
+
+      <!-- Основна сітка -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Панель керування -->
+        <section class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-white">2. Параметри моделі</h2>
+            <span class="text-xs font-mono text-emerald-400">CO₂ баланс</span>
+          </div>
+
+          <!-- Викиди CO2 -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="emissionsSlider" class="font-semibold text-slate-200">Антропогенні викиди CO₂</label>
+              <span class="font-mono font-bold text-rose-400"><span id="emissionsVal">37</span> Гт/рік</span>
+            </div>
+            <input id="emissionsSlider" type="range" min="5" max="60" step="1" value="37" class="w-full" oninput="updateModel()" />
+            <div class="flex justify-between text-[11px] text-slate-500"><span>5 Гт (низькі)</span><span>60 Гт (пікові)</span></div>
+          </div>
+
+          <!-- Площа лісів -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="forestSlider" class="font-semibold text-slate-200">Площа лісів (поглинання)</label>
+              <span class="font-mono font-bold text-emerald-400"><span id="forestVal">100</span>%</span>
+            </div>
+            <input id="forestSlider" type="range" min="40" max="150" step="5" value="100" class="w-full" oninput="updateModel()" />
+            <div class="flex justify-between text-[11px] text-slate-500"><span>40% (вирубування)</span><span>150% (лісовідновлення)</span></div>
+          </div>
+
+          <!-- Частка ВДЕ -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="renewSlider" class="font-semibold text-slate-200">Частка зеленої енергетики (ВДЕ)</label>
+              <span class="font-mono font-bold text-sky-400"><span id="renewVal">30</span>%</span>
+            </div>
+            <input id="renewSlider" type="range" min="10" max="95" step="5" value="30" class="w-full" oninput="updateModel()" />
+            <div class="flex justify-between text-[11px] text-slate-500"><span>10%</span><span>95%</span></div>
+          </div>
+
+          <!-- Температура океану -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="oceanSlider" class="font-semibold text-slate-200">Нагрівання Світового океану (ΔTₒ)</label>
+              <span class="font-mono font-bold text-amber-400">+<span id="oceanVal">1.0</span> °C</span>
+            </div>
+            <input id="oceanSlider" type="range" min="0" max="4" step="0.2" value="1.0" class="w-full" oninput="updateModel()" />
+            <p class="text-[11px] text-slate-400">Зростання ΔTₒ знижує розчинність CO₂ у воді (закон Генрі).</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button type="button" onclick="recordScenario()" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">
+              + Записати сценарій
+            </button>
+            <button type="button" onclick="applyPreset('2026')" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+              ↺ Скинути (2026 р.)
+            </button>
+          </div>
+        </section>
+
+        <!-- Візуалізація та індикатори -->
+        <section class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <!-- KPI картки -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Концентрація CO₂</div>
+              <div id="kpi-co2" class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-1 tabular-nums">426 ppm</div>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Очікуване ΔT</div>
+              <div id="kpi-dt" class="text-xl sm:text-2xl font-extrabold text-rose-400 mt-1 tabular-nums">+1.65 °C</div>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Чистий баланс</div>
+              <div id="kpi-net" class="text-xl sm:text-2xl font-extrabold text-sky-400 mt-1 tabular-nums">+14.2 Гт</div>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Статус біосфери</div>
+              <div id="kpi-status" class="text-sm sm:text-base font-extrabold text-amber-300 mt-2 leading-tight">Ризик</div>
+            </div>
+          </div>
+
+          <!-- SVG схема біосфери -->
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <svg viewBox="0 0 640 240" class="w-full h-auto">
+              <!-- Атмосфера -->
+              <rect x="10" y="10" width="620" height="72" rx="14" id="atmoRect" fill="#1e293b" opacity="0.9" />
+              <text x="26" y="34" font-size="12" font-weight="700" fill="#cbd5e1">АТМОСФЕРА • Парниковий екран</text>
+              <text id="svgCo2Text" x="26" y="58" font-size="18" font-weight="800" fill="#fbbf24">CO₂: 426 ppm</text>
+              <text id="svgTempText" x="612" y="48" text-anchor="end" font-size="20" font-weight="800" fill="#fb7185">ΔT = +1.65 °C</text>
+
+              <!-- Потоки (стрілки) -->
+              <!-- Емісія -->
+              <line x1="125" y1="138" x2="125" y2="86" stroke="#f43f5e" stroke-width="5" stroke-linecap="round" />
+              <polygon points="118,90 132,90 125,78" fill="#f43f5e" />
+              <text id="svgEmitArrow" x="125" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#fda4af">+25.9 Гт</text>
+
+              <!-- Ліси (поглинання) -->
+              <line x1="320" y1="82" x2="320" y2="134" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+              <polygon points="313,130 327,130 320,142" fill="#10b981" />
+              <text id="svgForestArrow" x="320" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7">−10.0 Гт</text>
+
+              <!-- Океан (поглинання) -->
+              <line x1="515" y1="82" x2="515" y2="134" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+              <polygon points="508,130 522,130 515,142" fill="#38bdf8" />
+              <text id="svgOceanArrow" x="515" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">−8.5 Гт</text>
+
+              <!-- Блоки екосистеми -->
+              <rect x="25" y="146" width="190" height="78" rx="14" fill="#3f1d2e" stroke="#f43f5e" stroke-width="1.5" />
+              <text x="120" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#fecdd3">🏭 Промисловість і транспорт</text>
+              <text id="svgRenewText" x="120" y="200" text-anchor="middle" font-size="11" fill="#fda4af">ВДЕ: 30% енергобалансу</text>
+
+              <rect x="225" y="146" width="190" height="78" rx="14" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+              <text x="320" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#d1fae5">🌲 Ліси та біомаса</text>
+              <text id="svgForestBlock" x="320" y="200" text-anchor="middle" font-size="11" fill="#6ee7b7">Площа: 100% від базової</text>
+
+              <rect x="425" y="146" width="190" height="78" rx="14" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="520" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#e0f2fe">🌊 Світовий океан</text>
+              <text id="svgOceanBlock" x="520" y="200" text-anchor="middle" font-size="11" fill="#7dd3fc">Нагрів: +1.0 °C (гірше поглинає)</text>
+            </svg>
+          </div>
+
+          <!-- Пояснення формули -->
+          <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong class="text-emerald-400">Дидактична модель:</strong> чистий річний потік CO₂ дорівнює <code class="text-white">F_net = E_eff − S_forest − S_ocean</code>, де ефективні викиди зменшуються завдяки ВДЕ, поглинання лісами пропорційне їх площі, а розчинність CO₂ в океані падає при зростанні температури ΔTₒ.
+          </div>
+        </section>
+      </div>
+
+      <!-- Журнал сценаріїв + CSV -->
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white">3. Журнал змодельованих сценаріїв</h2>
+            <p class="text-xs text-slate-400">Експортуйте таблицю у CSV (UTF-8) для Слайду 4 «Живого Дослідницького Логу»</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition">
+              ⬇ Експортувати CSV
+            </button>
+            <button type="button" onclick="clearLogs()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-semibold transition">
+              Очистити
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-950 text-slate-400 uppercase text-[11px] tracking-wider">
+              <tr>
+                <th class="px-4 py-3 font-bold">№</th>
+                <th class="px-4 py-3 font-bold">Сценарій</th>
+                <th class="px-4 py-3 font-bold">Викиди (Гт)</th>
+                <th class="px-4 py-3 font-bold">Ліси (%)</th>
+                <th class="px-4 py-3 font-bold">ВДЕ (%)</th>
+                <th class="px-4 py-3 font-bold">ΔTₒ (°C)</th>
+                <th class="px-4 py-3 font-bold">CO₂ (ppm)</th>
+                <th class="px-4 py-3 font-bold">ΔT (°C)</th>
+                <th class="px-4 py-3 font-bold">Статус</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody" class="divide-y divide-slate-800 bg-slate-900/60">
+              <tr>
+                <td colspan="9" class="px-4 py-6 text-center text-slate-500">Поки немає записів. Натисніть «+ Записати сценарій».</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ВКЛАДКА 2: ШІ-ОПОНЕНТ -->
+    <div id="tab-ai" class="hidden space-y-6">
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase">
+            Anti-AI Design • Reflective Debugging
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Вкладка «ШІ-Опонент»: знайди 3 наукові помилки</h2>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-sky-400 uppercase tracking-wide">Згенерований ШІ «екологічний звіт» (містить 3 галюцинації):</div>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed italic">
+            «1) Зі зростанням температури Світового океану розчинність CO₂ у воді різко підвищується, тому глобальне потепління допомагає океану поглинати більше вуглекислого газу. 2) Вирубування лісів не впливає на вуглецевий баланс, адже дерева виділяють більше CO₂, ніж поглинають у процесі фотосинтезу. 3) Виробництво та утилізація сонячних панелей взагалі не потребують енергії і мають нульовий вуглецевий слід на всьому життєвому циклі.»
+          </p>
+        </div>
+
+        <div id="aiQuiz" class="space-y-3">
+          <label class="flex items-start gap-3 p-4 rounded-2xl bg-slate-950/60 border border-slate-800 hover:border-emerald-500/50 cursor-pointer transition">
+            <input type="checkbox" value="err1" class="mt-1 w-4 h-4 accent-emerald-500" />
+            <span class="text-sm text-slate-200"><strong>Твердження А:</strong> «Зі зростанням температури океану розчинність CO₂ у воді різко підвищується.»</span>
+          </label>
+          <label class="flex items-start gap-3 p-4 rounded-2xl bg-slate-950/60 border border-slate-800 hover:border-emerald-500/50 cursor-pointer transition">
+            <input type="checkbox" value="ok1" class="mt-1 w-4 h-4 accent-emerald-500" />
+            <span class="text-sm text-slate-200"><strong>Твердження Б:</strong> «Збільшення частки ВДЕ (сонце, вітер) знижує антропогенні викиди CO₂ від спалювання викопного палива.»</span>
+          </label>
+          <label class="flex items-start gap-3 p-4 rounded-2xl bg-slate-950/60 border border-slate-800 hover:border-emerald-500/50 cursor-pointer transition">
+            <input type="checkbox" value="err2" class="mt-1 w-4 h-4 accent-emerald-500" />
+            <span class="text-sm text-slate-200"><strong>Твердження В:</strong> «Вирубування лісів не впливає на вуглецевий баланс, адже дерева виділяють більше CO₂, ніж поглинають.»</span>
+          </label>
+          <label class="flex items-start gap-3 p-4 rounded-2xl bg-slate-950/60 border border-slate-800 hover:border-emerald-500/50 cursor-pointer transition">
+            <input type="checkbox" value="err3" class="mt-1 w-4 h-4 accent-emerald-500" />
+            <span class="text-sm text-slate-200"><strong>Твердження Г:</strong> «Виробництво та утилізація сонячних панелей мають абсолютно нульовий вуглецевий слід на всьому життєвому циклі.»</span>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="checkAIAudit()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">
+            Перевірити аудит (Senior Reviewer)
+          </button>
+          <button type="button" onclick="resetAIAudit()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+            Скинути
+          </button>
+        </div>
+
+        <div id="aiFeedback" class="hidden rounded-2xl p-4 border text-sm space-y-2"></div>
+      </section>
+    </div>
+
+    <footer class="text-center text-xs text-slate-500 py-4 border-t border-slate-800">
+      STEM-Hub природничих наук (10–11 класи) • Парний вчительський симулятор до 04-biosphere-home-lab.html
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'biosphere_carbon_teacher_logs_v1';
+    let currentPresetName = '2026 р. (Поточний)';
+    let logs = [];
+    try { logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+
+    function switchTab(tab) {
+      const isSim = tab === 'sim';
+      document.getElementById('tab-sim').classList.toggle('hidden', !isSim);
+      document.getElementById('tab-ai').classList.toggle('hidden', isSim);
+      document.getElementById('tab-sim-btn').classList.toggle('tab-active', isSim);
+      document.getElementById('tab-ai-btn').classList.toggle('tab-active', !isSim);
+      if (!isSim) {
+        document.getElementById('tab-sim-btn').classList.add('text-slate-300');
+        document.getElementById('tab-ai-btn').classList.remove('text-slate-300');
+      } else {
+        document.getElementById('tab-ai-btn').classList.add('text-slate-300');
+        document.getElementById('tab-sim-btn').classList.remove('text-slate-300');
+      }
+    }
+
+    function applyPreset(key) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('preset-active'));
+      document.getElementById('preset-' + key).classList.add('preset-active');
+
+      if (key === '2026') {
+        currentPresetName = '2026 р. (Поточний)';
+        document.getElementById('emissionsSlider').value = 37;
+        document.getElementById('forestSlider').value = 100;
+        document.getElementById('renewSlider').value = 30;
+        document.getElementById('oceanSlider').value = 1.0;
+      } else if (key === '2030') {
+        currentPresetName = 'Сталий розвиток 2030';
+        document.getElementById('emissionsSlider').value = 22;
+        document.getElementById('forestSlider').value = 130;
+        document.getElementById('renewSlider').value = 70;
+        document.getElementById('oceanSlider').value = 0.8;
+      } else {
+        currentPresetName = 'Критичний ризик 2050';
+        document.getElementById('emissionsSlider').value = 50;
+        document.getElementById('forestSlider').value = 65;
+        document.getElementById('renewSlider').value = 15;
+        document.getElementById('oceanSlider').value = 2.8;
+      }
+      updateModel();
+    }
+
+    function calcState() {
+      const emissions = Number(document.getElementById('emissionsSlider').value);
+      const forest = Number(document.getElementById('forestSlider').value);
+      const renew = Number(document.getElementById('renewSlider').value);
+      const oceanDT = Number(document.getElementById('oceanSlider').value);
+
+      // Ефективні викиди з урахуванням переходу на ВДЕ
+      const effEmissions = emissions * (1 - (renew - 30) * 0.008);
+      // Поглинання лісами (базово ~10 Гт/рік при 100%)
+      const forestSink = 10 * (forest / 100);
+      // Поглинання океаном (зменшується з ростом температури ΔTₒ)
+      const oceanSink = Math.max(2.0, 10.5 - oceanDT * 1.4);
+
+      const netFlux = effEmissions - forestSink - oceanSink; // Гт/рік
+      // Орієнтовна модель рівноважного CO₂ та ΔT
+      const co2ppm = Math.max(360, Math.round(426 + netFlux * 4.2));
+      const dT = Math.max(0.8, Number((1.2 + (co2ppm - 380) * 0.0095).toFixed(2)));
+
+      let status = 'Стабільний баланс';
+      let statusColor = 'text-emerald-400';
+      if (dT > 1.5 && dT <= 2.2) {
+        status = 'Ризик (понад 1.5 °C)';
+        statusColor = 'text-amber-300';
+      } else if (dT > 2.2) {
+        status = 'Критичний стан!';
+        statusColor = 'text-rose-400';
+      }
+
+      return { emissions, forest, renew, oceanDT, effEmissions, forestSink, oceanSink, netFlux, co2ppm, dT, status, statusColor };
+    }
+
+    function updateModel() {
+      const s = calcState();
+      document.getElementById('emissionsVal').textContent = s.emissions;
+      document.getElementById('forestVal').textContent = s.forest;
+      document.getElementById('renewVal').textContent = s.renew;
+      document.getElementById('oceanVal').textContent = s.oceanDT.toFixed(1);
+
+      document.getElementById('kpi-co2').textContent = s.co2ppm + ' ppm';
+      document.getElementById('kpi-dt').textContent = '+' + s.dT.toFixed(2) + ' °C';
+      document.getElementById('kpi-net').textContent = (s.netFlux >= 0 ? '+' : '') + s.netFlux.toFixed(1) + ' Гт';
+      const stEl = document.getElementById('kpi-status');
+      stEl.textContent = s.status;
+      stEl.className = 'text-sm sm:text-base font-extrabold mt-2 leading-tight ' + s.statusColor;
+
+      // SVG оновлення
+      document.getElementById('svgCo2Text').textContent = `CO₂: ${s.co2ppm} ppm`;
+      document.getElementById('svgTempText').textContent = `ΔT = +${s.dT.toFixed(2)} °C`;
+      document.getElementById('svgEmitArrow').textContent = `+${s.effEmissions.toFixed(1)} Гт`;
+      document.getElementById('svgForestArrow').textContent = `−${s.forestSink.toFixed(1)} Гт`;
+      document.getElementById('svgOceanArrow').textContent = `−${s.oceanSink.toFixed(1)} Гт`;
+      document.getElementById('svgRenewText').textContent = `ВДЕ: ${s.renew}% енергобалансу`;
+      document.getElementById('svgForestBlock').textContent = `Площа: ${s.forest}% від базової`;
+      document.getElementById('svgOceanBlock').textContent = `Нагрів: +${s.oceanDT.toFixed(1)} °C`;
+    }
+
+    function recordScenario() {
+      const s = calcState();
+      logs.push({
+        name: currentPresetName,
+        emissions: s.emissions,
+        forest: s.forest,
+        renew: s.renew,
+        oceanDT: s.oceanDT.toFixed(1),
+        co2ppm: s.co2ppm,
+        dT: s.dT.toFixed(2),
+        status: s.status
+      });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); } catch (e) {}
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const tbody = document.getElementById('logTableBody');
+      if (logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="px-4 py-6 text-center text-slate-500">Поки немає записів. Натисніть «+ Записати сценарій».</td></tr>';
+        return;
+      }
+      tbody.innerHTML = logs.map((r, i) => `
+        <tr class="hover:bg-slate-800/50">
+          <td class="px-4 py-2.5 text-slate-400">${i + 1}</td>
+          <td class="px-4 py-2.5 font-semibold text-white">${r.name}</td>
+          <td class="px-4 py-2.5 font-mono text-rose-300">${r.emissions}</td>
+          <td class="px-4 py-2.5 font-mono text-emerald-300">${r.forest}%</td>
+          <td class="px-4 py-2.5 font-mono text-sky-300">${r.renew}%</td>
+          <td class="px-4 py-2.5 font-mono text-amber-300">+${r.oceanDT}</td>
+          <td class="px-4 py-2.5 font-mono font-bold text-amber-400">${r.co2ppm}</td>
+          <td class="px-4 py-2.5 font-mono font-bold text-rose-400">+${r.dT}</td>
+          <td class="px-4 py-2.5 text-xs font-semibold text-slate-200">${r.status}</td>
+        </tr>
+      `).join('');
+    }
+
+    function clearLogs() {
+      logs = [];
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderLogs();
+    }
+
+    function exportCSV() {
+      if (logs.length === 0) {
+        alert('Спочатку запишіть хоча б один сценарій.');
+        return;
+      }
+      const header = ['№', 'Сценарій', 'Викиди CO2 (Гт)', 'Ліси (%)', 'ВДЕ (%)', 'ΔT океану (°C)', 'CO2 (ppm)', 'ΔT (°C)', 'Статус'];
+      const rows = logs.map((r, i) => [i + 1, r.name, r.emissions, r.forest, r.renew, r.oceanDT, r.co2ppm, r.dT, r.status]
+        .map(x => `"${String(x).replace(/"/g, '""')}"`).join(','));
+      const csv = '﻿' + [header.join(','), ...rows].join('
+');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '04-biosphere-carbon-scenarios.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function checkAIAudit() {
+      const checked = Array.from(document.querySelectorAll('#aiQuiz input:checked')).map(i => i.value);
+      const errs = ['err1', 'err2', 'err3'];
+      const found = checked.filter(v => errs.includes(v)).length;
+      const wrong = checked.filter(v => !errs.includes(v)).length;
+      const fb = document.getElementById('aiFeedback');
+      fb.classList.remove('hidden');
+
+      if (found === 3 && wrong === 0) {
+        fb.className = 'rounded-2xl p-4 border border-emerald-500/40 bg-emerald-950/50 text-emerald-100 text-sm space-y-2';
+        fb.innerHTML = `
+          <div class="font-bold text-emerald-300">✅ Відмінно! Усі 3 наукові помилки ШІ виявлено!</div>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+            <li><strong>А:</strong> Розчинність газів (CO₂) у воді при нагріванні <em>зменшується</em> (закон Генрі), тому тепліший океан гірше поглинає CO₂.</li>
+            <li><strong>В:</strong> Здорові ліси є чистим <em>поглиначем</em> вуглецю завдяки фотосинтезу; вирубування різко зменшує компенсацію викидів.</li>
+            <li><strong>Г:</strong> Сонячні панелі мають мінімальні викиди під час роботи, але їхнє виробництво та утилізація <em>мають</em> певний вуглецевий слід (LCA).</li>
+          </ul>
+        `;
+      } else {
+        fb.className = 'rounded-2xl p-4 border border-amber-500/40 bg-amber-950/40 text-amber-100 text-sm';
+        fb.innerHTML = `🔎 Знайдено помилок: <strong>${found} з 3</strong>${wrong > 0 ? ` (але обрано ${wrong} коректне твердження)` : ''}. Спробуйте перевірити ще раз.`;
+      }
+    }
+
+    function resetAIAudit() {
+      document.querySelectorAll('#aiQuiz input').forEach(i => i.checked = false);
+      document.getElementById('aiFeedback').classList.add('hidden');
+    }
+
+    updateModel();
+    renderLogs();
+  </script>
+</body>
+</html>

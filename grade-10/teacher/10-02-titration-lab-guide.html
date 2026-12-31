@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Методичний лист №2: Лабораторія титрування | STEM-хаб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <div class="no-print flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition shadow-sm">← На головну (STEM-хаб)</a>
+      <div class="flex flex-wrap gap-2">
+        <a href="../teacher/02-titration-lab.html" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700 transition">Симулятор</a>
+        <a href="../student-projects/02-titration-lab.html" class="px-3.5 py-2 rounded-xl bg-purple-600 text-white text-xs sm:text-sm font-semibold hover:bg-purple-700 transition">Домашній дослід</a>
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">Друк / PDF</button>
+      </div>
+    </div>
+
+    <header class="card bg-gradient-to-br from-indigo-950 via-purple-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-3">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-400/20 border border-fuchsia-300/30 text-fuchsia-200 text-xs font-semibold uppercase tracking-wide">
+        <span>Методичний лист №2</span>
+        <span>•</span>
+        <span>teacher-guides/02-titration-lab-guide.html</span>
+        <span>•</span>
+        <span>Хімія 10 клас НУШ</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Кислотно-основне титрування (HCl + NaOH) та природні індикатори</h1>
+      <p class="text-indigo-100/90 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Дидактичний супровід для вчителя до симулятора <strong>02-titration-lab.html</strong> (за зразком ChemCollective) та домашнього досліду pH <strong>student-projects/02-titration-lab.html</strong>.
+      </p>
+    </header>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">1. Паспорт уроку та таксономії</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div><strong class="text-slate-900">Клас / Предмет:</strong> 10 клас (НУШ), хімія (розчини, концентрація, pH, титрування).</div>
+          <div><strong class="text-slate-900">Тип уроку:</strong> Віртуальна лабораторна робота з режимом «Сліпий дослід».</div>
+          <div><strong class="text-slate-900">Тривалість:</strong> 45 хв (аудиторно) + домашній дослід антоціану.</div>
+          <div><strong class="text-slate-900">Платформа-орієнтир:</strong> ChemCollective (стехіометрія, бюретка, розрахунки Cₐ).</div>
+        </div>
+        <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100 space-y-1.5">
+          <div><strong class="text-indigo-900">За Блумом:</strong> Застосування, Аналіз та Оцінка (крива титрування pH(V)).</div>
+          <div><strong class="text-indigo-900">За SOLO:</strong> Взаємопов’язаний / Розширений абстрактний рівень.</div>
+          <div><strong class="text-indigo-900">За DOK (Webb):</strong> Рівень 3 (Стратегічне мислення).</div>
+          <div><strong class="text-indigo-900">Anti-AI механізм:</strong> «Сліпий дослід» (випадкова концентрація Cₐ для кожного учня).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">2. Покроковий таймінг уроку (45 хв)</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3 font-bold">Етап / Час</th>
+              <th class="px-4 py-3 font-bold">Діяльність вчителя</th>
+              <th class="px-4 py-3 font-bold">Діяльність учнів</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-indigo-800 whitespace-nowrap">1. Інструктаж<br><span class="text-xs text-slate-500">5 хв</span></td>
+              <td class="px-4 py-3">Пояснює принцип роботи з бюреткою, шкалою pH та вибором індикатора (фенолфталеїн, метилоранж, універсальний).</td>
+              <td class="px-4 py-3">Обирають індикатор та записують формулу еквівалентності: <code>Cₐ · Vₐ = Cᵦ · Vᵦ</code>.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-indigo-800 whitespace-nowrap">2. Сліпий дослід<br><span class="text-xs text-slate-500">22 хв</span></td>
+              <td class="px-4 py-3">Контролює ввімкнення режиму «Сліпий дослід» (приховане Cₐ). Допомагає тим, хто перелив титрант.</td>
+              <td class="px-4 py-3">По краплях (+0.1 мл) підбирають точку еквівалентності, записують точки у журнал, обчислюють Cₐ та перевіряють у системі.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-amber-800 whitespace-nowrap">3. Reflective Debugging<br><span class="text-xs text-slate-500">13 хв</span></td>
+              <td class="px-4 py-3">Пропонує знайти 2 наукові помилки у згенерованому ШІ звіті щодо фенолфталеїну при pH = 2 та зниження pH від NaOH.</td>
+              <td class="px-4 py-3">Спростовують твердження ШІ за допомогою графіка pH(Vᵦ), фіксують висновок на Слайд 7 Логу.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-emerald-800 whitespace-nowrap">4. Рефлексія та ДЗ<br><span class="text-xs text-slate-500">5 хв</span></td>
+              <td class="px-4 py-3">Презентує домашній дослід із каркаде/капустою (<code>student-projects/02-titration-lab.html</code>).</td>
+              <td class="px-4 py-3">Експортують CSV, обирають Ранг (природний індикатор / кухонне титрування / буферна дія ґрунту).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-lg font-bold text-slate-900">3. Готовий PARTS-промпт для вчителя (Custom Gem / Gemini)</h2>
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+        <div><span class="text-sky-400 font-bold">[Prompt Code]:</span> /blueprint /exitticket</div>
+        <div><span class="text-emerald-400 font-bold">P (Persona):</span> Ти — вчитель-методист хімії, який супроводжує учнів за сократівським методом.</div>
+        <div><span class="text-emerald-400 font-bold">A (Assignments):</span> Створи інструкцію-підказку для учня, який не може знайти точку еквівалентності у віртуальному титруванні HCl + NaOH.</div>
+        <div><span class="text-emerald-400 font-bold">R (Rules):</span> НЕ називай готову відповідь або число Cₐ. Використай <em>Chain of Thought</em> і постав 3 навідні питання про стрибок pH та зміну кольору індикатора.</div>
+        <div><span class="text-emerald-400 font-bold">T (Tools):</span> Симулятор 02-titration-lab.html, Google Workspace Custom Gems.</div>
+        <div><span class="text-emerald-400 font-bold">S (Steps):</span> Видай покроковий чекліст на 3 питання та короткий /exitticket.</div>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-lg font-bold text-slate-900">4. Критерії оцінювання</h2>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+        <li><strong>Точність розрахунку (Cₐ):</strong> похибка ≤ 0.01 моль/л у режимі «Сліпий дослід».</li>
+        <li><strong>Якість журналу вимірювань:</strong> щонайменше 6–8 зафіксованих точок до, біля та після точки еквівалентності (експорт у CSV).</li>
+        <li><strong>Критичний аналіз (Reflective Debugging):</strong> точне виявлення помилок щодо інтервалу переходу фенолфталеїну (pH 8.2–10) та характеру зміни pH.</li>
+      </ul>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 py-4">
+      STEM-хаб природничих наук • Магістерська робота 2027 • teacher-guides/02-titration-lab-guide.html
+    </footer>
+  </div>
+</body>
+</html>

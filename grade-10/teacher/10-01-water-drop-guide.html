@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Методичний лист №1: Таємниця краплі води | STEM-хаб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <div class="no-print flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition shadow-sm">← На головну (STEM-хаб)</a>
+      <div class="flex flex-wrap gap-2">
+        <a href="../teacher/01-water-drop.html" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs sm:text-sm font-semibold hover:bg-sky-700 transition">Симулятор</a>
+        <a href="../student-projects/01-water-home-lab.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">Домашній дослід</a>
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">Друк / PDF</button>
+      </div>
+    </div>
+
+    <header class="card bg-gradient-to-br from-sky-900 via-cyan-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-3">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/30 text-sky-200 text-xs font-semibold uppercase tracking-wide">
+        <span>Методичний лист №1</span>
+        <span>•</span>
+        <span>teacher-guides/01-water-drop-guide.html</span>
+        <span>•</span>
+        <span>10 клас НУШ</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Таємниця краплі води: полярність H₂O, водневі зв’язки та аномалія густини</h1>
+      <p class="text-sky-100/90 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Дидактичний супровід для вчителя до флагманської симуляції <strong>01-water-drop.html</strong> та домашнього експерименту <strong>01-water-home-lab.html</strong> (Ранги 1–3).
+      </p>
+    </header>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">1. Паспорт уроку та таксономії</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div><strong class="text-slate-900">Клас / Профіль:</strong> 10 клас (НУШ), інтегрований природничий курс / фізика + хімія.</div>
+          <div><strong class="text-slate-900">Тип уроку:</strong> Урок-віртуальний практикум + домашній дослідницький міні-проєкт.</div>
+          <div><strong class="text-slate-900">Тривалість:</strong> 45 хв (аудиторно) + 15–20 хв (домашній експеримент).</div>
+          <div><strong class="text-slate-900">Платформа-орієнтир:</strong> PhysicsLens / PhET (візуалізація мікро- та макрорівня).</div>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50 border border-sky-100 space-y-1.5">
+          <div><strong class="text-sky-900">За Блумом:</strong> Аналіз та Оцінка (порівняння моделей, виявлення 3 помилок ШІ).</div>
+          <div><strong class="text-sky-900">За SOLO:</strong> Взаємопов’язаний рівень (зв’язок будови 104,5° із плавучістю льоду).</div>
+          <div><strong class="text-sky-900">За DOK (Webb):</strong> Рівень 3 (Стратегічне мислення).</div>
+          <div><strong class="text-sky-900">Prompt-коди уроку:</strong> <code>/flowchart</code>, <code>/dashboard</code>, <code>/exitticket</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">2. Покроковий таймінг уроку (45 хв)</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3 font-bold">Етап / Час</th>
+              <th class="px-4 py-3 font-bold">Діяльність вчителя</th>
+              <th class="px-4 py-3 font-bold">Діяльність учнів</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-sky-800 whitespace-nowrap">1. Актуалізація<br><span class="text-xs text-slate-500">5–7 хв</span></td>
+              <td class="px-4 py-3">Проблемне питання: чому водойми не промерзають до дна? Демонстрація схеми за кодом <code>/flowchart</code>.</td>
+              <td class="px-4 py-3">Висувають гіпотези у парах, фіксують первинне припущення на Слайді 2 Логу.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-sky-800 whitespace-nowrap">2. Віртуальний експеримент<br><span class="text-xs text-slate-500">20 хв</span></td>
+              <td class="px-4 py-3">Консультує щодо роботи з повзунком температури (−10…+20 °C) та перемикачем водневих зв’язків у <code>01-water-drop.html</code>.</td>
+              <td class="px-4 py-3">Фіксують густину ρ і відносний об’єм V при −5 °C, 0 °C, +4 °C, +20 °C. Заносять дані у журнал та порівнюють із графіком.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-amber-800 whitespace-nowrap">3. Reflective Debugging<br><span class="text-xs text-slate-500">13 хв</span></td>
+              <td class="px-4 py-3">Запускає блок «Пастка від ШІ» (Anti-AI Design). Підтримує роль <em>Senior Reviewer</em> у дискусії.</td>
+              <td class="px-4 py-3">Знаходять 3 помилки ШІ (кут 180°, лід важчий за воду, йонні зв’язки між молекулами), перевіряють свій аудит і переносять на Слайд 7 Логу.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-emerald-800 whitespace-nowrap">4. Рефлексія та ДЗ<br><span class="text-xs text-slate-500">5 хв</span></td>
+              <td class="px-4 py-3">Видає завдання <code>01-water-home-lab.html</code> (Ранги 1–3). Збирає зворотний зв’язок <code>/exitticket</code>.</td>
+              <td class="px-4 py-3">Обирають свій Ранг домашнього досліду (розширення льоду, ПАР, плавучість/солоність) та заповнюють вихідний квиток.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-lg font-bold text-slate-900">3. Готовий PARTS-промпт для вчителя (Google Workspace / Gemini)</h2>
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+        <div><span class="text-sky-400 font-bold">[Prompt Code]:</span> /exitticket /comparison</div>
+        <div><span class="text-emerald-400 font-bold">P (Persona):</span> Ти — досвідчений методист природничих дисциплін (фізика + хімія) для 10 класу НУШ.</div>
+        <div><span class="text-emerald-400 font-bold">A (Assignments):</span> Склади картку експрес-рефлексії (/exitticket) та порівняльну таблицю «Лід vs Рідка вода при +4 °C».</div>
+        <div><span class="text-emerald-400 font-bold">R (Rules):</span> Використай <em>Chain of Thought</em> для перевірки фізичних величин (ρ льоду ≈ 0.917 г/см³, ρ води при +4 °C = 1.000 г/см³, кут H–O–H = 104,5°). Додай 1 приховану наукову помилку для перевірки критичного мислення.</div>
+        <div><span class="text-emerald-400 font-bold">T (Tools):</span> Симулятор «Таємниця краплі води», Google Classroom / NotebookLM.</div>
+        <div><span class="text-emerald-400 font-bold">S (Steps):</span> Видай таблицю з 4 рядками та 3 питання /exitticket.</div>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-lg font-bold text-slate-900">4. Критерії оцінювання та домашня диференціація</h2>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+        <li><strong>Ранг 1 «Молодший Лаборант» (базовий):</strong> домашній дослід розширення льоду (+9%), 4 записи у журналі симулятора, 1 виправлена помилка ШІ.</li>
+        <li><strong>Ранг 2 «Еко-Аналітик» (достатній):</strong> дослід поверхневого натягу з ПАР, експорт даних у CSV, правильний аудит усіх 3 помилок ШІ.</li>
+        <li><strong>Ранг 3 «Головний Еколог» (високий):</strong> дослід плавучості льоду у солоній і прісній воді, зв’язок із таненням айсбергів, аргументований захист на Слайді 7 Логу.</li>
+      </ul>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 py-4">
+      STEM-хаб природничих наук • Магістерська робота 2027 • teacher-guides/01-water-drop-guide.html
+    </footer>
+  </div>
+</body>
+</html>

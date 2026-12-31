@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зала Слави (Hall of Fame) • Еко-Детективи | STEM-хаб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b1120;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(19, 28, 49, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+    .trophy-gold {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(217, 119, 6, 0.1));
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+    .trophy-silver {
+      background: linear-gradient(135deg, rgba(148, 163, 184, 0.2), rgba(71, 85, 105, 0.1));
+      border-color: rgba(148, 163, 184, 0.5);
+    }
+    .trophy-emerald {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(5, 150, 105, 0.1));
+      border-color: rgba(52, 211, 153, 0.5);
+    }
+    @media print {
+      body { background: #ffffff; color: #0f172a; }
+      .no-print { display: none !important; }
+      .glass-card { background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; }
+      .text-slate-300, .text-slate-400 { color: #334155 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-white">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+    <!-- Навігація -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm font-semibold hover:bg-slate-800 transition">
+        ← На головну (STEM-хаб)
+      </a>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition">
+          ⬇ Експортувати у CSV
+        </button>
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs sm:text-sm font-semibold transition">
+          🖨 Друк / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Заголовок -->
+    <header class="relative overflow-hidden rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-indigo-950 via-slate-900 to-emerald-950 border border-sky-500/20 shadow-2xl">
+      <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-3xl">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-bold uppercase tracking-wider">
+            <span>🏆 Зала Слави • Урок 4</span>
+            <span>•</span>
+            <span>STEM-проєкт «Еко-Детективи»</span>
+            <span>•</span>
+            <span>Оцінювання 360°</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white">
+            Hall of Fame: <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-emerald-300 to-sky-300">Трофеї Саміту</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Вітрина найкращих командних досліджень (<strong>8-слайдовий «Живий Дослідницький Лог»</strong>), результати оцінювання <strong>360°</strong> (100-бальна критеріальна сітка вчителя: 50 б. Продукт + 50 б. Процес) та номінації за <strong>Reflective Debugging</strong> і захист у форматі <strong>«ШІ-Опонент»</strong>.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 shrink-0">
+          <div class="bg-slate-900/70 border border-slate-700/80 rounded-2xl p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-amber-300" id="statTeams">0</div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-1">Команд у залі</div>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-700/80 rounded-2xl p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-emerald-300" id="statAvg">0</div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-1">Середній бал</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Номінації / Трофеї Саміту (Автовизначення лідерів) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4" id="trophiesSection">
+      <!-- Заповнюється JS -->
+    </section>
+
+    <!-- Панель фільтрів і додавання команди -->
+    <section class="no-print glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">Керування Залою Слави</h2>
+          <p class="text-xs text-slate-400">Дані зберігаються локально у браузері (<code>localStorage</code>). Додайте команду після захисту на Уроці 4.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterRank('ALL')" data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 transition">Усі</button>
+          <button onclick="filterRank('Ранг 1')" data-filter="Ранг 1" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Ранг 1</button>
+          <button onclick="filterRank('Ранг 2')" data-filter="Ранг 2" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Ранг 2</button>
+          <button onclick="filterRank('Ранг 3')" data-filter="Ранг 3" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Ранг 3</button>
+        </div>
+      </div>
+
+      <!-- Форма додавання -->
+      <form id="teamForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
+        <div class="lg:col-span-2">
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Назва команди</label>
+          <input id="tName" type="text" required placeholder="Напр., Вартові Біосфери" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Клас</label>
+          <input id="tClass" type="text" required placeholder="10-А" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Ранг складності</label>
+          <select id="tRank" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+            <option value="Ранг 1: Молодший Лаборант">Ранг 1: Лаборант</option>
+            <option value="Ранг 2: Еко-Аналітик">Ранг 2: Еко-Аналітик</option>
+            <option value="Ранг 3: Головний Еколог">Ранг 3: Головний Еколог</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Частина А (Продукт, 0–50)</label>
+          <input id="tProd" type="number" min="0" max="50" required value="45" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Частина Б (Процес, 0–50)</label>
+          <input id="tProc" type="number" min="0" max="50" required value="45" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div class="lg:col-span-2">
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Міні-проєкт / Симуляція</label>
+          <select id="tProject" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+            <option value="Таємниця краплі води (H₂O)">Таємниця краплі води (H₂O)</option>
+            <option value="Віртуальне титрування (HCl + NaOH)">Віртуальне титрування (HCl + NaOH)</option>
+            <option value="Газові закони (PV = νRT)">Газові закони (PV = νRT)</option>
+            <option value="Біосфера та вуглецевий слід (CO₂)">Біосфера та вуглецевий слід (CO₂)</option>
+            <option value="Еко-баланс 2030 (/boardgame)">Еко-баланс 2030 (/boardgame)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Знайдено помилок ШІ</label>
+          <input id="tBugs" type="number" min="0" max="10" value="3" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Prompt-код (/poster тощо)</label>
+          <select id="tCode" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-purple-400">
+            <option value="/poster">/poster</option>
+            <option value="/infographic">/infographic</option>
+            <option value="/blueprint">/blueprint</option>
+            <option value="/diagram">/diagram</option>
+            <option value="/flowchart">/flowchart</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2 flex items-end gap-2">
+          <input id="tNote" type="text" placeholder="Головний висновок / досягнення команди..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition shrink-0">
+            + Додати
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Сітка карток команд -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="hallGrid">
+      <!-- Заповнюється JS -->
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 pt-4 pb-8 border-t border-slate-800/80">
+      STEM-хаб природничих наук (10–11 класи НУШ) • Методична система «Еко-Детективи: Врятувати Біосферу» • Шаблон для демонстрації результатів (демо-дані можна замінити власними)
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'stem_hall_of_fame_v1';
+    let currentFilter = 'ALL';
+
+    // Стартові демонстраційні дані (відповідають реальним модулям хабу)
+    const DEFAULT_TEAMS = [
+      {
+        name: 'Команда «Аква-Спектр»',
+        cls: '10-А',
+        rank: 'Ранг 3: Головний Еколог',
+        project: 'Таємниця краплі води (H₂O)',
+        prod: 48,
+        proc: 49,
+        bugs: 3,
+        code: '/infographic',
+        note: 'Підтвердили розширення льоду (+8.7%) у домашньому досліді та спростували 3 галюцинації ШІ щодо кута 104,5°.'
+      },
+      {
+        name: 'Команда «Іонний Баланс»',
+        cls: '10-Б',
+        rank: 'Ранг 2: Еко-Аналітик',
+        project: 'Віртуальне титрування (HCl + NaOH)',
+        prod: 44,
+        proc: 46,
+        bugs: 2,
+        code: '/diagram',
+        note: 'Точно визначили невідому концентрацію кислоти у «Сліпому досліді» (похибка 0.005 моль/л) та провели кухонне титрування.'
+      },
+      {
+        name: 'Команда «Вартові Біосфери»',
+        cls: '11-А',
+        rank: 'Ранг 3: Головний Еколог',
+        project: 'Біосфера та вуглецевий слід (CO₂)',
+        prod: 49,
+        proc: 47,
+        bugs: 4,
+        code: '/poster',
+        note: 'Змоделювали сценарій «Сталий розвиток 2030» (ΔT ≤ 1.5 °C) і розрахували необхідну кількість дерев для школи.'
+      },
+      {
+        name: 'Команда «Квант-Газ»',
+        cls: '10-А',
+        rank: 'Ранг 1: Молодший Лаборант',
+        project: 'Газові закони (PV = νRT)',
+        prod: 41,
+        proc: 43,
+        bugs: 2,
+        code: '/flowchart',
+        note: 'Порівняли дослід із кулькою у теплій воді з ізобарним графіком V(T) та захистили висновки у дебатах.'
+      }
+    ];
+
+    let teams = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      teams = saved ? JSON.parse(saved) : [...DEFAULT_TEAMS];
+    } catch (e) {
+      teams = [...DEFAULT_TEAMS];
+    }
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(teams)); } catch (e) {}
+    }
+
+    function filterRank(r) {
+      currentFilter = r;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === r;
+        btn.className = active
+          ? 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 transition'
+          : 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+      });
+      render();
+    }
+
+    function deleteTeam(idx) {
+      if (!confirm('Видалити цю команду із Зали Слави?')) return;
+      teams.splice(idx, 1);
+      save();
+      render();
+    }
+
+    function renderTrophies() {
+      const box = document.getElementById('trophiesSection');
+      if (teams.length === 0) {
+        box.innerHTML = '';
+        return;
+      }
+      const bestTotal = [...teams].sort((a, b) => (b.prod + b.proc) - (a.prod + a.proc))[0];
+      const bestDebug = [...teams].sort((a, b) => b.bugs - a.bugs)[0];
+      const bestProc = [...teams].sort((a, b) => b.proc - a.proc)[0];
+
+      box.innerHTML = `
+        <div class="glass-card trophy-gold rounded-2xl p-5 flex items-start gap-4">
+          <div class="text-3xl">🥇</div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Гран-прі Саміту (100 балів)</div>
+            <div class="text-base font-extrabold text-white mt-0.5">${escapeHtml(bestTotal.name)}</div>
+            <div class="text-xs text-slate-300 mt-1">${bestTotal.prod + bestTotal.proc} / 100 балів • ${escapeHtml(bestTotal.cls)}</div>
+          </div>
+        </div>
+        <div class="glass-card trophy-emerald rounded-2xl p-5 flex items-start gap-4">
+          <div class="text-3xl">🛡️</div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Майстер Reflective Debugging</div>
+            <div class="text-base font-extrabold text-white mt-0.5">${escapeHtml(bestDebug.name)}</div>
+            <div class="text-xs text-slate-300 mt-1">Виявлено помилок ШІ: <strong>${bestDebug.bugs}</strong></div>
+          </div>
+        </div>
+        <div class="glass-card trophy-silver rounded-2xl p-5 flex items-start gap-4">
+          <div class="text-3xl">⚙️</div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Найкращий «Живий Лог» (Процес)</div>
+            <div class="text-base font-extrabold text-white mt-0.5">${escapeHtml(bestProc.name)}</div>
+            <div class="text-xs text-slate-300 mt-1">Частина Б: <strong>${bestProc.proc} / 50</strong> балів • ${escapeHtml(bestProc.code)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const grid = document.getElementById('hallGrid');
+      const filtered = teams
+        .map((t, idx) => ({ ...t, idx, total: Number(t.prod) + Number(t.proc) }))
+        .filter(t => currentFilter === 'ALL' || t.rank.startsWith(currentFilter))
+        .sort((a, b) => b.total - a.total);
+
+      document.getElementById('statTeams').textContent = teams.length;
+      const avg = teams.length ? Math.round(teams.reduce((s, t) => s + Number(t.prod) + Number(t.proc), 0) / teams.length) : 0;
+      document.getElementById('statAvg').textContent = avg + '/100';
+
+      renderTrophies();
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 glass-card rounded-3xl">У цій категорії поки немає команд.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((t, pos) => {
+        const medal = pos === 0 ? '🥇' : pos === 1 ? '🥈' : pos === 2 ? '🥉' : '🏅';
+        return `
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4 hover:border-sky-400/50 transition">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">${medal}</span>
+                    <h3 class="text-base font-extrabold text-white leading-tight">${escapeHtml(t.name)}</h3>
+                  </div>
+                  <div class="text-xs text-slate-400 mt-1">${escapeHtml(t.cls)} • ${escapeHtml(t.rank)}</div>
+                </div>
+                <div class="px-3 py-1 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 font-mono text-sm font-black shrink-0">
+                  ${t.total} б.
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-slate-700">${escapeHtml(t.project)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/30 font-mono">${escapeHtml(t.code)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">🐛 ${t.bugs} помил. ШІ</span>
+              </div>
+
+              <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(t.note)}</p>
+            </div>
+
+            <div class="space-y-2.5 pt-3 border-t border-slate-800">
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div>
+                  <div class="flex justify-between text-slate-400 mb-1"><span>Продукт (А)</span><span class="text-emerald-300 font-bold">${t.prod}/50</span></div>
+                  <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-400" style="width:${(t.prod / 50) * 100}%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-slate-400 mb-1"><span>Процес (Б)</span><span class="text-sky-300 font-bold">${t.proc}/50</span></div>
+                  <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-sky-400" style="width:${(t.proc / 50) * 100}%"></div></div>
+                </div>
+              </div>
+              <div class="no-print flex justify-end">
+                <button onclick="deleteTeam(${t.idx})" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300">Видалити</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('teamForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      teams.push({
+        name: document.getElementById('tName').value.trim(),
+        cls: document.getElementById('tClass').value.trim(),
+        rank: document.getElementById('tRank').value,
+        project: document.getElementById('tProject').value,
+        prod: Math.min(50, Math.max(0, Number(document.getElementById('tProd').value) || 0)),
+        proc: Math.min(50, Math.max(0, Number(document.getElementById('tProc').value) || 0)),
+        bugs: Math.max(0, Number(document.getElementById('tBugs').value) || 0),
+        code: document.getElementById('tCode').value,
+        note: document.getElementById('tNote').value.trim() || 'Успішний захист проєкту на Науковому саміті.'
+      });
+      save();
+      render();
+      e.target.reset();
+    });
+
+    function exportCSV() {
+      if (teams.length === 0) return;
+      const header = ['Команда', 'Клас', 'Ранг', 'Проєкт', 'Частина А (Продукт)', 'Частина Б (Процес)', 'Сума (100)', 'Помилок ШІ', 'Prompt-код', 'Досягнення'];
+      const rows = teams.map(t => [t.name, t.cls, t.rank, t.project, t.prod, t.proc, Number(t.prod) + Number(t.proc), t.bugs, t.code, t.note]
+        .map(x => `"${String(x).replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hall-of-fame-eco-detectives.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    render();
+  </script>
+</body>
+</html>

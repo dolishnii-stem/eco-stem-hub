@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Біосфера та вуглецевий слід екосистеми | Інтерактивний STEM-симулятор (11 клас)</title>
+  
+<!-- Start: injected by Adguard -->
+<script src="//local.adguard.com/adguard-ajax-api/injections/content-script.js?ts=63934222113016&amp;domain=contribution.usercontent.google.com&amp;mask=111" nonce="e62ef8cb931f44aab574f199ebc47ec7" type="text/javascript"></script>
+<script src="//local.adguard.com/adguard-ajax-api/injections/userscripts.js?ts=63441705756854&name=Adguard%20Assistant" nonce="e62ef8cb931f44aab574f199ebc47ec7" type="text/javascript"></script>
+
+<!-- End: injected by Adguard -->
+<script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #10b981;
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-900 border border-emerald-800/40 rounded-3xl p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-2">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold uppercase tracking-wide">
+          <span>11 клас</span>
+          <span>•</span>
+          <span>Біологія та екологія</span>
+          <span>•</span>
+          <span>STEM: Фізика + Хімія</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Біосфера та <span class="text-emerald-400">вуглецевий слід</span> екосистеми
+        </h1>
+        <p class="text-slate-300 text-sm max-w-2xl">
+          Інтерактивний симулятор вуглецевого балансу, парникового ефекту та сценаріїв сталого розвитку на 50 років.
+        </p>
+      </div>
+
+      <!-- Quick Presets -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="applyPreset('1750')" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition">1750 р. (Доіндустріальний)</button>
+        <button onclick="applyPreset('2026')" class="px-3 py-2 rounded-xl bg-sky-900/60 hover:bg-sky-800/70 border border-sky-500/40 text-sky-200 text-xs font-semibold transition">2026 р. (Поточний)</button>
+        <button onclick="applyPreset('crisis')" class="px-3 py-2 rounded-xl bg-rose-900/60 hover:bg-rose-800/70 border border-rose-500/40 text-rose-200 text-xs font-semibold transition">Еко-катастрофа</button>
+        <button onclick="applyPreset('sustainable')" class="px-3 py-2 rounded-xl bg-emerald-900/70 hover:bg-emerald-800/80 border border-emerald-500/40 text-emerald-200 text-xs font-semibold transition">Сталий розвиток 2030</button>
+      </div>
+    </header>
+
+    <!-- Main Simulator Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left: Controls -->
+      <aside class="lg:col-span-3 bg-slate-900/90 border border-slate-800 rounded-3xl p-5 space-y-5 h-fit">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-400">Параметри моделі</h2>
+
+        <!-- Forest Slider -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-semibold">
+            <label for="forestSlider" class="text-slate-200">Площа лісів (F)</label>
+            <span id="forestVal" class="text-emerald-400">100%</span>
+          </div>
+          <input id="forestSlider" type="range" min="0" max="150" value="100" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer" oninput="updateModel()" />
+          <p class="text-[11px] text-slate-400">Визначає базове поглинання CO₂ через фотосинтез.</p>
+        </div>
+
+        <!-- Emissions Slider -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-semibold">
+            <label for="emissionsSlider" class="text-slate-200">Викиди CO₂ (E_anth)</label>
+            <span id="emissionsVal" class="text-amber-400">36 Гт/рік</span>
+          </div>
+          <input id="emissionsSlider" type="range" min="0" max="60" value="36" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer" oninput="updateModel()" />
+          <p class="text-[11px] text-slate-400">Промисловість, транспорт та спалювання викопного палива.</p>
+        </div>
+
+        <!-- Renewables Slider -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-semibold">
+            <label for="renewablesSlider" class="text-slate-200">Частка ВДЕ (R)</label>
+            <span id="renewablesVal" class="text-sky-400">25%</span>
+          </div>
+          <input id="renewablesSlider" type="range" min="0" max="100" value="25" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer" oninput="updateModel()" />
+          <p class="text-[11px] text-slate-400">Зменшує ефективні викиди до коефіцієнта (1 − 0.7·R/100).</p>
+        </div>
+
+        <!-- Ocean Slider -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-semibold">
+            <label for="oceanSlider" class="text-slate-200">Поглинання океаном</label>
+            <span id="oceanVal" class="text-cyan-400">10 Гт/рік</span>
+          </div>
+          <input id="oceanSlider" type="range" min="2" max="16" value="10" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer" oninput="updateModel()" />
+          <p class="text-[11px] text-slate-400">Знижується при нагріванні Світового океану.</p>
+        </div>
+
+        <button onclick="recordMeasurement()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-950">
+          + Зафіксувати у журнал
+        </button>
+
+        <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 text-[11px] text-slate-400 space-y-1">
+          <div class="font-semibold text-slate-200">Математична модель (спрощена):</div>
+          <div>ΔC = E_eff − P_bio − S_ocean</div>
+          <div>ΔT = 3.0 · ln(C_atm / 280)</div>
+        </div>
+      </aside>
+
+      <!-- Center: Live Canvas -->
+      <section class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-sky-400">Жива модель біосфери</h2>
+          <span id="statusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">Навантаження</span>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950">
+          <canvas id="bioCanvas" width="520" height="320" class="w-full h-auto block"></canvas>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">CO₂ через 50 р.</div>
+            <div id="metricCO2" class="text-lg font-extrabold text-white mt-0.5">420 ppm</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Приріст ΔT</div>
+            <div id="metricTemp" class="text-lg font-extrabold text-amber-400 mt-0.5">+1.2 °C</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Річний баланс</div>
+            <div id="metricBalance" class="text-lg font-extrabold text-rose-400 mt-0.5">+8.0 Гт</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: SVG Forecast Graph -->
+      <section class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-3xl p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-400">Прогноз на 50 років</h2>
+          <span class="text-[11px] text-slate-400">C₀ = 280 ppm</span>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
+          <svg id="forecastSvg" viewBox="0 0 360 220" class="w-full h-auto"></svg>
+        </div>
+
+        <div class="space-y-2 text-xs text-slate-300 bg-slate-950/60 border border-slate-800 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">Ефективні викиди (E_eff):</span>
+            <span id="detailEff" class="font-bold text-amber-300">29.7 Гт/рік</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">Поглинання лісами (P_bio):</span>
+            <span id="detailBio" class="font-bold text-emerald-300">12.0 Гт/рік</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">Поглинання океаном (S_ocean):</span>
+            <span id="detailOcean" class="font-bold text-cyan-300">10.0 Гт/рік</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tabs: Journal & Reflective Debugging -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-4">
+        <button id="tabBtnJournal" onclick="switchTab('journal')" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs sm:text-sm font-bold transition">Журнал вимірювань</button>
+        <button id="tabBtnDebug" onclick="switchTab('debug')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs sm:text-sm font-bold transition">Reflective Debugging (ШІ-Опонент)</button>
+      </div>
+
+      <!-- Tab: Journal -->
+      <div id="tabJournal" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm text-slate-300">Фіксуйте результати різних сценаріїв для подальшого аналізу в «Живому Дослідницькому Лозі».</p>
+          <button onclick="exportCSV()" class="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition">Експорт у CSV</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-2.5 pr-4">#</th>
+                <th class="py-2.5 pr-4">Ліси (%)</th>
+                <th class="py-2.5 pr-4">Викиди (Гт)</th>
+                <th class="py-2.5 pr-4">ВДЕ (%)</th>
+                <th class="py-2.5 pr-4">Баланс (Гт/рік)</th>
+                <th class="py-2.5 pr-4">CO₂ (50 р.)</th>
+                <th class="py-2.5">ΔT (°C)</th>
+              </tr>
+            </thead>
+            <tbody id="journalBody" class="divide-y divide-slate-800/70 text-slate-200">
+              <tr>
+                <td colspan="7" class="py-6 text-center text-slate-500 text-xs">Ще немає записів. Змініть параметри та натисніть «+ Зафіксувати у журнал».</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Reflective Debugging -->
+      <div id="tabDebug" class="hidden space-y-4">
+        <div class="bg-rose-950/30 border border-rose-500/30 rounded-2xl p-4 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-400">Anti-AI Design • Завдання для Senior Reviewer</div>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            ШІ-асистент згенерував такий звіт на основі симуляції:
+            <em class="text-rose-200">«1) Підвищення температури Світового океану прискорює розчинення CO₂ у воді. 2) Вирубка лісів не впливає на баланс вуглецю, оскільки весь CO₂ миттєво перетворюється на кисень у верхніх шарах атмосфери. 3) Виробництво та утилізація сонячних панелей і вітряків мають абсолютно нульовий вуглецевий слід».</em>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold text-slate-200">Твердження 1 (Океан)</div>
+            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer"><input type="checkbox" id="chk1" class="accent-emerald-500" /> Це помилка (галюцинація ШІ)</label>
+            <p id="fb1" class="text-[11px] text-slate-500 hidden"></p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold text-slate-200">Твердження 2 (Ліси)</div>
+            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer"><input type="checkbox" id="chk2" class="accent-emerald-500" /> Це помилка (галюцинація ШІ)</label>
+            <p id="fb2" class="text-[11px] text-slate-500 hidden"></p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold text-slate-200">Твердження 3 (ВДЕ)</div>
+            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer"><input type="checkbox" id="chk3" class="accent-emerald-500" /> Це помилка (галюцинація ШІ)</label>
+            <p id="fb3" class="text-[11px] text-slate-500 hidden"></p>
+          </div>
+        </div>
+
+        <button onclick="checkDebug()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition">Перевірити мій аудит</button>
+      </div>
+    </section>
+
+    <!-- Exit Ticket -->
+    <footer class="bg-slate-900/70 border border-slate-800 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="space-y-1">
+        <div class="font-bold text-emerald-400 uppercase tracking-wider">/exitticket • Картка рефлексії</div>
+        <p>1. Який параметр найбільш ефективно зменшив ΔT у вашому експерименті? 2. Чи змогли ви спростувати всі 3 галюцинації ШІ?</p>
+      </div>
+      <div class="text-right shrink-0">
+        <div>Магістерська робота 2027</div>
+        <div class="text-slate-500">STEM-хаб • teacher/04-biosphere-carbon.html</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const journal = [];
+    const C0 = 280; // ppm
+    const C_BASE = 420; // current approx ppm
+    const P_BIO_BASE = 12; // Gt/yr at 100% forest
+    const PPM_PER_GT = 0.128; // simplified conversion factor
+
+    const particles = Array.from({ length: 45 }, () => ({
+      x: Math.random() * 520,
+      y: Math.random() * 140,
+      vx: (Math.random() - 0.5) * 0.8,
+      vy: (Math.random() - 0.5) * 0.3,
+      r: 2 + Math.random() * 2.5
+    }));
+
+    function getParams() {
+      const forest = Number(document.getElementById('forestSlider').value);
+      const emissions = Number(document.getElementById('emissionsSlider').value);
+      const renewables = Number(document.getElementById('renewablesSlider').value);
+      const ocean = Number(document.getElementById('oceanSlider').value);
+      return { forest, emissions, renewables, ocean };
+    }
+
+    function calculate(p) {
+      const eEff = p.emissions * (1 - 0.7 * (p.renewables / 100));
+      const pBio = P_BIO_BASE * (p.forest / 100);
+      const netBalance = eEff - pBio - p.ocean;
+      const series = [];
+      let c = p.emissions === 0 && p.forest === 100 ? C0 : C_BASE;
+      for (let yr = 0; yr <= 50; yr += 5) {
+        series.push({ yr, c: Math.max(220, c) });
+        c += netBalance * PPM_PER_GT * 5;
+      }
+      const c50 = series[series.length - 1].c;
+      const dT = 3.0 * Math.log(Math.max(220, c50) / C0);
+      return { eEff, pBio, netBalance, c50, dT, series };
+    }
+
+    function updateModel() {
+      const p = getParams();
+      document.getElementById('forestVal').textContent = p.forest + '%';
+      document.getElementById('emissionsVal').textContent = p.emissions + ' Гт/рік';
+      document.getElementById('renewablesVal').textContent = p.renewables + '%';
+      document.getElementById('oceanVal').textContent = p.ocean + ' Гт/рік';
+
+      const res = calculate(p);
+      document.getElementById('metricCO2').textContent = Math.round(res.c50) + ' ppm';
+      document.getElementById('metricTemp').textContent = (res.dT >= 0 ? '+' : '') + res.dT.toFixed(2) + ' °C';
+      document.getElementById('metricBalance').textContent = (res.netBalance >= 0 ? '+' : '') + res.netBalance.toFixed(1) + ' Гт';
+      document.getElementById('metricBalance').className = 'text-lg font-extrabold mt-0.5 ' + (res.netBalance > 1 ? 'text-rose-400' : res.netBalance < -1 ? 'text-emerald-400' : 'text-sky-400');
+
+      document.getElementById('detailEff').textContent = res.eEff.toFixed(1) + ' Гт/рік';
+      document.getElementById('detailBio').textContent = res.pBio.toFixed(1) + ' Гт/рік';
+      document.getElementById('detailOcean').textContent = p.ocean.toFixed(1) + ' Гт/рік';
+
+      const badge = document.getElementById('statusBadge');
+      if (res.dT > 2.2) {
+        badge.textContent = 'Критичний ризик';
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+      } else if (res.dT > 1.4) {
+        badge.textContent = 'Навантаження';
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+      } else {
+        badge.textContent = 'Баланс / Стійкість';
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      }
+
+      drawSvg(res.series);
+    }
+
+    function applyPreset(name) {
+      if (name === '1750') {
+        document.getElementById('forestSlider').value = 125;
+        document.getElementById('emissionsSlider').value = 0;
+        document.getElementById('renewablesSlider').value = 100;
+        document.getElementById('oceanSlider').value = 12;
+      } else if (name === '2026') {
+        document.getElementById('forestSlider').value = 100;
+        document.getElementById('emissionsSlider').value = 36;
+        document.getElementById('renewablesSlider').value = 25;
+        document.getElementById('oceanSlider').value = 10;
+      } else if (name === 'crisis') {
+        document.getElementById('forestSlider').value = 35;
+        document.getElementById('emissionsSlider').value = 55;
+        document.getElementById('renewablesSlider').value = 10;
+        document.getElementById('oceanSlider').value = 6;
+      } else if (name === 'sustainable') {
+        document.getElementById('forestSlider').value = 135;
+        document.getElementById('emissionsSlider').value = 18;
+        document.getElementById('renewablesSlider').value = 85;
+        document.getElementById('oceanSlider').value = 11;
+      }
+      updateModel();
+    }
+
+    function drawSvg(series) {
+      const svg = document.getElementById('forecastSvg');
+      const W = 360, H = 220, padL = 42, padR = 16, padT = 18, padB = 30;
+      const maxC = Math.max(550, ...series.map(s => s.c));
+      const minC = 200;
+
+      const xScale = yr => padL + (yr / 50) * (W - padL - padR);
+      const yScale = c => padT + (1 - (c - minC) / (maxC - minC)) * (H - padT - padB);
+
+      const pathD = series.map((s, i) => `${i === 0 ? 'M' : 'L'} ${xScale(s.yr).toFixed(1)} ${yScale(s.c).toFixed(1)}`).join(' ');
+      const areaD = `${pathD} L ${xScale(50).toFixed(1)} ${H - padB} L ${xScale(0).toFixed(1)} ${H - padB} Z`;
+
+      let grid = '';
+      for (let c = 250; c <= maxC; c += 100) {
+        const y = yScale(c);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e293b" stroke-width="1" />`;
+        grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="10">${c}</text>`;
+      }
+
+      svg.innerHTML = `
+        ${grid}
+        <path d="${areaD}" fill="rgba(16,185,129,0.18)" />
+        <path d="${pathD}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" />
+        ${series.map(s => `<circle cx="${xScale(s.yr)}" cy="${yScale(s.c)}" r="3" fill="#34d399" />`).join('')}
+        <text x="${padL}" y="${H - 8}" fill="#94a3b8" font-size="10">0 р.</text>
+        <text x="${xScale(25)}" y="${H - 8}" text-anchor="middle" fill="#94a3b8" font-size="10">25 р.</text>
+        <text x="${W - padR}" y="${H - 8}" text-anchor="end" fill="#94a3b8" font-size="10">50 р.</text>
+      `;
+    }
+
+    function animateCanvas() {
+      const canvas = document.getElementById('bioCanvas');
+      const ctx = canvas.getContext('2d');
+      const p = getParams();
+      const res = calculate(p);
+
+      // Sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, 210);
+      const heat = Math.min(1, Math.max(0, (res.dT - 0.5) / 2.5));
+      sky.addColorStop(0, `rgb(${Math.round(15 + heat * 60)}, ${Math.round(23 + (1 - heat) * 20)}, ${Math.round(42 + (1 - heat) * 30)})`);
+      sky.addColorStop(1, `rgb(${Math.round(30 + heat * 90)}, ${Math.round(58 + (1 - heat) * 30)}, ${Math.round(74 - heat * 20)})`);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 520, 210);
+
+      // Sun
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(445, 55, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // IR rays (reflected more with higher CO2)
+      ctx.strokeStyle = `rgba(251, 146, 60, ${0.25 + heat * 0.55})`;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 5]);
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(140 + i * 75, 210);
+        ctx.lineTo(140 + i * 75 + 20, 95);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // CO2 particles
+      const activeCount = Math.min(particles.length, Math.max(4, Math.round((p.emissions / 60) * particles.length)));
+      for (let i = 0; i < activeCount; i++) {
+        const pt = particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        if (pt.x < 0 || pt.x > 520) pt.vx *= -1;
+        if (pt.y < 10 || pt.y > 140) pt.vy *= -1;
+        ctx.fillStyle = 'rgba(248, 113, 113, 0.72)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Ground
+      ctx.fillStyle = '#064e3b';
+      ctx.fillRect(0, 210, 320, 110);
+
+      // Ocean
+      const seaGrad = ctx.createLinearGradient(320, 210, 520, 320);
+      seaGrad.addColorStop(0, '#0284c7');
+      seaGrad.addColorStop(1, '#0c4a6e');
+      ctx.fillStyle = seaGrad;
+      ctx.fillRect(320, 210, 200, 110);
+
+      // Trees based on forest %
+      const treeCount = Math.round((p.forest / 150) * 14);
+      for (let i = 0; i < treeCount; i++) {
+        const tx = 20 + i * 18;
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(tx - 2, 198, 4, 14);
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.moveTo(tx, 168);
+        ctx.lineTo(tx - 10, 200);
+        ctx.lineTo(tx + 10, 200);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Factory (scaled by emissions)
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(250, 180, 48, 30);
+      ctx.fillRect(278, 155, 10, 26);
+
+      // Smoke
+      if (p.emissions > 5) {
+        ctx.fillStyle = `rgba(148, 163, 184, ${0.2 + (p.emissions / 60) * 0.6})`;
+        ctx.beginPath();
+        ctx.arc(283, 145, 7 + p.emissions / 12, 0, Math.PI * 2);
+        ctx.arc(294, 133, 9 + p.emissions / 10, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Labels
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('Ліс (Фотосинтез)', 20, 240);
+      ctx.fillText('Океан (Буфер)', 375, 240);
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    function recordMeasurement() {
+      const p = getParams();
+      const res = calculate(p);
+      journal.push({
+        n: journal.length + 1,
+        forest: p.forest,
+        emissions: p.emissions,
+        renewables: p.renewables,
+        balance: res.netBalance.toFixed(1),
+        co2: Math.round(res.c50),
+        dT: res.dT.toFixed(2)
+      });
+      renderJournal();
+    }
+
+    function renderJournal() {
+      const body = document.getElementById('journalBody');
+      if (journal.length === 0) return;
+      body.innerHTML = journal.map(r => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-2 pr-4 font-bold text-slate-400">${r.n}</td>
+          <td class="py-2 pr-4">${r.forest}%</td>
+          <td class="py-2 pr-4">${r.emissions}</td>
+          <td class="py-2 pr-4">${r.renewables}%</td>
+          <td class="py-2 pr-4 font-semibold ${Number(r.balance) > 0 ? 'text-rose-400' : 'text-emerald-400'}">${r.balance}</td>
+          <td class="py-2 pr-4">${r.co2} ppm</td>
+          <td class="py-2 font-semibold text-amber-300">${r.dT} °C</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportCSV() {
+      if (journal.length === 0) return alert('Спочатку додайте хоча б один замір у журнал.');
+      const header = '№,Ліси(%),Викиди(Гт/рік),ВДЕ(%),Баланс(Гт/рік),CO2_50р(ppm),DeltaT(°C)\n';
+      const rows = journal.map(r => `${r.n},${r.forest},${r.emissions},${r.renewables},${r.balance},${r.co2},${r.dT}`).join('\n');
+      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'biosphere-carbon-journal.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function switchTab(tab) {
+      const isJournal = tab === 'journal';
+      document.getElementById('tabJournal').classList.toggle('hidden', !isJournal);
+      document.getElementById('tabDebug').classList.toggle('hidden', isJournal);
+      document.getElementById('tabBtnJournal').className = isJournal
+        ? 'px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs sm:text-sm font-bold transition'
+        : 'px-4 py-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs sm:text-sm font-bold transition';
+      document.getElementById('tabBtnDebug').className = !isJournal
+        ? 'px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs sm:text-sm font-bold transition'
+        : 'px-4 py-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs sm:text-sm font-bold transition';
+    }
+
+    function checkDebug() {
+      const c1 = document.getElementById('chk1').checked;
+      const c2 = document.getElementById('chk2').checked;
+      const c3 = document.getElementById('chk3').checked;
+
+      const f1 = document.getElementById('fb1');
+      f1.classList.remove('hidden');
+      f1.className = 'text-[11px] mt-1 ' + (c1 ? 'text-emerald-400' : 'text-rose-400');
+      f1.textContent = c1 ? 'Правильно! Розчинність газів у воді ЗМЕНШУЄТЬСЯ при підвищенні температури.' : 'Помилка: це галюцинація ШІ. У теплій воді CO₂ розчиняється гірше.';
+
+      const f2 = document.getElementById('fb2');
+      f2.classList.remove('hidden');
+      f2.className = 'text-[11px] mt-1 ' + (c2 ? 'text-emerald-400' : 'text-rose-400');
+      f2.textContent = c2 ? 'Правильно! CO₂ перетворюється на O₂ саме завдяки фотосинтезу в біосфері (лісах і фітопланктоні).' : 'Помилка: це галюцинація ШІ. Без фотосинтезу CO₂ не перетворюється на кисень.';
+
+      const f3 = document.getElementById('fb3');
+      f3.classList.remove('hidden');
+      f3.className = 'text-[11px] mt-1 ' + (c3 ? 'text-emerald-400' : 'text-rose-400');
+      f3.textContent = c3 ? 'Правильно! Під час роботи ВДЕ викидів майже немає, але виробництво та утилізація панелей мають певний вуглецевий слід.' : 'Помилка: це галюцинація ШІ. Виробництво та утилізація ВДЕ потребують енергії та ресурсів.';
+    }
+
+    updateModel();
+    animateCanvas();
+  </script>
+</body>
+</html>

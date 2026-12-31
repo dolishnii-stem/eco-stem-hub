@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Міні-проєкт №1: Домашній дослід води (Ранги 1–3) | Еко-Детективи</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .rank-tab.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Навігація назад до хабу -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition shadow-sm">
+        ← На головну (STEM-хаб)
+      </a>
+      <a href="../teacher/01-water-drop.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700 transition shadow-sm">
+        Відкрити симулятор «Таємниця краплі води» →
+      </a>
+    </div>
+
+    <!-- Шапка міні-проєкту -->
+    <header class="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-3">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-xs font-semibold uppercase tracking-wide">
+        <span>Урок 1 • Тиждень 1</span>
+        <span>•</span>
+        <span>10 клас НУШ</span>
+        <span>•</span>
+        <span>STEM-проєкт «Еко-Детективи»</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Міні-проєкт №1: Реальний домашній дослід води
+      </h1>
+      <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-3xl">
+        Перевірте фізичні властивості води власноруч (принцип <strong>Anti-AI Design</strong>: ШІ не може виміряти реальний дослід на вашій кухні), порівняйте результати з віртуальним симулятором і збережіть дані у CSV для вашого <strong>8-слайдового «Живого Дослідницького Логу»</strong>.
+      </p>
+    </header>
+
+    <!-- Вибір Рангу (диференціація) -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold text-slate-900">1. Оберіть свій Ранг складності</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Ви можете виконати один базовий дослід або пройти всі три рівні для максимального балу в командному Лозі.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button type="button" data-rank="1" class="rank-tab active text-left p-4 rounded-2xl border border-slate-200 bg-slate-50 transition">
+          <div class="text-xs font-bold uppercase tracking-wider opacity-75">Ранг 1</div>
+          <div class="font-bold text-sm sm:text-base mt-0.5">«Молодший Лаборант»</div>
+          <div class="text-xs opacity-80 mt-1">Розширення льоду (+9%)</div>
+        </button>
+        <button type="button" data-rank="2" class="rank-tab text-left p-4 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Ранг 2</div>
+          <div class="font-bold text-sm sm:text-base mt-0.5">«Еко-Аналітик»</div>
+          <div class="text-xs text-slate-500 mt-1">Поверхневий натяг і ПАР</div>
+        </button>
+        <button type="button" data-rank="3" class="rank-tab text-left p-4 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 transition">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-700">Ранг 3</div>
+          <div class="font-bold text-sm sm:text-base mt-0.5">«Головний Еколог»</div>
+          <div class="text-xs text-slate-500 mt-1">Плавучість і солоність</div>
+        </button>
+      </div>
+
+      <!-- Інструкція обраного рангу -->
+      <div id="rankInstructions" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3 text-sm text-slate-700">
+        <!-- Заповнюється через JS -->
+      </div>
+    </section>
+
+    <!-- Форма внесення реальних вимірів -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">2. Журнал реальних вимірювань</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Заповніть дані свого експерименту — система автоматично порівняє їх із теоретичною моделлю симулятора.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">
+            ⬇ Експортувати у CSV
+          </button>
+          <button type="button" onclick="copyForLog()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">
+            📋 Копіювати для Логу
+          </button>
+        </div>
+      </div>
+
+      <form id="labForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Прізвище / Команда</label>
+          <input id="studentName" type="text" required placeholder="Напр., Команда «Аква»" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Ранг досліду</label>
+          <select id="expRank" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30">
+            <option value="Ранг 1: Розширення льоду (+9%)">Ранг 1: Розширення льоду (%)</option>
+            <option value="Ранг 2: Поверхневий натяг (краплі)">Ранг 2: Поверхневий натяг (к-ть крапель)</option>
+            <option value="Ранг 3: Плавучість і солоність">Ранг 3: Плавучість льоду (мм / хв)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Виміряне значення №1 (h₁ / N₁ / прісна)</label>
+          <input id="val1" type="number" step="any" required placeholder="Напр., 100" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Виміряне значення №2 (h₂ / N₂ / солона)</label>
+          <input id="val2" type="number" step="any" required placeholder="Напр., 108.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+        </div>
+        <div class="sm:col-span-2 lg:col-span-2">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Короткий висновок / пояснення похибки</label>
+          <input id="expNote" type="text" required placeholder="Чому результат збігся або відхилився від симулятора?" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3 flex items-center justify-between gap-3">
+          <span class="text-xs text-slate-500">Дані автоматично зберігаються у вашому браузері (localStorage).</span>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-emerald-700 transition">
+            + Додати запис у журнал
+          </button>
+        </div>
+      </form>
+
+      <!-- Таблиця результатів -->
+      <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-600 uppercase text-[11px] tracking-wider">
+            <tr>
+              <th class="px-4 py-3 font-bold">Команда / Учень</th>
+              <th class="px-4 py-3 font-bold">Ранг</th>
+              <th class="px-4 py-3 font-bold">Вхідні дані</th>
+              <th class="px-4 py-3 font-bold">Розрахунок vs Теорія</th>
+              <th class="px-4 py-3 font-bold">Висновок / Похибка</th>
+              <th class="px-4 py-3 font-bold text-right">Дія</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody" class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td colspan="6" class="px-4 py-8 text-center text-slate-400">
+                Поки немає жодного запису. Проведіть дослід і додайте свої перші виміри!
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Блок Reflective Debugging / /exitticket -->
+    <section class="bg-amber-50 border border-amber-200 rounded-3xl p-5 sm:p-6 space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-200/70 text-amber-900 text-xs font-bold uppercase">
+        Anti-AI Design • /exitticket
+      </div>
+      <h3 class="text-base sm:text-lg font-bold text-slate-900">Завдання для критичної перевірки (для Слайду 7 Логу)</h3>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        Уявіть, що ШІ написав висновок: <em>«Під час замерзання вода стискається, тому лід щільніший за рідину й тоне на дні водойм, а мийний засіб посилює водневі зв'язки на поверхні води»</em>.
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600">
+        Спираючись на <strong>власні реальні виміри</strong> та симулятор «Таємниця краплі води», знайдіть <strong>2 наукові помилки</strong> в цьому тексті та сформулюйте правильний висновок на Слайді 7 вашого «Живого Дослідницького Логу».
+      </p>
+    </section>
+
+  </div>
+
+  <script>
+    const RANK_CONTENT = {
+      1: `
+        <div class="font-bold text-slate-900 text-base">Ранг 1 «Молодший Лаборант» — Аномалія розширення води при замерзанні</div>
+        <p><strong>Обладнання:</strong> прозора пластикова пляшка (0,5 л), маркер, лінійка, морозильна камера.</p>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li>Налийте воду приблизно на 3/4 пляшки, поставте позначку маркером та виміряйте висоту стовпа води <strong>h₁</strong> (у мм).</li>
+          <li>Поставте пляшку в морозильник на 4–6 годин до повного замерзання.</li>
+          <li>Виміряйте висоту льоду <strong>h₂</strong> (у мм). Внесіть <em>h₁</em> та <em>h₂</em> у форму нижче — система обчислить відносне розширення ΔV (%) і порівняє його з моделлю симулятора (<strong>≈ +9%</strong>).</li>
+        </ol>
+      `,
+      2: `
+        <div class="font-bold text-slate-900 text-base">Ранг 2 «Еко-Аналітик» — Поверхневий натяг та вплив ПАР (мийного засобу)</div>
+        <p><strong>Обладнання:</strong> суха монета (5 або 10 грн), піпетка або шприц без голки, чиста вода, крапля мийного засобу.</p>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li>Полічіть максимальну кількість крапель <strong>чистої води (N₁)</strong>, яка утримається на монеті куполом без переливання (зробіть 2–3 спроби та візьміть середнє).</li>
+          <li>Додайте у воду краплю мийного засобу (поверхнево-активна речовина — ПАР) та полічіть кількість крапель <strong>(N₂)</strong> на сухій монеті.</li>
+          <li>Внесіть <em>N₁</em> та <em>N₂</em> у форму нижче й поясніть, чому ПАР руйнують водневі зв’язки (прямий зв’язок із забрудненням водойм!).</li>
+        </ol>
+      `,
+      3: `
+        <div class="font-bold text-slate-900 text-base">Ранг 3 «Головний Еколог» — Моніторинг плавучості та солоності</div>
+        <p><strong>Обладнання:</strong> 2 склянки, вода, кухонна сіль (2–3 ст. ложки), 2 однакові кубики льоду, лінійка або секундомір.</p>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li>В одній склянці залиште прісну воду, а в другій приготуйте насичений розчин солі.</li>
+          <li>Опустіть в обидві склянки по однаковому кубику льоду та виміряйте <strong>час повного танення (хв)</strong> або <strong>висоту надводної частини (мм)</strong> у прісній (<strong>значення 1</strong>) та солоній (<strong>значення 2</strong>) воді.</li>
+          <li>Внесіть дані у форму й поясніть зв’язок результатів із таненням айсбергів у Світовому океані.</li>
+        </ol>
+      `
+    };
+
+    const instructionsEl = document.getElementById('rankInstructions');
+    const expRankSelect = document.getElementById('expRank');
+
+    document.querySelectorAll('.rank-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const r = btn.getAttribute('data-rank');
+        document.querySelectorAll('.rank-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        instructionsEl.innerHTML = RANK_CONTENT[r];
+        expRankSelect.selectedIndex = Number(r) - 1;
+      });
+    });
+    instructionsEl.innerHTML = RANK_CONTENT[1];
+
+    // Робота з журналом вимірювань (localStorage)
+    let entries = JSON.parse(localStorage.getItem('water_home_lab_entries') || '[]');
+
+    function calcComparison(rank, v1, v2) {
+      if (rank.startsWith('Ранг 1')) {
+        if (v1 === 0) return 'Помилка ділення на 0';
+        const pct = ((v2 - v1) / v1) * 100;
+        const diff = pct - 9;
+        return `ΔV = <strong>${pct.toFixed(1)}%</strong> (відхилення від +9%: ${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%)`;
+      }
+      if (rank.startsWith('Ранг 2')) {
+        if (v1 === 0) return 'Помилка ділення на 0';
+        const drop = ((v1 - v2) / v1) * 100;
+        return `Зменшення: <strong>${drop.toFixed(1)}%</strong> (ПАР руйнують водневі зв’язки)`;
+      }
+      const delta = v2 - v1;
+      return `Різниця: <strong>${delta >= 0 ? '+' : ''}${delta.toFixed(1)}</strong> (солона − прісна)`;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('resultsTableBody');
+      if (entries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Поки немає жодного запису. Проведіть дослід і додайте свої перші виміри!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = entries.map((e, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3 font-semibold text-slate-900">${e.name}</td>
+          <td class="px-4 py-3 text-slate-700">${e.rank}</td>
+          <td class="px-4 py-3 font-mono text-xs text-slate-700">${e.v1} → ${e.v2}</td>
+          <td class="px-4 py-3 text-emerald-800 text-xs">${calcComparison(e.rank, Number(e.v1), Number(e.v2))}</td>
+          <td class="px-4 py-3 text-slate-600 text-xs max-w-xs">${e.note}</td>
+          <td class="px-4 py-3 text-right">
+            <button type="button" onclick="deleteEntry(${i})" class="text-xs text-rose-600 hover:underline font-semibold">Видалити</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteEntry(idx) {
+      entries.splice(idx, 1);
+      localStorage.setItem('water_home_lab_entries', JSON.stringify(entries));
+      renderTable();
+    }
+
+    document.getElementById('labForm').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      entries.push({
+        name: document.getElementById('studentName').value.trim(),
+        rank: document.getElementById('expRank').value,
+        v1: document.getElementById('val1').value,
+        v2: document.getElementById('val2').value,
+        note: document.getElementById('expNote').value.trim(),
+        date: new Date().toLocaleDateString('uk-UA')
+      });
+      localStorage.setItem('water_home_lab_entries', JSON.stringify(entries));
+      renderTable();
+      ev.target.reset();
+    });
+
+    function exportCSV() {
+      if (entries.length === 0) {
+        alert('Спочатку додайте хоча б один запис у журнал.');
+        return;
+      }
+      const header = ['Команда/Учень', 'Ранг', 'Значення 1', 'Значення 2', 'Висновок/Похибка', 'Дата'];
+      const rows = entries.map(e => [e.name, e.rank, e.v1, e.v2, e.note, e.date].map(x => `"${String(x).replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'water_home_lab_results.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copyForLog() {
+      if (entries.length === 0) {
+        alert('Спочатку додайте хоча б один запис у журнал.');
+        return;
+      }
+      const text = entries.map((e, i) => `${i + 1}. ${e.name} | ${e.rank} | Виміри: ${e.v1} -> ${e.v2} | Висновок: ${e.note}`).join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Результати скопійовано! Вставте їх на Слайд 4 вашого «Живого Дослідницького Логу».');
+      });
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

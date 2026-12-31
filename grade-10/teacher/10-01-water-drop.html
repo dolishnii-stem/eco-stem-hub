@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Таємниця краплі води: віртуальна лабораторія (10 клас НУШ)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    /* Стилізація повзунка температури */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #0284c7 33%, #0ea5e9 50%, #f59e0b 100%);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.3);
+      cursor: pointer;
+    }
+    /* Плавний рух для крижини та лінії води */
+    .ice-transition {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- Головний контейнер -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- 1. Заголовок -->
+    <header class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-sky-500/20 blur-2xl pointer-events-none"></div>
+      <div class="absolute right-24 -bottom-16 w-48 h-48 rounded-full bg-cyan-400/15 blur-2xl pointer-events-none"></div>
+      <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-xs font-semibold tracking-wide uppercase">
+            <span>10 клас НУШ</span>
+            <span>•</span>
+            <span>Інтерактивна симуляція</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Таємниця краплі води: <span class="text-sky-400">віртуальна лабораторія</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+            Дослідження полярності <span class="font-semibold text-white">H₂O (104,5°)</span>, водневих зв’язків та аномалії густини
+          </p>
+        </div>
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-3 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-sky-200 font-medium">Кут зв'язку</div>
+            <div class="text-xl font-bold text-white">104,5°</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-3 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-sky-200 font-medium">Пік густини</div>
+            <div class="text-xl font-bold text-sky-300">+4 °C</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Панель керування температурою -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <!-- Повзунок -->
+        <div class="flex-1 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="tempSlider" class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+              <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z" />
+              </svg>
+              Температура системи (<span class="italic">T</span>)
+            </label>
+            <div class="inline-flex items-baseline gap-1 bg-slate-100 px-3.5 py-1.5 rounded-xl border border-slate-200">
+              <span id="tempDisplay" class="text-2xl font-extrabold text-sky-700 tabular-nums">+4.0</span>
+              <span class="text-sm font-semibold text-slate-600">°C</span>
+            </div>
+          </div>
+          <input id="tempSlider" type="range" min="-10" max="20" step="0.5" value="4" class="w-full cursor-pointer" />
+          <div class="flex justify-between text-xs font-medium text-slate-500 px-0.5">
+            <span>−10 °C</span>
+            <span>0 °C</span>
+            <span class="text-sky-700 font-bold">+4 °C</span>
+            <span>+10 °C</span>
+            <span>+20 °C</span>
+          </div>
+        </div>
+
+        <!-- Пресети та дії -->
+        <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:items-end xl:items-center">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-preset="-5" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 active:scale-[0.98] transition">
+              ❄️ Лід (−5 °C)
+            </button>
+            <button type="button" data-preset="4" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white border border-sky-700 hover:bg-sky-700 active:scale-[0.98] transition shadow-sm">
+              🎯 Аномалія (+4 °C)
+            </button>
+            <button type="button" data-preset="20" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 active:scale-[0.98] transition">
+              ☀️ Кімнатна (+20 °C)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Перемикач водневих зв'язків -->
+        <label class="inline-flex items-center gap-3 cursor-pointer select-none">
+          <div class="relative">
+            <input id="hBondToggle" type="checkbox" class="sr-only peer" checked />
+            <div class="w-12 h-7 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-sky-200 rounded-full peer peer-checked:bg-sky-600 transition"></div>
+            <div class="absolute left-1 top-1 bg-white w-5 h-5 rounded-full shadow transition peer-checked:translate-x-5"></div>
+          </div>
+          <span class="text-sm font-semibold text-slate-700">
+            Показати водневі зв’язки <span class="text-sky-700 font-bold">(δ⁺···δ⁻)</span>
+          </span>
+        </label>
+
+        <!-- Кнопка запису в журнал -->
+        <button id="recordBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 active:scale-[0.98] transition shadow-sm">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Записати вимірювання в журнал
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Основні візуальні модулі (2 колонки на десктопі, 1 на мобільному) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Модуль А: Canvas-анімація мікрорівня -->
+      <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Модуль А. Мікрорівень (молекули H₂O)</h2>
+            <p id="microSubtitle" class="text-xs sm:text-sm text-slate-500">Максимально щільна упаковка диполів у рідкій фазі (+4 °C)</p>
+          </div>
+          <span id="stateBadgeMicro" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
+            Рідка вода
+          </span>
+        </div>
+
+        <div id="canvasWrapper" class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-inner">
+          <canvas id="waterCanvas"></canvas>
+          <!-- Легенда поверх полотна -->
+          <div class="absolute bottom-3 left-3 flex flex-wrap items-center gap-3 bg-slate-900/80 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-1.5 text-[11px] font-medium text-slate-200">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span> O (δ⁻)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span> H (δ⁺)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-4 border-t-2 border-dashed border-sky-400 inline-block"></span> Водневий зв’язок
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Модуль Б: Показники в реальному часі + акваріум із крижиною -->
+      <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-5">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Модуль Б. Макрорівень та плавучість</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Точні фізичні показники й поведінка крижини у воді</p>
+        </div>
+
+        <!-- Картки показників -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 sm:p-4 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Стан</div>
+            <div id="metricState" class="mt-1 text-sm sm:text-base font-extrabold text-sky-700 leading-tight">Рідка вода</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 sm:p-4 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Густина ρ</div>
+            <div class="mt-1 text-base sm:text-xl font-extrabold text-slate-900 tabular-nums">
+              <span id="metricDensity">1.00000</span>
+            </div>
+            <div class="text-[10px] text-slate-500 font-medium">г/см³</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 sm:p-4 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Об’єм V</div>
+            <div class="mt-1 text-base sm:text-xl font-extrabold text-slate-900 tabular-nums">
+              <span id="metricVolume">100.00</span>%
+            </div>
+            <div class="text-[10px] text-slate-500 font-medium">відносно +4 °C</div>
+          </div>
+        </div>
+
+        <!-- SVG Акваріум -->
+        <div class="bg-sky-50/70 border border-sky-100 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-5">
+          <div class="w-44 h-44 shrink-0">
+            <svg viewBox="0 0 200 180" class="w-full h-full" aria-label="Акваріум із крижиною">
+              <!-- Задня стінка посудини -->
+              <rect x="28" y="18" width="144" height="148" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+              <!-- Вода -->
+              <clipPath id="tankClip">
+                <rect x="30" y="20" width="140" height="144" rx="12" />
+              </clipPath>
+              <g clip-path="url(#tankClip)">
+                <!-- Товща води -->
+                <rect id="waterFill" x="30" y="64" width="140" height="104" fill="#38bdf8" fill-opacity="0.45" />
+                <path d="M30 64 Q65 59 100 64 T170 64 L170 168 L30 168 Z" fill="#0284c7" fill-opacity="0.28" />
+
+                <!-- Крижина (зсувається в залежності від температури) -->
+                <g id="iceBlock" class="ice-transition" transform="translate(0, 0)">
+                  <rect x="64" y="54" width="72" height="72" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+                  <!-- Бліки льоду -->
+                  <path d="M74 66 L94 66 L74 88 Z" fill="#ffffff" fill-opacity="0.85" />
+                  <path d="M108 66 L124 66 L92 106 L78 106 Z" fill="#ffffff" fill-opacity="0.4" />
+                  <!-- Підпис на крижині -->
+                  <text x="100" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">ЛІД</text>
+                </g>
+
+                <!-- Лінія рівня води -->
+                <line x1="30" y1="64" x2="170" y2="64" stroke="#0284c7" stroke-width="2.5" />
+              </g>
+              <!-- Маркування глибини занурення -->
+              <line x1="176" y1="64" x2="184" y2="64" stroke="#0284c7" stroke-width="2" />
+              <text x="187" y="68" font-size="10" font-weight="700" fill="#0284c7">0</text>
+            </svg>
+          </div>
+          <div class="space-y-2 text-sm text-slate-700">
+            <div id="buoyancyTitle" class="font-bold text-slate-900">
+              Чому крижина плаває на поверхні?
+            </div>
+            <p id="buoyancyText" class="text-xs sm:text-sm leading-relaxed text-slate-600">
+              Оскільки густина льоду (<strong class="text-slate-900">0.917 г/см³</strong>) менша за густину рідкої води (<strong class="text-slate-900">≈1.000 г/см³</strong>), за законом Архімеда лід занурюється приблизно на <strong class="text-sky-700">91.7%</strong>, а <strong class="text-sky-700">8.3%</strong> залишається над водою.
+            </p>
+            <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-sky-800 bg-white border border-sky-200 px-3 py-1 rounded-full">
+              <span>При T ≤ 0 °C об’єм збільшується на ~9%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Модуль В: Масштабований графік густини (на всю ширину) -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Модуль В. Масштабований графік аномалії густини (0 °C … +20 °C)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Вісь Y розтягнута від <strong>0.9980</strong> до <strong>1.0002 г/см³</strong>, щоб максимум при <strong>+4 °C</strong> був чітко помітним.
+          </p>
+        </div>
+        <div id="iceJumpNotice" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs font-semibold">
+          <span>❄️ Тверда фаза (T &lt; 0 °C):</span>
+          <span>стрибок густини до <strong>0.917 г/см³</strong></span>
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <svg id="densityChart" viewBox="0 0 820 290" class="w-full min-w-[540px] h-auto" aria-label="Графік густини рідкої води від 0 до 20 градусів Цельсія">
+          <!-- Сітка та осі генеруються JS -->
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. Журнал вимірювань -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Журнал експериментальних вимірювань</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Натисни «Записати вимірювання в журнал», щоб зібрати таблицю даних для аналізу.</p>
+        </div>
+        <button id="clearLogBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 active:scale-[0.98] transition">
+          Очистити журнал
+        </button>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-4 py-3 font-bold">#</th>
+              <th class="px-4 py-3 font-bold">Температура T (°C)</th>
+              <th class="px-4 py-3 font-bold">Агрегатний стан</th>
+              <th class="px-4 py-3 font-bold">Густина ρ (г/см³)</th>
+              <th class="px-4 py-3 font-bold">Відносний об’єм V (%)</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody" class="divide-y divide-slate-100 bg-white">
+            <tr id="emptyLogRow">
+              <td colspan="5" class="px-4 py-6 text-center text-slate-400 text-sm">
+                Поки що немає записів. Обери температуру на повзунку та натисни «Записати вимірювання в журнал».
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Блок Anti-AI Design: Пастка від ШІ (Reflective Debugging) -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wide">
+          Anti-AI Design • Reflective Debugging
+        </span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Пастка від ШІ: знайди 3 наукові помилки</h2>
+      </div>
+
+      <!-- Стилізація під відповідь чат-бота -->
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 border border-slate-800 relative">
+        <div class="flex items-center gap-2 text-xs font-semibold text-sky-400 mb-2">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z" />
+          </svg>
+          <span>Звіт ШІ-асистента (містить приховані галюцинації):</span>
+        </div>
+        <p class="text-sm sm:text-base leading-relaxed text-slate-200 italic">
+          «Оскільки молекула води має лінійну будову (180°), її заряди компенсуються, тому вона неполярна. При замерзанні молекули води щільно притискаються одна до одної, тому лід важчий за воду і замерзання водойм починається з дна. Між молекулами води діють міцні йонні зв’язки.»
+        </p>
+      </div>
+
+      <p class="text-sm font-medium text-slate-700">
+        Виступи в ролі експерта-рецензента (<span class="font-bold">Senior Reviewer</span>): обери <span class="font-bold text-sky-700">3 хибні твердження</span> з переліку нижче та перевір свій аудит.
+      </p>
+
+      <!-- Чекбокси -->
+      <div id="quizOptions" class="grid grid-cols-1 gap-3">
+        <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+          <input type="checkbox" value="err1" class="mt-1 w-4 h-4 accent-sky-600 rounded" />
+          <span class="text-sm text-slate-800">1. «Молекула води має лінійну будову (180°), її заряди компенсуються, тому вона неполярна.»</span>
+        </label>
+        <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+          <input type="checkbox" value="ok1" class="mt-1 w-4 h-4 accent-sky-600 rounded" />
+          <span class="text-sm text-slate-800">2. «Максимальна густина рідкої води спостерігається при температурі +4 °C.»</span>
+        </label>
+        <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+          <input type="checkbox" value="err2" class="mt-1 w-4 h-4 accent-sky-600 rounded" />
+          <span class="text-sm text-slate-800">3. «При замерзанні молекули води щільно притискаються, тому лід важчий за воду і водойми замерзають з дна.»</span>
+        </label>
+        <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+          <input type="checkbox" value="ok2" class="mt-1 w-4 h-4 accent-sky-600 rounded" />
+          <span class="text-sm text-slate-800">4. «Оксиген сильніше притягує спільні електронні пари, тому біля нього виникає частковий заряд δ⁻, а біля Гідрогену — δ⁺.»</span>
+        </label>
+        <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+          <input type="checkbox" value="err3" class="mt-1 w-4 h-4 accent-sky-600 rounded" />
+          <span class="text-sm text-slate-800">5. «Між сусідніми молекулами води діють міцні йонні зв’язки.»</span>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="checkAuditBtn" type="button" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700 active:scale-[0.98] transition shadow-sm">
+          Перевірити мій аудит
+        </button>
+        <button id="resetAuditBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition">
+          Скинути вибір
+        </button>
+      </div>
+
+      <!-- Результат перевірки -->
+      <div id="auditFeedback" class="hidden rounded-2xl p-4 border text-sm space-y-3"></div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="text-center text-xs text-slate-500 py-4">
+      Методична система інтеграції ШІ та інтерактивних симуляцій у природничу освіту (10–11 класи НУШ) • Віртуальна лабораторія H₂O
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Фізична модель води: інтерполяція густини та об'єму
+    // =========================================================================
+    const LIQUID_DATA_POINTS = [
+      { t: 0,  rho: 0.99984 },
+      { t: 2,  rho: 0.99997 },
+      { t: 4,  rho: 1.00000 },
+      { t: 6,  rho: 0.99997 },
+      { t: 8,  rho: 0.99988 },
+      { t: 10, rho: 0.99973 },
+      { t: 12, rho: 0.99952 },
+      { t: 14, rho: 0.99927 },
+      { t: 16, rho: 0.99897 },
+      { t: 18, rho: 0.99862 },
+      { t: 20, rho: 0.99823 }
+    ];
+
+    function getLiquidDensity(temp) {
+      if (temp <= 0) return LIQUID_DATA_POINTS[0].rho;
+      if (temp >= 20) return LIQUID_DATA_POINTS[LIQUID_DATA_POINTS.length - 1].rho;
+      for (let i = 0; i < LIQUID_DATA_POINTS.length - 1; i++) {
+        const p1 = LIQUID_DATA_POINTS[i];
+        const p2 = LIQUID_DATA_POINTS[i + 1];
+        if (temp >= p1.t && temp <= p2.t) {
+          const ratio = (temp - p1.t) / (p2.t - p1.t);
+          return p1.rho + ratio * (p2.rho - p1.rho);
+        }
+      }
+      return 1.00000;
+    }
+
+    function getWaterProperties(temp) {
+      const isIce = temp < 0;
+      const rho = isIce ? 0.91700 : getLiquidDensity(temp);
+      // Відносний об'єм відносно води при +4 °C (rho = 1.00000)
+      const volumePct = (1.00000 / rho) * 100;
+      return {
+        temp,
+        isIce,
+        stateLabel: isIce ? 'Лід (твердий)' : 'Рідка вода',
+        rho,
+        volumePct
+      };
+    }
+
+    // =========================================================================
+    // 2. Посилання на DOM-елементи
+    // =========================================================================
+    const tempSlider = document.getElementById('tempSlider');
+    const tempDisplay = document.getElementById('tempDisplay');
+    const hBondToggle = document.getElementById('hBondToggle');
+    const recordBtn = document.getElementById('recordBtn');
+    const clearLogBtn = document.getElementById('clearLogBtn');
+    const logTableBody = document.getElementById('logTableBody');
+    const emptyLogRow = document.getElementById('emptyLogRow');
+
+    const metricState = document.getElementById('metricState');
+    const metricDensity = document.getElementById('metricDensity');
+    const metricVolume = document.getElementById('metricVolume');
+    const stateBadgeMicro = document.getElementById('stateBadgeMicro');
+    const microSubtitle = document.getElementById('microSubtitle');
+    const iceJumpNotice = document.getElementById('iceJumpNotice');
+    const iceBlock = document.getElementById('iceBlock');
+
+    let currentTemp = 4.0;
+    let showHBonds = true;
+    let logCount = 0;
+
+    // =========================================================================
+    // 3. SVG-графік аномалії густини (Модуль В)
+    // =========================================================================
+    const chartSvg = document.getElementById('densityChart');
+    const chartConfig = {
+      width: 820,
+      height: 290,
+      padLeft: 78,
+      padRight: 30,
+      padTop: 28,
+      padBottom: 46,
+      minT: 0,
+      maxT: 20,
+      minRho: 0.9980,
+      maxRho: 1.0002
+    };
+
+    function tToX(t) {
+      const innerW = chartConfig.width - chartConfig.padLeft - chartConfig.padRight;
+      return chartConfig.padLeft + ((t - chartConfig.minT) / (chartConfig.maxT - chartConfig.minT)) * innerW;
+    }
+
+    function rhoToY(rho) {
+      const innerH = chartConfig.height - chartConfig.padTop - chartConfig.padBottom;
+      return chartConfig.padTop + (1 - (rho - chartConfig.minRho) / (chartConfig.maxRho - chartConfig.minRho)) * innerH;
+    }
+
+    function buildDensityChart() {
+      const ns = 'http://www.w3.org/2000/svg';
+      const el = (tag, attrs = {}) => {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+        return node;
+      };
+
+      chartSvg.innerHTML = '';
+
+      // Фон області графіка
+      chartSvg.appendChild(el('rect', {
+        x: chartConfig.padLeft,
+        y: chartConfig.padTop,
+        width: chartConfig.width - chartConfig.padLeft - chartConfig.padRight,
+        height: chartConfig.height - chartConfig.padTop - chartConfig.padBottom,
+        fill: '#f8fafc',
+        rx: 8
+      }));
+
+      // Горизонтальна сітка Y
+      const yTicks = [0.9980, 0.9985, 0.9990, 0.9995, 1.0000, 1.0002];
+      yTicks.forEach(val => {
+        const y = rhoToY(val);
+        chartSvg.appendChild(el('line', {
+          x1: chartConfig.padLeft,
+          y1: y,
+          x2: chartConfig.width - chartConfig.padRight,
+          y2: y,
+          stroke: val === 1.0000 ? '#0284c7' : '#e2e8f0',
+          'stroke-width': val === 1.0000 ? '1.5' : '1',
+          'stroke-dasharray': val === 1.0000 ? '5 4' : ''
+        }));
+        const label = el('text', {
+          x: chartConfig.padLeft - 10,
+          y: y + 4,
+          'text-anchor': 'end',
+          'font-size': '11',
+          'font-weight': val === 1.0000 ? '700' : '500',
+          fill: val === 1.0000 ? '#0284c7' : '#64748b'
+        });
+        label.textContent = val.toFixed(4);
+        chartSvg.appendChild(label);
+      });
+
+      // Вертикальна сітка X
+      for (let t = 0; t <= 20; t += 2) {
+        const x = tToX(t);
+        chartSvg.appendChild(el('line', {
+          x1: x,
+          y1: chartConfig.padTop,
+          x2: x,
+          y2: chartConfig.height - chartConfig.padBottom,
+          stroke: t === 4 ? '#bae6fd' : '#e2e8f0',
+          'stroke-width': t === 4 ? '1.5' : '1',
+          'stroke-dasharray': t === 4 ? '4 4' : ''
+        }));
+        const label = el('text', {
+          x,
+          y: chartConfig.height - chartConfig.padBottom + 20,
+          'text-anchor': 'middle',
+          'font-size': '11',
+          'font-weight': t === 4 ? '800' : '500',
+          fill: t === 4 ? '#0284c7' : '#64748b'
+        });
+        label.textContent = t === 0 ? '0 °C' : `+${t}°`;
+        chartSvg.appendChild(label);
+      }
+
+      // Підписи осей
+      const xTitle = el('text', {
+        x: (chartConfig.padLeft + chartConfig.width - chartConfig.padRight) / 2,
+        y: chartConfig.height - 6,
+        'text-anchor': 'middle',
+        'font-size': '12',
+        'font-weight': '700',
+        fill: '#334155'
+      });
+      xTitle.textContent = 'Температура води T, °C';
+      chartSvg.appendChild(xTitle);
+
+      const yTitle = el('text', {
+        x: 16,
+        y: (chartConfig.padTop + chartConfig.height - chartConfig.padBottom) / 2,
+        'text-anchor': 'middle',
+        'font-size': '12',
+        'font-weight': '700',
+        fill: '#334155',
+        transform: `rotate(-90 16 ${(chartConfig.padTop + chartConfig.height - chartConfig.padBottom) / 2})`
+      });
+      yTitle.textContent = 'Густина ρ, г/см³';
+      chartSvg.appendChild(yTitle);
+
+      // Крива густини (гладка ламана з кроком 0.5°C)
+      let dPath = '';
+      for (let t = 0; t <= 20; t += 0.5) {
+        const x = tToX(t);
+        const y = rhoToY(getLiquidDensity(t));
+        dPath += (t === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+      }
+      chartSvg.appendChild(el('path', {
+        d: dPath,
+        fill: 'none',
+        stroke: '#0284c7',
+        'stroke-width': '3.5',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round'
+      }));
+
+      // Позначка максимуму +4°C
+      const peakX = tToX(4);
+      const peakY = rhoToY(1.00000);
+      const peakLabel = el('text', {
+        x: peakX + 10,
+        y: peakY - 10,
+        'font-size': '11',
+        'font-weight': '700',
+        fill: '#0284c7'
+      });
+      peakLabel.textContent = 'Максимум при +4 °C (1.00000)';
+      chartSvg.appendChild(peakLabel);
+
+      // Активна точка (оновлюється динамічно)
+      const activeGroup = el('g', { id: 'activeChartPoint' });
+      activeGroup.appendChild(el('circle', {
+        id: 'activePointHalo',
+        r: 11,
+        fill: '#38bdf8',
+        'fill-opacity': '0.35'
+      }));
+      activeGroup.appendChild(el('circle', {
+        id: 'activePointDot',
+        r: 6,
+        fill: '#0f172a',
+        stroke: '#ffffff',
+        'stroke-width': '2'
+      }));
+      chartSvg.appendChild(activeGroup);
+    }
+
+    function updateChartPoint(temp) {
+      const activeGroup = document.getElementById('activeChartPoint');
+      if (!activeGroup) return;
+      if (temp < 0) {
+        activeGroup.setAttribute('opacity', '0.25');
+        const x = tToX(0);
+        const y = rhoToY(getLiquidDensity(0));
+        activeGroup.setAttribute('transform', `translate(${x}, ${y})`);
+        iceJumpNotice.classList.remove('hidden');
+        iceJumpNotice.classList.add('inline-flex');
+      } else {
+        activeGroup.setAttribute('opacity', '1');
+        const x = tToX(temp);
+        const y = rhoToY(getLiquidDensity(temp));
+        activeGroup.setAttribute('transform', `translate(${x}, ${y})`);
+        iceJumpNotice.classList.add('hidden');
+        iceJumpNotice.classList.remove('inline-flex');
+      }
+    }
+
+    // =========================================================================
+    // 4. Canvas-анімація мікрорівня H2O (Модуль А)
+    // =========================================================================
+    const canvas = document.getElementById('waterCanvas');
+    const canvasWrapper = document.getElementById('canvasWrapper');
+    const ctx = canvas.getContext('2d');
+    let canvasW = 500;
+    let canvasH = 300;
+    let molecules = [];
+
+    function initMolecules() {
+      // Створюємо 18 молекул: для льоду формуємо впорядковану гексагональну решітку
+      molecules = [];
+      const cols = 6;
+      const rows = 3;
+      const padX = canvasW / (cols + 0.6);
+      const padY = canvasH / (rows + 0.8);
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const offsetX = (r % 2 === 1) ? padX * 0.42 : 0;
+          const latticeX = padX * 0.72 + c * padX + offsetX;
+          const latticeY = padY * 0.85 + r * padY + (c % 2 === 0 ? -12 : 12);
+          molecules.push({
+            x: latticeX,
+            y: latticeY,
+            lx: latticeX,
+            ly: latticeY,
+            vx: (Math.random() - 0.5) * 1.6,
+            vy: (Math.random() - 0.5) * 1.6,
+            angle: (c % 2 === 0 ? 0.35 : -0.35) + (r % 2 === 0 ? 0 : Math.PI / 6),
+            baseAngle: (c % 2 === 0 ? 0.35 : -0.35) + (r % 2 === 0 ? 0 : Math.PI / 6),
+            vAngle: (Math.random() - 0.5) * 0.03,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+    }
+
+    function resizeCanvas() {
+      const rect = canvasWrapper.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasW = Math.max(280, rect.width);
+      canvasH = Math.max(240, rect.height);
+      canvas.width = canvasW * dpr;
+      canvas.height = canvasH * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initMolecules();
+    }
+
+    function getHydrogenPositions(m) {
+      const halfAngle = (104.5 / 2) * (Math.PI / 180);
+      const bondLen = 17;
+      return [
+        {
+          x: m.x + Math.cos(m.angle - halfAngle) * bondLen,
+          y: m.y + Math.sin(m.angle - halfAngle) * bondLen
+        },
+        {
+          x: m.x + Math.cos(m.angle + halfAngle) * bondLen,
+          y: m.y + Math.sin(m.angle + halfAngle) * bondLen
+        }
+      ];
+    }
+
+    function drawWaterFrame(time) {
+      ctx.clearRect(0, 0, canvasW, canvasH);
+
+      // Легкий градієнт фону залежно від температури
+      const bgGrad = ctx.createRadialGradient(canvasW / 2, canvasH / 2, 30, canvasW / 2, canvasH / 2, canvasW * 0.7);
+      if (currentTemp <= 0) {
+        bgGrad.addColorStop(0, '#0c4a6e');
+        bgGrad.addColorStop(1, '#082f49');
+      } else {
+        bgGrad.addColorStop(0, '#0f172a');
+        bgGrad.addColorStop(1, '#020617');
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      const isIce = currentTemp <= 0;
+      const speedFactor = isIce ? 0.12 : 0.45 + (currentTemp / 20) * 1.15;
+
+      // Оновлення координат молекул
+      molecules.forEach((m) => {
+        if (isIce) {
+          // Плавне повернення в гексагональну решітку + повільне тремтіння
+          const jitter = 2.0 + ((currentTemp + 10) / 10) * 1.5;
+          m.x += (m.lx + Math.sin(time * 0.005 + m.phase) * jitter - m.x) * 0.08;
+          m.y += (m.ly + Math.cos(time * 0.006 + m.phase) * jitter - m.y) * 0.08;
+          m.angle += (m.baseAngle + Math.sin(time * 0.004 + m.phase) * 0.06 - m.angle) * 0.08;
+        } else {
+          // Вільний рух у рідкій фазі; при +4°C компактніше до центру
+          m.x += m.vx * speedFactor;
+          m.y += m.vy * speedFactor;
+          m.angle += m.vAngle * speedFactor;
+
+          // Відбиття від стінок
+          const margin = currentTemp >= 2 && currentTemp <= 6 ? 38 : 24;
+          if (m.x < margin) { m.x = margin; m.vx = Math.abs(m.vx); }
+          if (m.x > canvasW - margin) { m.x = canvasW - margin; m.vx = -Math.abs(m.vx); }
+          if (m.y < margin) { m.y = margin; m.vy = Math.abs(m.vy); }
+          if (m.y > canvasH - margin - 26) { m.y = canvasH - margin - 26; m.vy = -Math.abs(m.vy); }
+        }
+      });
+
+      // Малювання водневих зв'язків (якщо увімкнено перемикач)
+      if (showHBonds) {
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = isIce ? 1.8 : 1.3;
+        const maxDist = isIce ? 95 : 74;
+
+        for (let i = 0; i < molecules.length; i++) {
+          const m1 = molecules[i];
+          const hList = getHydrogenPositions(m1);
+          for (let j = i + 1; j < molecules.length; j++) {
+            const m2 = molecules[j];
+            const dist = Math.hypot(m2.x - m1.x, m2.y - m1.y);
+            if (dist < maxDist) {
+              // Найближчий H першої молекули до O другої
+              const d0 = Math.hypot(m2.x - hList[0].x, m2.y - hList[0].y);
+              const d1 = Math.hypot(m2.x - hList[1].x, m2.y - hList[1].y);
+              const nearH = d0 < d1 ? hList[0] : hList[1];
+              const alpha = Math.max(0.15, 1 - dist / maxDist);
+              ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.moveTo(nearH.x, nearH.y);
+              ctx.lineTo(m2.x, m2.y);
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      // Малювання молекул H2O
+      molecules.forEach((m) => {
+        const hList = getHydrogenPositions(m);
+
+        // Ковалентні зв'язки O-H
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.85)';
+        ctx.lineWidth = 3;
+        hList.forEach(h => {
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(h.x, h.y);
+          ctx.stroke();
+        });
+
+        // Атом Оксигену O (δ⁻)
+        const oGrad = ctx.createRadialGradient(m.x - 3, m.y - 3, 2, m.x, m.y, 11);
+        oGrad.addColorStop(0, '#f87171');
+        oGrad.addColorStop(1, '#dc2626');
+        ctx.fillStyle = oGrad;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, 10.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 8px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('δ⁻', m.x, m.y + 0.5);
+
+        // Атоми Гідрогену H (δ⁺)
+        hList.forEach(h => {
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 7px Inter, sans-serif';
+          ctx.fillText('δ⁺', h.x, h.y + 0.5);
+        });
+      });
+
+      requestAnimationFrame(drawWaterFrame);
+    }
+
+    // =========================================================================
+    // 5. Оновлення інтерфейсу при зміні температури
+    // =========================================================================
+    function updateSimulation(temp) {
+      currentTemp = parseFloat(temp);
+      const props = getWaterProperties(currentTemp);
+
+      // Знак перед температурою
+      tempDisplay.textContent = currentTemp > 0 ? `+${currentTemp.toFixed(1)}` : currentTemp.toFixed(1);
+      metricState.textContent = props.stateLabel;
+      metricDensity.textContent = props.rho.toFixed(5);
+      metricVolume.textContent = props.volumePct.toFixed(2);
+
+      // Підпис та бейдж мікрорівня
+      if (currentTemp <= 0) {
+        stateBadgeMicro.textContent = currentTemp === 0 ? 'Перехід 0 °C (кристалізація)' : 'Лід (решітка)';
+        stateBadgeMicro.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-200 text-sky-900';
+        microSubtitle.textContent = 'Гексагональна кристалічна сітка льоду з порожнинами (+9% об’єму)';
+        iceBlock.setAttribute('transform', 'translate(0, -1)');
+      } else if (currentTemp >= 3.5 && currentTemp <= 4.5) {
+        stateBadgeMicro.textContent = 'Пік густини (+4 °C)';
+        stateBadgeMicro.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        microSubtitle.textContent = 'Найщільніше пакування диполів H₂O у рідкому стані';
+        iceBlock.setAttribute('transform', 'translate(0, 4)');
+      } else {
+        stateBadgeMicro.textContent = 'Рідка вода';
+        stateBadgeMicro.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800';
+        microSubtitle.textContent = 'Зруйнована решітка: вільний тепловий рух і мерехтіння водневих зв’язків';
+        iceBlock.setAttribute('transform', 'translate(0, 6)');
+      }
+
+      // Оновлення точки на графіку
+      updateChartPoint(currentTemp);
+    }
+
+    tempSlider.addEventListener('input', (e) => updateSimulation(e.target.value));
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-preset');
+        tempSlider.value = t;
+        updateSimulation(t);
+      });
+    });
+
+    hBondToggle.addEventListener('change', (e) => {
+      showHBonds = e.target.checked;
+    });
+
+    // =========================================================================
+    // 6. Журнал вимірювань
+    // =========================================================================
+    recordBtn.addEventListener('click', () => {
+      const props = getWaterProperties(currentTemp);
+      if (emptyLogRow) emptyLogRow.classList.add('hidden');
+      logCount += 1;
+
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-sky-50/50 transition';
+      tr.innerHTML = `
+        <td class="px-4 py-3 font-semibold text-slate-500">${logCount}</td>
+        <td class="px-4 py-3 font-bold text-slate-900 tabular-nums">${currentTemp > 0 ? '+' : ''}${currentTemp.toFixed(1)} °C</td>
+        <td class="px-4 py-3">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${props.isIce ? 'bg-sky-100 text-sky-800' : 'bg-slate-100 text-slate-700'}">
+            ${props.stateLabel}
+          </span>
+        </td>
+        <td class="px-4 py-3 font-semibold text-sky-700 tabular-nums">${props.rho.toFixed(5)}</td>
+        <td class="px-4 py-3 font-medium text-slate-700 tabular-nums">${props.volumePct.toFixed(2)}%</td>
+      `;
+      logTableBody.appendChild(tr);
+    });
+
+    clearLogBtn.addEventListener('click', () => {
+      logCount = 0;
+      logTableBody.innerHTML = '';
+      if (emptyLogRow) {
+        emptyLogRow.classList.remove('hidden');
+        logTableBody.appendChild(emptyLogRow);
+      }
+    });
+
+    // =========================================================================
+    // 7. Anti-AI Design: Reflective Debugging (перевірка чекбоксів)
+    // =========================================================================
+    const checkAuditBtn = document.getElementById('checkAuditBtn');
+    const resetAuditBtn = document.getElementById('resetAuditBtn');
+    const auditFeedback = document.getElementById('auditFeedback');
+
+    checkAuditBtn.addEventListener('click', () => {
+      const selected = Array.from(document.querySelectorAll('#quizOptions input:checked')).map(i => i.value);
+      const correctErrors = ['err1', 'err2', 'err3'];
+      const foundErrors = selected.filter(v => correctErrors.includes(v));
+      const falsePositives = selected.filter(v => !correctErrors.includes(v));
+
+      auditFeedback.classList.remove('hidden');
+
+      if (foundErrors.length === 3 && falsePositives.length === 0) {
+        auditFeedback.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm space-y-2.5';
+        auditFeedback.innerHTML = `
+          <div class="font-bold text-base">✅ Відмінно! Ти знайшов усі 3 наукові помилки ШІ як справжній Senior Reviewer!</div>
+          <ul class="list-disc pl-5 space-y-1 text-emerald-800">
+            <li><strong>Помилка 1 (геометрія):</strong> молекула H₂O має <em>кутову</em> будову (≈104,5°), а не лінійну, тому вона є сильним <strong>диполем (полярною)</strong>.</li>
+            <li><strong>Помилка 2 (густина льоду):</strong> при замерзанні водневі зв’язки утворюють ажурну решітку з порожнинами — об’єм зростає на ~9%, тому лід <strong>легший за воду</strong> і водойми замерзають <strong>зверху</strong>.</li>
+            <li><strong>Помилка 3 (тип зв’язку):</strong> між сусідніми молекулами води діють <strong>водневі зв’язки</strong> (δ⁺···δ⁻), а не йонні.</li>
+          </ul>
+        `;
+      } else {
+        auditFeedback.className = 'rounded-2xl p-4 border border-amber-200 bg-amber-50 text-amber-900 text-sm space-y-2';
+        auditFeedback.innerHTML = `
+          <div class="font-bold">🔎 Знайдено помилок: ${foundErrors.length} з 3 ${falsePositives.length > 0 ? `(але обрано ${falsePositives.length} правильне твердження!)` : ''}</div>
+          <p class="text-amber-800">Підказка: звірся з симуляцією вище — зверни увагу на кут молекули <strong>104,5°</strong>, на те, що <strong>крижина плаває</strong> (ρ льоду &lt; ρ води), та на тип міжмолекулярних <strong>водневих зв’язків</strong>.</p>
+        `;
+      }
+    });
+
+    resetAuditBtn.addEventListener('click', () => {
+      document.querySelectorAll('#quizOptions input').forEach(i => i.checked = false);
+      auditFeedback.classList.add('hidden');
+    });
+
+    // =========================================================================
+    // 8. Ініціалізація
+    // =========================================================================
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = () => {
+      buildDensityChart();
+      resizeCanvas();
+      updateSimulation(4.0);
+      requestAnimationFrame(drawWaterFrame);
+    };
+  </script>
+</body>
+</html>

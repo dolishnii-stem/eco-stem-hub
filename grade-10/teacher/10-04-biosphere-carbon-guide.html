@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Методичний лист №4: Біосфера та вуглецевий слід | STEM-хаб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <div class="no-print flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition shadow-sm">← На головну (STEM-хаб)</a>
+      <div class="flex flex-wrap gap-2">
+        <a href="../student-projects/04-biosphere-home-lab.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">Калькулятор для учня</a>
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">Друк / PDF</button>
+      </div>
+    </div>
+
+    <header class="card bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-3">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-xs font-semibold uppercase tracking-wide">
+        <span>Методичний лист №4</span>
+        <span>•</span>
+        <span>teacher-guides/04-biosphere-carbon-guide.html</span>
+        <span>•</span>
+        <span>11 клас (Додаток В.3)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Біосфера як цілісна система та мій вуглецевий слід</h1>
+      <p class="text-emerald-100/90 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Дидактичний супровід для вчителя до інтегрованого STEM-уроку (біологія, екологія, хімія, фізика) та учнівського міні-проєкту <strong>04-biosphere-home-lab.html</strong>.
+      </p>
+    </header>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">1. Паспорт уроку та таксономії</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div><strong class="text-slate-900">Клас / Предмет:</strong> 11 клас, біологія і екологія (інтегрований STEM-урок).</div>
+          <div><strong class="text-slate-900">Тип уроку:</strong> Рефлексивний практикум / моделювання антропогенного впливу.</div>
+          <div><strong class="text-slate-900">Платформи-орієнтири:</strong> PhET Greenhouse Effect, Natural Selection, Gemini Canvas.</div>
+          <div><strong class="text-slate-900">Prompt-коди:</strong> <code>/mindmap</code>, <code>/cutaway</code>, <code>/poster</code>, <code>/exitticket</code>.</div>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100 space-y-1.5">
+          <div><strong class="text-emerald-900">За Блумом:</strong> Створення (власна модель сталого розвитку / постер).</div>
+          <div><strong class="text-emerald-900">За SOLO:</strong> Розширений абстрактний рівень (перенесення у глобальний контекст).</div>
+          <div><strong class="text-emerald-900">За DOK (Webb):</strong> Рівень 4 (Розширене мислення).</div>
+          <div><strong class="text-emerald-900">Anti-AI механізм:</strong> Власні побутові показники родини в калькуляторі CO₂.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">2. Покроковий таймінг уроку (45 хв)</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3 font-bold">Етап / Час</th>
+              <th class="px-4 py-3 font-bold">Діяльність вчителя</th>
+              <th class="px-4 py-3 font-bold">Діяльність учнів</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-emerald-800 whitespace-nowrap">1. Мотивація<br><span class="text-xs text-slate-500">5 хв</span></td>
+              <td class="px-4 py-3">Демонструє картосхему екологічних загроз 2030 року (<code>/mindmap</code>).</td>
+              <td class="px-4 py-3">Обирають свій Ранг складності (Молодший Лаборант / Еко-Аналітик / Головний Еколог).</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-emerald-800 whitespace-nowrap">2. Моделювання<br><span class="text-xs text-slate-500">25 хв</span></td>
+              <td class="px-4 py-3">Координує 2 групи: «Біохіміки» (<code>/cutaway</code> біосфери) та «Екологи-промптологи» (PARTS у Gemini Canvas).</td>
+              <td class="px-4 py-3">Розраховують власний вуглецевий слід (кВт·год, авто, м’ясо), порівнюють сценарії викидів CO₂ та потребу в деревах.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-amber-800 whitespace-nowrap">3. Захист і аудит<br><span class="text-xs text-slate-500">10 хв</span></td>
+              <td class="px-4 py-3">Організовує захист постерів <code>/poster</code> і перевіряє дотримання академічної доброчесності (джерела даних).</td>
+              <td class="px-4 py-3">Пояснюють, чому розчинність CO₂ в океані падає при нагріванні, захищають свої сценарії.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-sky-800 whitespace-nowrap">4. Рефлексія<br><span class="text-xs text-slate-500">5 хв</span></td>
+              <td class="px-4 py-3">Збирає підсумкові звіти через кнопку «Скопіювати мій звіт» у Classroom / Google Forms.</td>
+              <td class="px-4 py-3">Формулюють власну дію для зменшення вуглецевого сліду (<code>/exitticket</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-lg font-bold text-slate-900">3. Готовий PARTS-промпт для вчителя (з Додатка В.3)</h2>
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+        <div><span class="text-sky-400 font-bold">[Prompt Code]:</span> /poster /mindmap</div>
+        <div><span class="text-emerald-400 font-bold">P (Persona):</span> Ти — екологічний аналітик і методист біології 11 класу.</div>
+        <div><span class="text-emerald-400 font-bold">A (Assignments):</span> Згенеруй інтерактивну модель зменшення площі лісів та розрахуй динаміку поглинання CO₂ (орієнтир: ~22 кг CO₂ на 1 доросле дерево за рік).</div>
+        <div><span class="text-emerald-400 font-bold">R (Rules):</span> Використай ланцюжок думок (<em>Chain of Thought</em>) для перевірки одиниць вимірювання (кг vs т CO₂). Не вигадуй непідтверджену статистику.</div>
+        <div><span class="text-emerald-400 font-bold">T (Tools):</span> Gemini Canvas, калькулятор 04-biosphere-home-lab.html.</div>
+        <div><span class="text-emerald-400 font-bold">S (Steps):</span> Оформи підсумкову структуру просвітницького плаката за кодом /poster.</div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 py-4">
+      STEM-хаб природничих наук • Магістерська робота 2027 • teacher-guides/04-biosphere-carbon-guide.html
+    </footer>
+  </div>
+</body>
+</html>
