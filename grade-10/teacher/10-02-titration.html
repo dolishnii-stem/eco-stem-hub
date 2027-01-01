@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Віртуальна лабораторія титрування (HCl + NaOH) | STEM-хаб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .drop-anim {
+      animation: fall 0.45s ease-in forwards;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0px); opacity: 1; }
+      100% { transform: translateY(68px); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Навігація назад до хабу -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition shadow-sm">
+        ← На головну (STEM-хаб)
+      </a>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold">
+        <span>Орієнтир: ChemCollective</span>
+        <span>•</span>
+        <span>Хімія 10 клас НУШ</span>
+      </div>
+    </div>
+
+    <!-- Шапка симулятора -->
+    <header class="bg-gradient-to-br from-slate-900 via-indigo-950 to-sky-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-3">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/30 text-sky-200 text-xs font-semibold uppercase tracking-wide">
+        <span>Флагманський симулятор №2 (Для вчителя та учнів)</span>
+        <span>•</span>
+        <span>Кислотно-основне титрування</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Віртуальна лабораторія титрування: HCl + NaOH
+      </h1>
+      <p class="text-slate-200/90 text-sm sm:text-base leading-relaxed max-w-3xl">
+        Досліджуйте зміну <strong>pH</strong>, перехід кольору індикаторів та визначте невідому концентрацію кислоти за точкою еквівалентності. Режим <strong>«Сліпий дослід»</strong> генерує унікальну задачу для кожного учня (принцип <em>Anti-AI Design</em>).
+      </p>
+    </header>
+
+    <!-- Двоколонковий робочий стіл -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Ліва панель: керування параметрами -->
+      <section class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-bold text-slate-900">Панель керування</h2>
+          <button type="button" onclick="toggleBlindMode()" id="blindBtn" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-200 transition">
+            🎲 Сліпий дослід: ВИМК
+          </button>
+        </div>
+
+        <!-- Об'єм кислоти Va -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-sm">
+            <label for="vaSlider" class="font-semibold text-slate-700">Об’єм проби HCl у колбі ($V_a$):</label>
+            <span class="font-bold text-slate-900"><span id="vaVal">25</span> мл</span>
+          </div>
+          <input id="vaSlider" type="range" min="10" max="50" step="5" value="25" class="w-full accent-indigo-600" oninput="onParamChange()" />
+        </div>
+
+        <!-- Концентрація кислоти Ca -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-sm">
+            <label for="caSlider" class="font-semibold text-slate-700">Концентрація HCl ($C_a$):</label>
+            <span id="caLabel" class="font-bold text-indigo-700"><span id="caVal">0.10</span> моль/л</span>
+          </div>
+          <input id="caSlider" type="range" min="0.05" max="0.20" step="0.01" value="0.10" class="w-full accent-indigo-600" oninput="onParamChange()" />
+        </div>
+
+        <!-- Концентрація титранту Cb -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-sm">
+            <label for="cbSlider" class="font-semibold text-slate-700">Титрант NaOH у бюретці ($C_b$):</label>
+            <span class="font-bold text-slate-900"><span id="cbVal">0.10</span> моль/л</span>
+          </div>
+          <input id="cbSlider" type="range" min="0.05" max="0.20" step="0.01" value="0.10" class="w-full accent-sky-600" oninput="onParamChange()" />
+        </div>
+
+        <!-- Індикатор -->
+        <div class="space-y-1.5">
+          <label for="indicatorSelect" class="block text-sm font-semibold text-slate-700">Обраний індикатор:</label>
+          <select id="indicatorSelect" onchange="updateUI()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+            <option value="phenolphthalein">Фенолфталеїн (безбарвний → малиновий, pH 8.2–10)</option>
+            <option value="methylorange">Метилоранж (червоний → жовтий, pH 3.1–4.4)</option>
+            <option value="universal">Універсальний індикатор (веселка pH 1–14)</option>
+          </select>
+        </div>
+
+        <!-- Додавання титранту Vb -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex justify-between items-center text-sm">
+            <span class="font-semibold text-slate-700">Додано NaOH ($V_b$):</span>
+            <span class="font-mono font-extrabold text-sky-700 text-lg"><span id="vbVal">0.0</span> мл</span>
+          </div>
+          <input id="vbSlider" type="range" min="0" max="60" step="0.1" value="0" class="w-full accent-sky-600" oninput="setVb(Number(this.value))" />
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="addTitrand(0.1)" class="py-2 rounded-xl bg-sky-600 text-white text-xs sm:text-sm font-bold hover:bg-sky-700 transition">
+              +0.1 мл (крапля)
+            </button>
+            <button type="button" onclick="addTitrand(1.0)" class="py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold hover:bg-indigo-700 transition">
+              +1.0 мл
+            </button>
+            <button type="button" onclick="resetTitration()" class="py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-100 transition">
+              ↺ Скинути
+            </button>
+          </div>
+          <button type="button" onclick="recordPoint()" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">
+            + Записати точку в журнал
+          </button>
+        </div>
+
+        <!-- Перевірка відповіді у режимі "Сліпий дослід" -->
+        <div id="blindCheckBox" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+          <div class="text-xs font-bold uppercase text-amber-900">Перевірка вашого розрахунку $C_a = C_b \cdot V_{	ext{екв}} / V_a$</div>
+          <div class="flex gap-2">
+            <input id="guessCa" type="number" step="0.01" placeholder="Ваше C_a (моль/л)" class="flex-1 px-3 py-2 rounded-xl border border-amber-300 text-sm bg-white" />
+            <button type="button" onclick="checkBlindAnswer()" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 transition">
+              Перевірити
+            </button>
+          </div>
+          <div id="blindFeedback" class="text-xs font-semibold"></div>
+        </div>
+      </section>
+
+      <!-- Права панель: візуалізація установки (SVG) + pH-метр -->
+      <section class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Інтерактивна установка</h2>
+            <p class="text-xs text-slate-500">Бюретка з розчином NaOH та конічна колба Ерленмеєра з HCl</p>
+          </div>
+          <!-- Цифровий pH-метр -->
+          <div class="flex items-center gap-3 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Поточний pH</div>
+              <div id="phDisplay" class="font-mono text-2xl font-extrabold text-emerald-400">1.00</div>
+            </div>
+            <div class="h-8 w-px bg-slate-700"></div>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Середовище</div>
+              <div id="envLabel" class="text-xs font-bold text-rose-300">Кисле</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Бюретка + Колба -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-center relative">
+          <svg viewBox="0 0 360 320" class="w-full max-w-sm h-auto">
+            <!-- Штатив -->
+            <rect x="45" y="295" width="270" height="10" rx="4" fill="#334155" />
+            <rect x="75" y="25" width="8" height="272" fill="#475569" />
+            <rect x="75" y="88" width="95" height="6" rx="2" fill="#64748b" />
+
+            <!-- Бюретка -->
+            <rect x="166" y="18" width="28" height="145" rx="3" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+            <!-- Рівень рідини в бюретці -->
+            <rect id="buretteLiquid" x="168" y="24" width="24" height="137" fill="#bae6fd" opacity="0.85" />
+            <!-- Поділки бюретки -->
+            <g stroke="#64748b" stroke-width="1">
+              <line x1="168" y1="40" x2="178" y2="40" />
+              <line x1="168" y1="65" x2="175" y2="65" />
+              <line x1="168" y1="90" x2="178" y2="90" />
+              <line x1="168" y1="115" x2="175" y2="115" />
+              <line x1="168" y1="140" x2="178" y2="140" />
+            </g>
+            <!-- Носик бюретки -->
+            <polygon points="174,163 186,163 182,182 178,182" fill="#f8fafc" stroke="#475569" stroke-width="1.5" />
+            <!-- Кран -->
+            <rect x="160" y="168" width="40" height="5" rx="2" fill="#0f172a" />
+
+            <!-- Падаюча крапля -->
+            <circle id="fallingDrop" cx="180" cy="186" r="4" fill="#38bdf8" opacity="0" />
+
+            <!-- Конічна колба Ерленмеєра -->
+            <path d="M 164 205 L 164 228 L 122 288 C 120 291 122 295 127 295 L 233 295 C 238 295 240 291 238 288 L 196 228 L 196 205 Z"
+                  fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+            <!-- Розчин у колбі (змінює колір за індикатором!) -->
+            <path id="flaskLiquid" d="M 134 270 L 226 270 L 237 288 C 239 291 237 294 233 294 L 127 294 C 123 294 121 291 123 288 Z"
+                  fill="#e2e8f0" opacity="0.85" />
+            <!-- Горлечко колби -->
+            <rect x="159" y="201" width="42" height="6" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.5" />
+
+            <!-- Підписи -->
+            <text x="206" y="88" font-size="11" font-weight="700" fill="#0369a1">NaOH</text>
+            <text x="206" y="102" font-size="10" fill="#64748b">титрант</text>
+            <text x="248" y="275" font-size="11" font-weight="700" fill="#334155">HCl + NaOH</text>
+            <text x="248" y="289" font-size="10" fill="#64748b" id="svgIndicatorName">Фенолфталеїн</text>
+          </svg>
+        </div>
+
+        <!-- Кольорова шкала pH (довідник) -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+            <span>pH 0 (сильна кислота)</span>
+            <span>pH 7 (нейтральна)</span>
+            <span>pH 14 (сильний луг)</span>
+          </div>
+          <div class="h-3 rounded-full relative overflow-hidden" style="background: linear-gradient(90deg, #dc2626 0%, #f59e0b 28%, #84cc16 50%, #0ea5e9 75%, #4f46e5 100%);">
+            <div id="phMarker" class="absolute top-0 bottom-0 w-1.5 bg-white border border-slate-900 rounded-full shadow" style="left: 7%;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Живий SVG-графік кривої титрування -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Крива титрування pH($V_b$)</h2>
+          <p class="text-xs text-slate-500">Червона лінія — теоретична модель, зелені точки — ваші зафіксовані вимірювання</p>
+        </div>
+        <div id="eqPointBadge" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">
+          Теор. точка еквівалентності: 25.0 мл
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <svg id="titrationChart" viewBox="0 0 700 280" class="w-full h-auto bg-slate-50 rounded-2xl border border-slate-200"></svg>
+      </div>
+    </section>
+
+    <!-- Журнал вимірювань + експорт CSV -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Журнал експериментальних даних</h2>
+          <p class="text-xs text-slate-500">Перенесіть таблицю на Слайд 4 вашого <strong>8-слайдового «Живого Дослідницького Логу»</strong></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">
+            ⬇ Експортувати у CSV
+          </button>
+          <button type="button" onclick="clearLog()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">
+            Очистити журнал
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-600 uppercase text-[11px] tracking-wider">
+            <tr>
+              <th class="px-4 py-3 font-bold">№</th>
+              <th class="px-4 py-3 font-bold">Додано NaOH, мл ($V_b$)</th>
+              <th class="px-4 py-3 font-bold">pH розчину</th>
+              <th class="px-4 py-3 font-bold">Індикатор</th>
+              <th class="px-4 py-3 font-bold">Колір / Середовище</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody" class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td colspan="5" class="px-4 py-6 text-center text-slate-400">
+                Натискайте «+ Записати точку в журнал», щоб зібрати серію вимірів для кривої титрування.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Блок Reflective Debugging (Anti-AI Design) -->
+    <section class="bg-amber-50 border border-amber-200 rounded-3xl p-5 sm:p-6 space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-200/70 text-amber-900 text-xs font-bold uppercase">
+        Anti-AI Design • Reflective Debugging (/exitticket)
+      </div>
+      <h3 class="text-base sm:text-lg font-bold text-slate-900">Завдання для критичної перевірки (Слайд 7 Логу)</h3>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        Проаналізуйте згенерований ШІ «звіт»: <em>«Під час титрування хлоридної кислоти (HCl) натрій гідроксидом (NaOH) індикатор фенолфталеїн стає яскраво-малиновим ще в кислому середовищі (при pH = 2), а після додавання надлишку NaOH показник pH поступово падає нижче 7»</em>.
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600">
+        Знайдіть <strong>2 наукові помилки</strong> в цьому тексті, перевірте їх у симуляторі вище та сформулюйте правильний науковий висновок.
+      </p>
+    </section>
+
+  </div>
+
+  <script>
+    let blindMode = false;
+    let secretCa = 0.10;
+    let vb = 0.0;
+    let logPoints = JSON.parse(localStorage.getItem('titration_lab_log') || '[]');
+
+    function getParams() {
+      const va = Number(document.getElementById('vaSlider').value);
+      const ca = blindMode ? secretCa : Number(document.getElementById('caSlider').value);
+      const cb = Number(document.getElementById('cbSlider').value);
+      const indicator = document.getElementById('indicatorSelect').value;
+      return { va, ca, cb, indicator };
+    }
+
+    // Точний розрахунок pH сильної кислоти + сильної основи
+    function calcPH(va, ca, cb, curVb) {
+      const na = ca * (va / 1000);
+      const nb = cb * (curVb / 1000);
+      const totalV = (va + curVb) / 1000;
+      if (totalV <= 0) return 7.0;
+
+      const diff = na - nb;
+      if (Math.abs(diff) < 1e-12) return 7.0;
+
+      if (diff > 0) {
+        const h = Math.max(diff / totalV, 1e-14);
+        return Math.min(Math.max(-Math.log10(h), 0), 14);
+      } else {
+        const oh = Math.max((-diff) / totalV, 1e-14);
+        const pOH = -Math.log10(oh);
+        return Math.min(Math.max(14 - pOH, 0), 14);
+      }
+    }
+
+    function getIndicatorColor(ph, indicator) {
+      if (indicator === 'phenolphthalein') {
+        if (ph < 8.2) return { color: '#e2e8f0', text: 'Безбарвний' };
+        if (ph < 9.5) return { color: '#f9a8d4', text: 'Блідо-рожевий' };
+        return { color: '#db2777', text: 'Малиновий' };
+      }
+      if (indicator === 'methylorange') {
+        if (ph < 3.1) return { color: '#ef4444', text: 'Червоний' };
+        if (ph < 4.4) return { color: '#f97316', text: 'Помаранчевий' };
+        return { color: '#facc15', text: 'Жовтий' };
+      }
+      // universal
+      if (ph < 3) return { color: '#dc2626', text: 'Червоний (сильнокисле)' };
+      if (ph < 5.5) return { color: '#f59e0b', text: 'Помаранчево-жовтий' };
+      if (ph < 8.5) return { color: '#22c55e', text: 'Зелений (нейтральне)' };
+      if (ph < 11) return { color: '#0ea5e9', text: 'Синій' };
+      return { color: '#4f46e5', text: 'Фіолетовий (сильнолужне)' };
+    }
+
+    function setVb(val) {
+      vb = Math.max(0, Math.min(60, Number(val.toFixed(1))));
+      document.getElementById('vbSlider').value = vb;
+      document.getElementById('vbVal').textContent = vb.toFixed(1);
+      updateUI();
+    }
+
+    function addTitrand(delta) {
+      const drop = document.getElementById('fallingDrop');
+      drop.classList.remove('drop-anim');
+      void drop.offsetWidth;
+      drop.classList.add('drop-anim');
+      setVb(vb + delta);
+    }
+
+    function resetTitration() {
+      setVb(0);
+    }
+
+    function onParamChange() {
+      document.getElementById('vaVal').textContent = document.getElementById('vaSlider').value;
+      if (!blindMode) {
+        document.getElementById('caVal').textContent = Number(document.getElementById('caSlider').value).toFixed(2);
+      }
+      document.getElementById('cbVal').textContent = Number(document.getElementById('cbSlider').value).toFixed(2);
+      updateUI();
+    }
+
+    function toggleBlindMode() {
+      blindMode = !blindMode;
+      const btn = document.getElementById('blindBtn');
+      const box = document.getElementById('blindCheckBox');
+      const caSlider = document.getElementById('caSlider');
+      const caLabel = document.getElementById('caLabel');
+
+      if (blindMode) {
+        secretCa = Number((0.06 + Math.random() * 0.12).toFixed(2));
+        btn.textContent = '🎲 Сліпий дослід: УВІМК';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 transition';
+        box.classList.remove('hidden');
+        caSlider.disabled = true;
+        caLabel.textContent = '??? (знайдіть експериментально)';
+        document.getElementById('blindFeedback').textContent = '';
+      } else {
+        btn.textContent = '🎲 Сліпий дослід: ВИМК';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-200 transition';
+        box.classList.add('hidden');
+        caSlider.disabled = false;
+        caLabel.innerHTML = `<span id="caVal">${Number(caSlider.value).toFixed(2)}</span> моль/л`;
+      }
+      resetTitration();
+      updateUI();
+    }
+
+    function checkBlindAnswer() {
+      const guess = Number(document.getElementById('guessCa').value);
+      const fb = document.getElementById('blindFeedback');
+      if (!guess) {
+        fb.textContent = 'Введіть числове значення концентрації C_a.';
+        fb.className = 'text-xs font-semibold text-rose-600';
+        return;
+      }
+      const err = Math.abs(guess - secretCa);
+      if (err <= 0.01) {
+        fb.textContent = `Чудово! Точне значення C_a = ${secretCa.toFixed(2)} моль/л (похибка ≤ 0.01).`;
+        fb.className = 'text-xs font-semibold text-emerald-700';
+      } else {
+        fb.textContent = `Не зовсім точно (спробуйте ще раз — визначте V_екв за стрибком pH!).`;
+        fb.className = 'text-xs font-semibold text-rose-600';
+      }
+    }
+
+    function updateUI() {
+      const { va, ca, cb, indicator } = getParams();
+      const ph = calcPH(va, ca, cb, vb);
+      const ind = getIndicatorColor(ph, indicator);
+
+      // pH-метр
+      document.getElementById('phDisplay').textContent = ph.toFixed(2);
+      const envEl = document.getElementById('envLabel');
+      if (ph < 6.8) {
+        envEl.textContent = 'Кисле';
+        envEl.className = 'text-xs font-bold text-rose-300';
+      } else if (ph > 7.2) {
+        envEl.textContent = 'Лужне';
+        envEl.className = 'text-xs font-bold text-sky-300';
+      } else {
+        envEl.textContent = 'Нейтральне (т. е.)';
+        envEl.className = 'text-xs font-bold text-emerald-300';
+      }
+
+      // Шкала pH
+      document.getElementById('phMarker').style.left = `calc(${(ph / 14) * 100}% - 3px)`;
+
+      // Колба та бюретка
+      document.getElementById('flaskLiquid').setAttribute('fill', ind.color);
+      const indNames = { phenolphthalein: 'Фенолфталеїн', methylorange: 'Метилоранж', universal: 'Універсальний' };
+      document.getElementById('svgIndicatorName').textContent = indNames[indicator];
+
+      // Рівень у бюретці (висота 137px при 0 мл, зменшується до 20px при 60 мл)
+      const ratio = Math.max(0, 1 - vb / 60);
+      const h = 20 + ratio * 117;
+      const y = 161 - h;
+      document.getElementById('buretteLiquid').setAttribute('y', y);
+      document.getElementById('buretteLiquid').setAttribute('height', h);
+
+      // Бейдж т. е.
+      const vEq = (ca * va) / cb;
+      document.getElementById('eqPointBadge').textContent = blindMode
+        ? 'Теор. точка еквівалентності: приховано (сліпий дослід)'
+        : `Теор. точка еквівалентності: ${vEq.toFixed(1)} мл`;
+
+      drawChart(va, ca, cb);
+    }
+
+    function drawChart(va, ca, cb) {
+      const svg = document.getElementById('titrationChart');
+      const W = 700, H = 280;
+      const padL = 52, padR = 24, padT = 20, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxV = 60;
+
+      const xOf = v => padL + (v / maxV) * plotW;
+      const yOf = ph => padT + plotH - (ph / 14) * plotH;
+
+      let out = '';
+      // Сітка та осі
+      for (let p = 0; p <= 14; p += 2) {
+        const y = yOf(p);
+        out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${p === 7 ? '#94a3b8' : '#e2e8f0'}" stroke-dasharray="${p === 7 ? '4 4' : ''}" />`;
+        out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#475569">${p}</text>`;
+      }
+      for (let v = 0; v <= maxV; v += 10) {
+        const x = xOf(v);
+        out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="#e2e8f0" />`;
+        out += `<text x="${x}" y="${H - padB + 16}" text-anchor="middle" font-size="11" fill="#475569">${v}</text>`;
+      }
+      out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#334155" stroke-width="1.5" />`;
+      out += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#334155" stroke-width="1.5" />`;
+      out += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Об'єм доданого NaOH (мл)</text>`;
+      out += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 16 ${padT + plotH / 2})">pH</text>`;
+
+      // Теоретична крива
+      let d = '';
+      for (let v = 0; v <= maxV; v += 0.25) {
+        const ph = calcPH(va, ca, cb, v);
+        d += `${v === 0 ? 'M' : 'L'} ${xOf(v).toFixed(1)} ${yOf(ph).toFixed(1)} `;
+      }
+      out += `<path d="${d}" fill="none" stroke="#e11d48" stroke-width="2.5" opacity="0.85" />`;
+
+      // Записані експериментальні точки
+      logPoints.forEach(pt => {
+        out += `<circle cx="${xOf(pt.vb)}" cy="${yOf(pt.ph)}" r="4.5" fill="#10b981" stroke="#064e3b" stroke-width="1.5" />`;
+      });
+
+      // Поточна точка
+      const curPh = calcPH(va, ca, cb, vb);
+      out += `<circle cx="${xOf(vb)}" cy="${yOf(curPh)}" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="2" />`;
+
+      svg.innerHTML = out;
+    }
+
+    function recordPoint() {
+      const { va, ca, cb, indicator } = getParams();
+      const ph = calcPH(va, ca, cb, vb);
+      const ind = getIndicatorColor(ph, indicator);
+      const indNames = { phenolphthalein: 'Фенолфталеїн', methylorange: 'Метилоранж', universal: 'Універсальний' };
+      logPoints.push({
+        vb: Number(vb.toFixed(1)),
+        ph: Number(ph.toFixed(2)),
+        indicator: indNames[indicator],
+        colorText: ind.text
+      });
+      localStorage.setItem('titration_lab_log', JSON.stringify(logPoints));
+      renderLog();
+      drawChart(va, ca, cb);
+    }
+
+    function renderLog() {
+      const tbody = document.getElementById('logTableBody');
+      if (logPoints.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">Натискайте «+ Записати точку в журнал», щоб зібрати серію вимірів для кривої титрування.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = logPoints.map((p, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 text-slate-500">${i + 1}</td>
+          <td class="px-4 py-2.5 font-mono font-bold text-sky-700">${p.vb.toFixed(1)}</td>
+          <td class="px-4 py-2.5 font-mono font-bold text-emerald-700">${p.ph.toFixed(2)}</td>
+          <td class="px-4 py-2.5 text-slate-700">${p.indicator}</td>
+          <td class="px-4 py-2.5 text-slate-600">${p.colorText}</td>
+        </tr>
+      `).join('');
+    }
+
+    function clearLog() {
+      logPoints = [];
+      localStorage.removeItem('titration_lab_log');
+      renderLog();
+      updateUI();
+    }
+
+    function exportCSV() {
+      if (logPoints.length === 0) {
+        alert('Спочатку запишіть хоча б одну точку в журнал!');
+        return;
+      }
+      const header = ['№', 'Додано NaOH (мл)', 'pH розчину', 'Індикатор', 'Колір/Середовище'];
+      const rows = logPoints.map((p, i) => [i + 1, p.vb.toFixed(1), p.ph.toFixed(2), p.indicator, p.colorText]
+        .map(x => `"${String(x).replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'titration_lab_data.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderLog();
+    updateUI();
+  </script>
+</body>
+</html>
