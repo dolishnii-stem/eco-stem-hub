@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STEM-хаб: ШІ та інтерактивні симуляції (10–11 класи НУШ)</title>
+  <title>Eco-STEM Hub | ШІ та інтерактивні симуляції (10–11 класи)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,310 +11,336 @@
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
+      background-color: #0b1120;
+      color: #f1f5f9;
     }
-    .tab-btn.active {
-      background-color: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 12px 30px -10px rgba(2, 132, 199, 0.25);
+    }
+    .filter-btn.active {
+      background-color: #0ea5e9;
+      color: #082f49;
+      border-color: #0ea5e9;
     }
   </style>
 </head>
-<body class="min-h-screen antialiased flex flex-col">
+<body class="min-h-screen antialiased selection:bg-sky-500/30">
 
-  <!-- Головний контейнер -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 flex-1 w-full">
+  <!-- Декоративний градієнт фону -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-sky-500/10 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-40 w-[450px] h-[450px] rounded-full bg-emerald-500/10 blur-3xl"></div>
+  </div>
 
-    <!-- 1. Hero / Шапка хабу -->
-    <header class="bg-gradient-to-br from-slate-900 via-sky-950 to-emerald-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
-      <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-sky-500/20 blur-3xl pointer-events-none"></div>
-      <div class="absolute left-1/3 -bottom-20 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
 
-      <div class="relative space-y-5">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-xs font-semibold uppercase tracking-wide">10–11 класи НУШ</span>
-          <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold uppercase tracking-wide">Еко-Детективи</span>
-          <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold uppercase tracking-wide">PARTS &amp; Anti-AI Design</span>
+    <!-- 1. Hero-секція -->
+    <header class="bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950 border border-slate-700/80 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">
+          <span>Магістерське дослідження • 2027</span>
+          <span>•</span>
+          <span>10–11 класи НУШ</span>
         </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+          Проєкт «Еко-Детективи»
+        </span>
+      </div>
 
-        <div class="max-w-4xl space-y-2">
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            STEM-хаб природничих наук: <span class="text-sky-400">ШІ та інтерактивні симуляції</span>
-          </h1>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Єдиний освітній простір магістерської роботи «Методична система інтеграції штучного інтелекту та інтерактивних симуляцій у проектну діяльність учнів з природничих дисциплін (10–11 класи)».
-          </p>
-        </div>
+      <div class="space-y-3 max-w-3xl">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Eco-STEM <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Hub</span>
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Єдина цифрова екосистема для проєктної діяльності учнів з фізики, хімії, біології та екології. Поєднує віртуальні симуляції, реальні домашні експерименти (<strong>Anti-AI Design</strong>), <strong>Reflective Debugging</strong>, методичні гіди вчителя та командний <strong>«Живий Дослідницький Лог»</strong>.
+        </p>
+      </div>
 
-        <!-- Швидкі посилання -->
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="shared/c1-living-research-log-lab.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition shadow">
-            📓 Живий Дослідницький Лог (8 слайдів)
-          </a>
-          <a href="shared/exit-ticket-generator.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition">
-            🎫 Генератор /exitticket
-          </a>
-          <a href="anketa-360-motivation.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition">
-            📊 Анкета 360°
-          </a>
-          <a href="hall-of-fame.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition">
-            🏆 Зала слави
-          </a>
-        </div>
+      <!-- Фільтри по ролях / предметах -->
+      <div class="flex flex-wrap items-center gap-2 pt-2">
+        <button onclick="filterCards('all', this)" class="filter-btn active px-4 py-2 rounded-xl border border-slate-700 bg-slate-800/80 text-xs sm:text-sm font-semibold transition">
+          Усі модулі (14)
+        </button>
+        <button onclick="filterCards('teacher', this)" class="filter-btn px-4 py-2 rounded-xl border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-white text-xs sm:text-sm font-semibold transition">
+          🔬 Симулятори (Teacher)
+        </button>
+        <button onclick="filterCards('student', this)" class="filter-btn px-4 py-2 rounded-xl border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-white text-xs sm:text-sm font-semibold transition">
+          🧪 Міні-проєкти (Student)
+        </button>
+        <button onclick="filterCards('guide', this)" class="filter-btn px-4 py-2 rounded-xl border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-white text-xs sm:text-sm font-semibold transition">
+          📘 Гіди вчителя (5)
+        </button>
+        <button onclick="filterCards('tool', this)" class="filter-btn px-4 py-2 rounded-xl border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-white text-xs sm:text-sm font-semibold transition">
+          📓 Дослідницький Лог
+        </button>
       </div>
     </header>
 
-    <!-- 2. Панель фільтрів і пошуку -->
-    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="flex flex-wrap gap-2" id="filterTabs">
-        <button type="button" data-filter="all" class="tab-btn active px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold transition">Усі модулі</button>
-        <button type="button" data-filter="grade-10" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-sm font-semibold transition">10 клас НУШ</button>
-        <button type="button" data-filter="grade-11" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-sm font-semibold transition">11 клас</button>
-        <button type="button" data-filter="shared" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-sm font-semibold transition">Спільні інструменти</button>
-      </div>
-      <div class="w-full md:w-72">
-        <input id="searchInput" type="search" placeholder="Пошук за темою або предметом..." class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30" />
+    <!-- 2. Головний інструмент команди: Живий Дослідницький Лог -->
+    <section class="module-card" data-category="tool">
+      <div class="glass-card rounded-3xl p-6 sm:p-7 border-emerald-500/40 bg-gradient-to-r from-emerald-950/60 via-slate-900/90 to-slate-900/90 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+            <span>📓 Центральний модуль команди • c1</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/30">Оцінювання 360°</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Живий Дослідницький Лог (8 слайдів)</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Командний простір для фіксації гіпотези, протоколу експерименту, таблиць спостережень, PARTS-промптів, візуалізацій (<code>/infographic</code>, <code>/blueprint</code>), журналу аномалій та підсумкового постера <code>/poster</code>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a href="student-projects/c1-living-research-log-lab.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg transition">
+            Відкрити Лог →
+          </a>
+          <a href="teacher-guides/c1-living-research-log-teacher_2.html" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-purple-300 border border-purple-400/40 font-semibold text-sm transition">
+            📘 Гід вчителя
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- 3. Сітка проєктів (10 та 11 класи) -->
-    <section class="space-y-4 module-section" data-category="grade-10">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-xl font-extrabold text-slate-900">10 клас НУШ · Віртуальні лабораторії та домашні проєкти</h2>
-          <p class="text-sm text-slate-500">Парна модель: симулятор для уроку + реальний міні-проєкт із журналом вимірювань (Anti-AI Design)</p>
-        </div>
-        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">grade-10/</span>
+    <!-- 3. Флагманські симулятори (teacher/) -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+          Флагманські симулятори (Моделі для уроку)
+        </h2>
+        <span class="text-xs text-slate-400">Папка: <code>/teacher/</code></span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Модуль 1: Вода -->
-        <article class="project-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-5 hover:shadow-md transition" data-category="grade-10" data-search="вода h2o водневі зв'язки густина лід 10 клас фізика хімія">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Симулятор 1 -->
+        <article class="module-card glass-card rounded-3xl p-6 flex flex-col justify-between gap-4" data-category="teacher">
           <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">Урок 1 • 10 клас</span>
-              <span class="text-xs font-mono text-slate-400">H₂O • 104,5°</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">Фізика + Хімія • 10 клас</span>
+              <span class="text-slate-400">Орієнтир: PhysicsLens</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">Таємниця краплі води</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Дослідження полярності молекули води, водневих зв’язків, аномалії густини при +4 °C та плавучості льоду.
+            <h3 class="text-lg font-bold text-white">01. Таємниця краплі води</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Інтерактивна модель полярності H₂O (104,5°), водневих зв’язків (δ⁺···δ⁻), гексагональної решітки льоду, аномалії густини при +4 °C та блок <strong>Reflective Debugging</strong> («Знайди 3 помилки ШІ»).
             </p>
           </div>
-          <div class="space-y-2 pt-2 border-t border-slate-100">
-            <a href="grade-10/teacher/10-01-water-drop.html" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition">
-              <span>🧪 Симулятор (урок)</span>
-              <span>→</span>
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <a href="teacher/01-water-drop.html" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold transition">
+              Симулятор →
             </a>
-            <a href="grade-10/student-projects/10-01-water-home-lab.html" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
-              <span>🏠 Домашній дослід (Ранги 1–3)</span>
-              <span>→</span>
+            <a href="student-projects/01-water-home-lab.html" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+              Парний дослід
+            </a>
+            <a href="teacher-guides/01-water-drop-guide.html" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-semibold border border-sky-500/40 transition">
+              📘 Гід
             </a>
           </div>
         </article>
 
-        <!-- Модуль 2: Титрування -->
-        <article class="project-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-5 hover:shadow-md transition" data-category="grade-10" data-search="титрування ph кислоти луги індикатори hcl naoh хімія 10 клас chemcollective">
+        <!-- Симулятор 2 -->
+        <article class="module-card glass-card rounded-3xl p-6 flex flex-col justify-between gap-4" data-category="teacher">
           <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Урок 2 • Хімія</span>
-              <span class="text-xs font-mono text-slate-400">HCl + NaOH</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Хімія • 10–11 класи</span>
+              <span class="text-slate-400">Орієнтир: ChemCollective</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">Лабораторія титрування та pH</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Інтерактивна бюретка, жива крива титрування pH(V), режим «Сліпий дослід» та домашні експерименти з природними індикаторами.
+            <h3 class="text-lg font-bold text-white">02. Лабораторія титрування (HCl + NaOH)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Бюретка, колба Ерленмеєра, 3 індикатори (фенолфталеїн, метилоранж, універсальний), крива титрування pH(V), режим <strong>«Сліпий дослід»</strong> та експорт у CSV.
             </p>
           </div>
-          <div class="space-y-2 pt-2 border-t border-slate-100">
-            <a href="grade-10/teacher/10-02-titration.html" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
-              <span>🧪 Симулятор титрування</span>
-              <span>→</span>
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <a href="teacher/02-titration-lab.html" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">
+              Симулятор →
             </a>
-            <a href="grade-10/student-projects/10-02-titration-lab.html" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
-              <span>🏠 Домашній дослід pH (Ранги 1–3)</span>
-              <span>→</span>
+            <a href="student-projects/02-titration-lab.html" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+              Парний дослід
+            </a>
+            <a href="teacher-guides/02-titration-lab-guide.html" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold border border-indigo-500/40 transition">
+              📘 Гід
             </a>
           </div>
         </article>
 
-        <!-- Модуль 3: Газові закони -->
-        <article class="project-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-5 hover:shadow-md transition" data-category="grade-10" data-search="газові закони ізопроцеси ідеальний газ фізика 10 клас бойля маріотта гей-люссака шарля">
+        <!-- Симулятор 3 -->
+        <article class="module-card glass-card rounded-3xl p-6 flex flex-col justify-between gap-4" data-category="teacher">
           <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Урок 3 • Фізика</span>
-              <span class="text-xs font-mono text-slate-400">PV = νRT</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Фізика • 10 клас</span>
+              <span class="text-slate-400">Орієнтир: vlab / PhysicsLens</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">Ізопроцеси ідеального газу</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Модель циліндра з поршнем, манометром і термометром, живі графіки ізопроцесів та безпечні домашні досліди з кулькою і шприцом.
+            <h3 class="text-lg font-bold text-white">03. Ізопроцеси ідеального газу</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Модель циліндра з поршнем, манометром та термометром для законів Бойля—Маріотта, Гей-Люссака й Шарля (PV = νRT), живі графіки, <strong>«Сліпий дослід»</strong> та «ШІ-Опонент».
             </p>
           </div>
-          <div class="space-y-2 pt-2 border-t border-slate-100">
-            <a href="grade-10/teacher/10-03-gas-laws.html" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
-              <span>🧪 Симулятор ізопроцесів</span>
-              <span>→</span>
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <a href="teacher/03-gas-laws.html" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition">
+              Симулятор →
             </a>
-            <a href="grade-10/student-projects/10-03-gas-home-lab.html" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
-              <span>🏠 Газові закони вдома</span>
-              <span>→</span>
+            <a href="student-projects/03-gas-home-lab.html" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+              Парний дослід
+            </a>
+            <a href="teacher-guides/03-gas-laws-guide.html" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold border border-amber-500/40 transition">
+              📘 Гід
             </a>
           </div>
         </article>
-      </div>
-    </section>
 
-    <!-- 4. 11 клас -->
-    <section class="space-y-4 module-section" data-category="grade-11">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-xl font-extrabold text-slate-900">11 клас · Міждисциплінарні STEM-проєкти</h2>
-          <p class="text-sm text-slate-500">Інтегрований практикум з біології, екології, хімії та моделювання кліматичних процесів</p>
-        </div>
-        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">grade-11/</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <article class="project-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-5 hover:shadow-md transition" data-category="grade-11" data-search="біосфера вуглецевий слід екологія біологія 11 клас co2 клімат">
+        <!-- Симулятор 4 (плейсхолдер під майбутній модуль) -->
+        <article class="module-card glass-card rounded-3xl p-6 flex flex-col justify-between gap-4 border-dashed border-slate-600/80 opacity-90" data-category="teacher">
           <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">11 клас • Біологія / Екологія</span>
-              <span class="text-xs font-mono text-slate-400">CO₂ Balance</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Біологія / Екологія • 11 клас</span>
+              <span class="text-amber-300">⏳ У розробці</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">Біосфера та вуглецевий слід</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Домашній аудит вуглецевого сліду, розрахунок компенсації деревами, моделювання сценаріїв сталого розвитку 2030 та «ШІ-Опонент».
+            <h3 class="text-lg font-bold text-white">04. Біосфера та вуглецевий слід</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Майбутня інтерактивна модель циклів CO₂ та сценаріїв сталого розвитку 2030 до Додатка В.3 магістерської роботи (парний учнівський проєкт і гід вчителя вже готові!).
             </p>
           </div>
-          <div class="space-y-2 pt-2 border-t border-slate-100">
-            <a href="grade-11/teacher/04-biosphere-carbon.html" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition">
-              <span>🌍 Симулятор біосфери</span>
-              <span>→</span>
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <span class="flex-1 text-center px-3 py-2.5 rounded-xl bg-slate-800 text-slate-400 text-xs sm:text-sm font-semibold cursor-not-allowed">
+              Скоро (04-biosphere-carbon.html)
+            </span>
+            <a href="student-projects/04-biosphere-home-lab.html" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+              Учнівський проєкт →
             </a>
-            <a href="grade-11/student-projects/04-biosphere-carbon-lab.html" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
-              <span>🏠 Аудит вуглецевого сліду</span>
-              <span>→</span>
+            <a href="teacher-guides/04-biosphere-carbon-guide.html" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold border border-emerald-500/40 transition">
+              📘 Гід
             </a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 5. Спільні інструменти та діагностика 360° -->
-    <section class="space-y-4 module-section" data-category="shared">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-xl font-extrabold text-slate-900">Спільні інструменти та оцінювання 360°</h2>
-          <p class="text-sm text-slate-500">Конструктори командної роботи, рефлексії та педагогічної діагностики</p>
-        </div>
-        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">shared/</span>
+    <!-- 4. Методичні гіди для вчителя (teacher-guides/) -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+          Методичні гіди для вчителя (Плани, PARTS-промпти, рубрики)
+        </h2>
+        <span class="text-xs text-slate-400">Папка: <code>/teacher-guides/</code></span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="teacher-guides/01-water-drop-guide.html" class="module-card glass-card rounded-2xl p-5 space-y-2 block border-sky-500/30" data-category="guide">
+          <div class="text-xs font-bold text-sky-400 uppercase">Методичний лист №1 • 10 клас</div>
+          <h3 class="font-bold text-white text-base">Таємниця краплі води</h3>
+          <p class="text-xs text-slate-400">Таймінг 45 хв, таксономії Блума/SOLO/DOK, PARTS-промпт для <code>/exitticket</code> і критерії Рангів 1–3.</p>
+        </a>
+
+        <a href="teacher-guides/02-titration-lab-guide.html" class="module-card glass-card rounded-2xl p-5 space-y-2 block border-indigo-500/30" data-category="guide">
+          <div class="text-xs font-bold text-indigo-400 uppercase">Методичний лист №2 • Хімія</div>
+          <h3 class="font-bold text-white text-base">Лабораторія титрування</h3>
+          <p class="text-xs text-slate-400">Сценарій уроку з «Сліпим дослідом», сократівський промпт для Custom Gem і критерії оцінювання Cₐ.</p>
+        </a>
+
+        <a href="teacher-guides/03-gas-laws-guide.html" class="module-card glass-card rounded-2xl p-5 space-y-2 block border-amber-500/30" data-category="guide">
+          <div class="text-xs font-bold text-amber-400 uppercase">Методичний лист №3 • Додаток В.1</div>
+          <h3 class="font-bold text-white text-base">Ізопроцеси ідеального газу</h3>
+          <p class="text-xs text-slate-400">Покроковий урок з PV = νRT, дебаггінг ШІ-Опонента та PARTS-промпт для <code>/comparison</code>.</p>
+        </a>
+
+        <a href="teacher-guides/04-biosphere-carbon-guide.html" class="module-card glass-card rounded-2xl p-5 space-y-2 block border-emerald-500/30" data-category="guide">
+          <div class="text-xs font-bold text-emerald-400 uppercase">Методичний лист №4 • Додаток В.3</div>
+          <h3 class="font-bold text-white text-base">Біосфера та вуглецевий слід</h3>
+          <p class="text-xs text-slate-400">Інтегрований STEM-урок (11 клас), робота груп «Біохіміки» й «Екологи-промптологи» та промпт для <code>/poster</code>.</p>
+        </a>
+
+        <a href="teacher-guides/c1-living-research-log-teacher_2.html" class="module-card glass-card rounded-2xl p-5 space-y-2 block border-purple-500/40 sm:col-span-2 lg:col-span-2" data-category="guide">
+          <div class="text-xs font-bold text-purple-400 uppercase">Фінальний гід • c1 • Оцінювання 360°</div>
+          <h3 class="font-bold text-white text-base">Живий Дослідницький Лог (8 слайдів) — Гід вчителя</h3>
+          <p class="text-xs text-slate-400">Повний план 4-урокного STEM-циклу «Еко-Детективи», інтерактивний калькулятор критеріальної сітки (100 балів: 50 Продукт + 50 Процес), промпти для <code>/poster</code> і «Полювання на баги».</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. Учнівські домашні міні-проєкти (student-projects/) -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          Учнівські міні-проєкти (Ранги 1–3 • Anti-AI Design)
+        </h2>
+        <span class="text-xs text-slate-400">Папка: <code>/student-projects/</code></span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <a href="shared/c1-living-research-log-lab.html" class="project-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:border-emerald-400 hover:shadow transition flex flex-col gap-2" data-category="shared" data-search="живий дослідницький лог 8 слайдів команда ранги parts">
-          <span class="text-2xl">📓</span>
-          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Живий Дослідницький Лог</h3>
-          <p class="text-xs text-slate-500">8-слайдовий командний конструктор з автозбереженням та експортом.</p>
+        <a href="student-projects/01-water-home-lab.html" class="module-card glass-card rounded-2xl p-5 space-y-2 block" data-category="student">
+          <div class="text-xs font-bold text-emerald-400 uppercase">Ранги 1–3 • Урок 1</div>
+          <h3 class="font-bold text-white text-base">Домашній дослід води</h3>
+          <p class="text-xs text-slate-400">Розширення льоду (+9%), поверхневий натяг (ПАР), плавучість та солоність.</p>
         </a>
 
-        <a href="shared/exit-ticket-generator.html" class="project-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:border-sky-400 hover:shadow transition flex flex-col gap-2" data-category="shared" data-search="exitticket рефлексія вихідний квиток генератор">
-          <span class="text-2xl">🎫</span>
-          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Генератор /exitticket</h3>
-          <p class="text-xs text-slate-500">Швидкі картки зворотного зв’язку та самооцінки Senior Reviewer.</p>
+        <a href="student-projects/02-titration-lab.html" class="module-card glass-card rounded-2xl p-5 space-y-2 block" data-category="student">
+          <div class="text-xs font-bold text-indigo-400 uppercase">Ранги 1–3 • Урок 2</div>
+          <h3 class="font-bold text-white text-base">Природні індикатори та pH</h3>
+          <p class="text-xs text-slate-400">Каркаде/капуста, «кухонне титрування» (оцет + сода), кислотні дощі.</p>
         </a>
 
-        <a href="anketa-360-motivation.html" class="project-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:border-indigo-400 hover:shadow transition flex flex-col gap-2" data-category="shared" data-search="анкета 360 мотивація діагностика експеримент">
-          <span class="text-2xl">📊</span>
-          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Анкета мотивації 360°</h3>
-          <p class="text-xs text-slate-500">Вхідна та вихідна діагностика рівня залученості старшокласників.</p>
+        <a href="student-projects/03-gas-home-lab.html" class="module-card glass-card rounded-2xl p-5 space-y-2 block" data-category="student">
+          <div class="text-xs font-bold text-amber-400 uppercase">Ранги 1–3 • Фізика</div>
+          <h3 class="font-bold text-white text-base">Газові закони вдома</h3>
+          <p class="text-xs text-slate-400">Кулька на пляшці (P ≈ const) та стиснення повітря в шприці (T = const).</p>
         </a>
 
-        <a href="hall-of-fame.html" class="project-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:border-amber-400 hover:shadow transition flex flex-col gap-2" data-category="shared" data-search="зала слави трофеї саміту команди рейтинг">
-          <span class="text-2xl">🏆</span>
-          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Зала слави (Hall of Fame)</h3>
-          <p class="text-xs text-slate-500">Найкращі учнівські STEM-проєкти та «Трофеї Саміту».</p>
+        <a href="student-projects/04-biosphere-home-lab.html" class="module-card glass-card rounded-2xl p-5 space-y-2 block" data-category="student">
+          <div class="text-xs font-bold text-teal-400 uppercase">Ранги 1–3 • 11 клас</div>
+          <h3 class="font-bold text-white text-base">Мій вуглецевий слід</h3>
+          <p class="text-xs text-slate-400">Домашній аудит CO₂, калькулятор дерев та картка рефлексії /exitticket.</p>
         </a>
       </div>
     </section>
 
-    <!-- 6. Платформи-орієнтири -->
-    <section class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-4">
-      <div>
-        <h2 class="text-lg font-bold text-slate-900">Платформи-орієнтири (еталони проєктів)</h2>
-        <p class="text-xs sm:text-sm text-slate-500">Зовнішні ресурси, за функціональним рівнем яких спроєктовано симуляції магістерської роботи</p>
+    <!-- 6. Платформи-орієнтири дослідження -->
+    <section class="glass-card rounded-3xl p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-white">Платформи-орієнтири (Еталони розробки)</h2>
+        <span class="text-xs text-slate-400">База методичної системи</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-        <a href="https://chemcollective.org/vlabs" target="_blank" rel="noopener" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 hover:border-sky-300 transition flex items-center justify-between">
-          <span class="font-semibold text-slate-800">ChemCollective (Virtual Labs)</span>
-          <span class="text-sky-600 font-bold">↗</span>
-        </a>
-        <a href="https://kvantikolbapages.tyan-arthur.workers.dev/#feed" target="_blank" rel="noopener" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 hover:border-sky-300 transition flex items-center justify-between">
-          <span class="font-semibold text-slate-800">Квант і Колба (7–11 класи)</span>
-          <span class="text-sky-600 font-bold">↗</span>
-        </a>
-        <a href="https://osvitor.com/" target="_blank" rel="noopener" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 hover:border-sky-300 transition flex items-center justify-between">
-          <span class="font-semibold text-slate-800">Освітор (AI-екосистема)</span>
-          <span class="text-sky-600 font-bold">↗</span>
-        </a>
-        <a href="https://gromko.github.io/vlab/" target="_blank" rel="noopener" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 hover:border-sky-300 transition flex items-center justify-between">
-          <span class="font-semibold text-slate-800">Фізика · віртуальні лаб. роботи</span>
-          <span class="text-sky-600 font-bold">↗</span>
-        </a>
-        <a href="https://codenamexxv.github.io/interactive/" target="_blank" rel="noopener" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 hover:border-sky-300 transition flex items-center justify-between">
-          <span class="font-semibold text-slate-800">Генератор промту для HTML</span>
-          <span class="text-sky-600 font-bold">↗</span>
-        </a>
-        <a href="https://www.physicslens.com/" target="_blank" rel="noopener" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 hover:border-sky-300 transition flex items-center justify-between">
-          <span class="font-semibold text-slate-800">PhysicsLens</span>
-          <span class="text-sky-600 font-bold">↗</span>
-        </a>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+        <a href="https://chemcollective.org/vlabs" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-center transition">ChemCollective ↗</a>
+        <a href="https://kvantikolbapages.tyan-arthur.workers.dev/#feed" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-center transition">Квант і Колба ↗</a>
+        <a href="https://osvitor.com/" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-center transition">Освітор ↗</a>
+        <a href="https://gromko.github.io/vlab/" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-center transition">Фізика vlab ↗</a>
+        <a href="https://codenamexxv.github.io/interactive/" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-center transition">HTML-інтерактив ↗</a>
+        <a href="https://www.physicslens.com/" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-center transition">PhysicsLens ↗</a>
       </div>
     </section>
 
+    <footer class="text-center text-xs text-slate-500 pt-2 pb-6 space-y-1">
+      <p>Магістерська робота: «Методична система інтеграції штучного інтелекту та інтерактивних симуляцій у проектну діяльність учнів з природничих дисциплін (10–11 класи)»</p>
+      <p>STEM-Hub • 2026–2027 н. р. • Захист: грудень 2027</p>
+    </footer>
   </div>
 
-  <!-- Футер -->
-  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500">
-    Магістерська робота (2027) • «Методична система інтеграції штучного інтелекту та інтерактивних симуляцій у проектну діяльність учнів з природничих дисциплін (10–11 класи)»
-  </footer>
-
   <script>
-    const tabs = document.querySelectorAll('.tab-btn');
-    const searchInput = document.getElementById('searchInput');
-    const cards = document.querySelectorAll('.project-card');
-    const sections = document.querySelectorAll('.module-section');
+    function filterCards(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-slate-300');
+      });
+      btn.classList.add('active');
+      btn.classList.remove('text-slate-300');
 
-    let currentFilter = 'all';
-
-    function applyFilters() {
-      const q = searchInput.value.trim().toLowerCase();
-
-      sections.forEach(sec => {
-        const cat = sec.dataset.category;
-        const secVisibleByTab = (currentFilter === 'all' || currentFilter === cat);
-        let visibleCards = 0;
-
-        sec.querySelectorAll('.project-card').forEach(card => {
-          const text = (card.innerText + ' ' + (card.dataset.search || '')).toLowerCase();
-          const matchSearch = !q || text.includes(q);
-          const show = secVisibleByTab && matchSearch;
-          card.style.display = show ? '' : 'none';
-          if (show) visibleCards++;
-        });
-
-        sec.style.display = visibleCards > 0 ? '' : 'none';
+      document.querySelectorAll('.module-card').forEach(card => {
+        const cat = card.getAttribute('data-category');
+        if (category === 'all' || cat === category) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
       });
     }
-
-    tabs.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabs.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        applyFilters();
-      });
-    });
-
-    searchInput.addEventListener('input', applyFilters);
   </script>
 </body>
 </html>
